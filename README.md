@@ -26,7 +26,7 @@ Le jeu de soirée pour adultes, sur un seul téléphone qu'on se passe. Flutter,
 
 Chaque push sur `main` déclenche GitHub Actions : tests du serveur, analyse et tests de l'app, puis construction de l'APK.
 
-Quand tout passe, l'APK est publié dans la release **apk-latest** : page **Releases** du dépôt → `chahut.apk`. Ouvre-le sur ton téléphone (autorise l'installation depuis cette source). Il est aussi disponible dans l'onglet **Actions**, section **Artifacts** de chaque exécution.
+Quand tout passe (après un push sur `main` ou un lancement manuel du workflow), l'APK est publié dans la release **apk-latest** : page **Releases** du dépôt → `chahut.apk`. Ouvre-le sur ton téléphone (autorise l'installation depuis cette source). Il est aussi disponible dans l'onglet **Actions**, section **Artifacts** de chaque exécution.
 
 L'APK est signé avec la clé de débogage : parfait pour jouer entre amis, pas pour le Play Store (voir plus bas).
 
