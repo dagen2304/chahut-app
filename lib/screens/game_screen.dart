@@ -546,6 +546,7 @@ class _PenaltyStrip extends StatelessWidget {
                       borderRadius: BorderRadius.circular(26),
                     ),
                     child: Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         Avatar(name: p, color: state.colorFor(p), size: 34),
                         const SizedBox(width: 8),

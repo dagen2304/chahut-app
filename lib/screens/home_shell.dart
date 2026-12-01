@@ -228,12 +228,31 @@ class _HomeTab extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Palette.surface,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border(top: BorderSide(color: Color(pack.color), width: 3)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(pack.name, style: TextStyles.section.copyWith(fontSize: 14)),
+                    Row(
+                      children: [
+                        Container(
+                          width: 10,
+                          height: 10,
+                          decoration: BoxDecoration(
+                            color: Color(pack.color),
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            pack.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyles.section.copyWith(fontSize: 14),
+                          ),
+                        ),
+                      ],
+                    ),
                     const SizedBox(height: 4),
                     Text('${pack.cards.length} cartes', style: TextStyles.small),
                   ],
