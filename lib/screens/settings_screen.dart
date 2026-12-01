@@ -5,19 +5,23 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import 'game_screen.dart';
+import 'online_game_screen.dart';
 
 /// Step 3 of the set-up: penalties, intensity, length, extras.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
   void _start(BuildContext context, AppState state) {
-    final error = state.startGame();
+    final online = state.host != null;
+    final error = online ? state.startOnlineGame() : state.startGame();
     if (error != null) {
       showSnack(context, error);
       return;
     }
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute<void>(builder: (_) => const GameScreen()),
+      MaterialPageRoute<void>(
+        builder: (_) => online ? const OnlineGameScreen() : const GameScreen(),
+      ),
       (route) => route.isFirst,
     );
   }
@@ -26,6 +30,7 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
     final s = state.settings;
+    final adultSelected = state.activePacks.any((p) => p.adult);
 
     return Scaffold(
       body: SafeArea(
@@ -140,6 +145,13 @@ class SettingsScreen extends StatelessWidget {
                           value: s.custom && state.customCards.isNotEmpty,
                           onChanged: (v) => state.updateSettings(s.copyWith(custom: v)),
                         ),
+                        if (adultSelected)
+                          ToggleRow(
+                            title: 'Défis physiques 18+',
+                            subtitle: 'Bisous, slows, massages… Chacun peut toujours refuser.',
+                            value: s.contact,
+                            onChanged: (v) => state.updateSettings(s.copyWith(contact: v)),
+                          ),
                       ],
                     ),
                   ),

@@ -8,6 +8,8 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import 'custom_screen.dart';
 import 'game_screen.dart';
+import 'online_game_screen.dart';
+import 'online_home_screen.dart';
 import 'packs_screen.dart';
 import 'players_screen.dart';
 
@@ -157,6 +159,17 @@ class _HomeTab extends StatelessWidget {
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const PlayersScreen(flow: true),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              GhostButton(
+                label: state.online != null ? 'Revenir à la partie en ligne' : 'Jouer en ligne, chacun son téléphone',
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => state.online != null
+                        ? const OnlineGameScreen()
+                        : const OnlineHomeScreen(),
                   ),
                 ),
               ),

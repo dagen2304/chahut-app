@@ -673,7 +673,7 @@ class _BombPanelState extends State<BombPanel> with SingleTickerProviderStateMix
           child: AnimatedBuilder(
             animation: _spark,
             builder: (context, _) => CustomPaint(
-              painter: _BombPainter(
+              painter: BombPainter(
                 glow: _lit && !_exploded ? _spark.value : 0,
                 exploded: _exploded,
               ),
@@ -729,11 +729,11 @@ class _BombPanelState extends State<BombPanel> with SingleTickerProviderStateMix
   }
 }
 
-class _BombPainter extends CustomPainter {
+class BombPainter extends CustomPainter {
   final double glow;
   final bool exploded;
 
-  _BombPainter({required this.glow, required this.exploded});
+  BombPainter({required this.glow, required this.exploded});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -801,5 +801,5 @@ class _BombPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_BombPainter old) => old.glow != glow || old.exploded != exploded;
+  bool shouldRepaint(BombPainter old) => old.glow != glow || old.exploded != exploded;
 }

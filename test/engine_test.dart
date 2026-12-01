@@ -17,6 +17,7 @@ const _packIds = [
   'afterwork',
   'duo',
   'piment',
+  'brulant',
 ];
 
 List<Pack> _loadPacks() {
@@ -31,8 +32,8 @@ void main() {
   const players = ['Inès', 'Karim', 'Léa', 'Tom'];
 
   group('packs', () {
-    test('ten packs of forty cards', () {
-      expect(packs.length, 10);
+    test('eleven packs of forty cards', () {
+      expect(packs.length, 11);
       for (final p in packs) {
         expect(p.cards.length, 40, reason: p.id);
       }
@@ -160,6 +161,44 @@ void main() {
         final c = g.next()!;
         expect(c.isBomb, isFalse);
         expect(c.type == CardType.rule || c.isRuleEnd, isFalse);
+      }
+    });
+
+    test('contact cards only when allowed, with a consent line', () {
+      final adult = packs.where((p) => p.adult).toList();
+      final contactCount = adult.expand((p) => p.cards).where((c) => c.contact).length;
+      expect(contactCount, greaterThan(5));
+
+      GameEngine adultEngine(bool contact) => GameEngine(
+            packs: adult,
+            players: players,
+            settings: GameSettings(length: 0, intensity: 3, bomb: false, contact: contact),
+            random: Random(11),
+          );
+      final total = adult.expand((p) => p.cards).length;
+      expect(adultEngine(false).deckSize, total - contactCount);
+      expect(adultEngine(true).deckSize, total);
+
+      final g = adultEngine(true);
+      var consent = 0;
+      for (var i = 0; i < 300; i++) {
+        final c = g.next()!;
+        if (c.footer?.contains('libre de refuser') ?? false) consent++;
+      }
+      expect(consent, greaterThan(0));
+    });
+
+    test('drawn cards survive a JSON round trip', () {
+      final g = engine(settings: const GameSettings(length: 0, intensity: 3), seed: 9);
+      for (var i = 0; i < 100; i++) {
+        final c = g.next()!;
+        final back = DrawnCard.fromJson(jsonDecode(jsonEncode(c.toJson())) as Map<String, dynamic>);
+        expect(back.text, c.text);
+        expect(back.type, c.type);
+        expect(back.names, c.names);
+        expect(back.optionA, c.optionA);
+        expect(back.footer, c.footer);
+        expect(back.bombTheme, c.bombTheme);
       }
     });
 

@@ -30,6 +30,9 @@ class DrawnCard {
   /// Bomb mini-game: the theme to answer.
   final String? bombTheme;
 
+  /// Players named on the card, in order ({p1}, {p2}, {p3}).
+  final List<String> names;
+
   const DrawnCard({
     required this.type,
     required this.packId,
@@ -42,10 +45,41 @@ class DrawnCard {
     this.seconds,
     this.ruleDuration,
     this.bombTheme,
+    this.names = const [],
   });
 
   bool get isBomb => type == CardType.bomb;
   bool get isRuleEnd => type == CardType.ruleEnd;
+
+  Map<String, dynamic> toJson() => {
+        'type': type,
+        'pack': packId,
+        'text': text,
+        'n': number,
+        'reader': reader,
+        if (optionA != null) 'a': optionA,
+        if (optionB != null) 'b': optionB,
+        if (footer != null) 'footer': footer,
+        if (seconds != null) 's': seconds,
+        if (ruleDuration != null) 'd': ruleDuration,
+        if (bombTheme != null) 'bomb': bombTheme,
+        'names': names,
+      };
+
+  factory DrawnCard.fromJson(Map<String, dynamic> json) => DrawnCard(
+        type: json['type'] as String? ?? CardType.question,
+        packId: json['pack'] as String? ?? '',
+        text: json['text'] as String? ?? '',
+        number: (json['n'] as num?)?.toInt() ?? 0,
+        reader: json['reader'] as String? ?? '',
+        optionA: json['a'] as String?,
+        optionB: json['b'] as String?,
+        footer: json['footer'] as String?,
+        seconds: (json['s'] as num?)?.toInt(),
+        ruleDuration: (json['d'] as num?)?.toInt(),
+        bombTheme: json['bomb'] as String?,
+        names: json['names'] is List ? List<String>.from(json['names'] as List) : const [],
+      );
 }
 
 class ActiveRule {
@@ -142,6 +176,7 @@ class GameEngine {
       ..addAll(packs.expand((p) => p.cards).where((c) {
         if (c.level > settings.intensity) return false;
         if (!settings.rules && c.type == CardType.rule) return false;
+        if (c.contact && !settings.contact) return false;
         return true;
       }))
       ..shuffle(_rng);
@@ -242,6 +277,10 @@ class GameEngine {
         footer = 'Réussi : tu distribues {2}. Raté : {T} {2}.';
         break;
     }
+    if (def.contact) {
+      const consent = 'Chacun reste libre de refuser : refus = {2}.';
+      footer = footer == null ? consent : '$footer $consent';
+    }
 
     current = DrawnCard(
       type: def.type,
@@ -254,6 +293,7 @@ class GameEngine {
       footer: footer == null ? null : fill(footer),
       seconds: def.type == CardType.timed ? def.seconds : null,
       ruleDuration: def.type == CardType.rule ? def.ruleDuration : null,
+      names: names,
     );
 
     if (def.type == CardType.rule) {

@@ -4,7 +4,9 @@ Le jeu de soirée pour adultes, sur un seul téléphone qu'on se passe. Flutter,
 
 ## Ce qu'il y a dedans
 
-- **10 packs, 400 cartes**, toutes originales : Apéro, Sans filet, Commérages, Confidences, Tu préfères, Tribunal, Chrono, Afterwork, Duo et Piment (18+, avec confirmation).
+- **Deux façons de jouer** : sur un seul téléphone qu'on se passe, ou **en ligne, chacun son téléphone** (l'hôte crée la partie, les autres la rejoignent avec un code à 4 lettres).
+- **11 packs, 440 cartes**, toutes originales : Apéro, Sans filet, Commérages, Confidences, Tu préfères, Tribunal, Chrono, Afterwork, Duo, et deux packs réservés aux adultes, **Piment** (sexy, sans tabou) et **Brûlant** (cru et explicite), protégés par une confirmation 18+.
+- **Défis physiques 18+** (bisous, slows, massages…) désactivés par défaut : l'hôte les active dans les règles, et chaque carte rappelle que chacun peut refuser.
 - **11 types de cartes** : « Je n'ai jamais », Vote, Défi, Duel, Catégorie, Yeux fermés, Question, Règle durable, Tu préfères (A/B), Tribunal et Chrono (avec minuteur).
 - **Mini-jeu Bombe** : un thème, on se passe le téléphone, la mèche dure entre 10 et 40 secondes et personne ne sait combien.
 - **Trois modes de pénalité** : gorgées, squats ou points. Toutes les cartes s'accordent (« le perdant boit 2 gorgées », « fais 2 squats », « prends 2 points »).
@@ -12,13 +14,19 @@ Le jeu de soirée pour adultes, sur un seul téléphone qu'on se passe. Flutter,
 - **Score de la soirée** : on touche l'avatar d'un joueur sous la carte à chaque pénalité ; l'écran de fin désigne le plus chahuté.
 - **Groupes enregistrés** et **cartes perso** (avec aperçu), sauvegardés sur le téléphone.
 
+## Le mode en ligne
+
+- L'hôte touche **Jouer en ligne → Créer la partie** et montre le code. Les autres touchent **Rejoindre** et tapent le code. On peut aussi ajouter des joueurs sans téléphone : ils apparaissent dans les cartes mais ne votent pas.
+- Chaque téléphone affiche la carte. Pour les cartes **Vote, Tribunal, Tu préfères, Yeux fermés et Je n'ai jamais**, chacun répond en secret sur son téléphone ; le résultat s'affiche quand tout le monde a répondu (ou quand l'hôte révèle) et les pénalités sont comptées automatiquement.
+- La **Bombe** passe réellement d'un téléphone à l'autre.
+- Le téléphone de l'hôte fait tourner la partie. Le serveur (dossier [`server/`](server/README.md)) ne fait que relayer les messages ; il se déploie en quelques minutes sur Dokploy.
+- Coupure réseau : chaque téléphone se reconnecte tout seul et retrouve sa place.
+
 ## Installer l'app sur Android
 
-Chaque push sur `main` déclenche GitHub Actions : analyse, tests, puis construction de l'APK.
+Chaque push sur `main` déclenche GitHub Actions : tests du serveur, analyse et tests de l'app, puis construction de l'APK.
 
-1. Onglet **Actions** du dépôt → dernière exécution réussie du workflow **CI**.
-2. En bas, section **Artifacts** → télécharge `chahut-android` (un zip contenant `app-release.apk`).
-3. Envoie l'APK sur ton téléphone et ouvre-le (autorise l'installation depuis cette source).
+Quand tout passe, l'APK est publié dans la release **apk-latest** : page **Releases** du dépôt → `chahut.apk`. Ouvre-le sur ton téléphone (autorise l'installation depuis cette source). Il est aussi disponible dans l'onglet **Actions**, section **Artifacts** de chaque exécution.
 
 L'APK est signé avec la clé de débogage : parfait pour jouer entre amis, pas pour le Play Store (voir plus bas).
 
@@ -49,12 +57,14 @@ Au premier passage de la CI sur `main`, les dossiers `android/` et `ios/` géné
 lib/
   game/models.dart        modèles purs (cartes, packs, réglages, mots de pénalité)
   game/engine.dart        moteur : paquet, intensité, règles durables, Bombe, scores
+  online/                 connexion, sessions hôte et invité, état partagé, calcul des votes
   state/app_state.dart    état de l'app et sauvegarde locale
   screens/                accueil, joueurs, packs, réglages, jeu, fin, mes cartes
   widgets/common.dart     boutons, avatars, panneaux, interrupteurs
   theme.dart              palette et typographies
 assets/packs/*.json       les cartes
 assets/fonts/             Manrope et DM Sans (licence OFL)
+server/                   serveur temps réel Node.js + Dockerfile (voir server/README.md)
 tool/                     script de génération des plateformes, icônes
 test/                     tests du moteur et parcours complet
 ```
@@ -78,6 +88,8 @@ Chaque pack est un fichier JSON dans `assets/packs/`. Une carte s'écrit `[type,
 | `{BP}` | boivent / font / prennent |
 | `{BV}` | buvez / faites / prenez |
 | `{1}` à `{5}` | « 2 gorgées », « 2 squats », « 2 points »… |
+
+Une carte avec contact physique porte `"x": 1` dans ses options : elle n'est tirée que si l'hôte a activé les défis physiques.
 
 Les tests vérifient que chaque carte n'utilise que ces jetons.
 

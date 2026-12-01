@@ -1,0 +1,18 @@
+{
+  "name": "chahut-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serveur temps réel de Chahut : salles de jeu, relais hôte et invités.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

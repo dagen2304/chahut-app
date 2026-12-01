@@ -7,6 +7,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../game/engine.dart';
 import '../game/models.dart';
+import '../online/connection.dart';
+import '../online/sessions.dart';
 
 /// Everything the app remembers, plus the game in progress.
 class AppState extends ChangeNotifier {
@@ -22,6 +24,7 @@ class AppState extends ChangeNotifier {
     'afterwork',
     'duo',
     'piment',
+    'brulant',
   ];
   static const customPackId = 'mine';
 
@@ -39,6 +42,15 @@ class AppState extends ChangeNotifier {
 
   GameEngine? game;
   bool loaded = false;
+
+  /// Server address baked in at build time (--dart-define=CHAHUT_SERVER=…).
+  static const defaultServer = String.fromEnvironment('CHAHUT_SERVER');
+  String serverOverride = '';
+  String myName = '';
+  String clientId = '';
+
+  /// Online game this phone hosts or joined.
+  OnlineSession? online;
 
   Future<void> load() async {
     final loadedPacks = <Pack>[];
@@ -58,6 +70,10 @@ class AppState extends ChangeNotifier {
       if (saved != null) _restore(jsonDecode(saved) as Map<String, dynamic>);
     } catch (_) {
       // A corrupt or missing save just means default settings.
+    }
+    if (clientId.isEmpty) {
+      clientId = randomId();
+      _save();
     }
     loaded = true;
     notifyListeners();
@@ -86,6 +102,9 @@ class AppState extends ChangeNotifier {
           .toList();
     }
     adultConfirmed = json['adult'] as bool? ?? false;
+    serverOverride = json['server'] as String? ?? '';
+    myName = json['name'] as String? ?? '';
+    clientId = json['clientId'] as String? ?? '';
   }
 
   Future<void> _save() async {
@@ -96,6 +115,9 @@ class AppState extends ChangeNotifier {
       'settings': settings.toJson(),
       'custom': customCards.map((c) => c.toJson()).toList(),
       'adult': adultConfirmed,
+      'server': serverOverride,
+      'name': myName,
+      'clientId': clientId,
     };
     try {
       await _prefs?.setString(_storageKey, jsonEncode(data));
@@ -291,6 +313,80 @@ class AppState extends ChangeNotifier {
   }
 
   bool get hasGameInProgress => game != null && !(game!.over);
+
+  // ---------- online ----------
+
+  String get serverAddress => serverOverride.isNotEmpty ? serverOverride : defaultServer;
+
+  Uri? get serverEndpoint => serverUri(serverAddress);
+
+  bool get hasServer => serverEndpoint != null;
+
+  void setServer(String value) {
+    serverOverride = value.trim();
+    _changed();
+  }
+
+  HostSession? get host {
+    final s = online;
+    return s is HostSession ? s : null;
+  }
+
+  String? _checkName(String raw) {
+    final name = raw.trim().replaceAll(RegExp(r'\s+'), ' ');
+    if (name.isEmpty) return 'Écris ton prénom.';
+    if (name.length > 18) return '18 caractères maximum.';
+    if (myName != name) {
+      myName = name;
+      _changed();
+    }
+    return null;
+  }
+
+  /// Returns an error message, or null when the online game was created.
+  String? hostOnline(String name) {
+    final error = _checkName(name);
+    if (error != null) return error;
+    final uri = serverEndpoint;
+    if (uri == null) return 'Indique d’abord l’adresse du serveur.';
+    online?.dispose();
+    online = HostSession(server: uri, hostName: myName, clientId: clientId);
+    notifyListeners();
+    return null;
+  }
+
+  /// Returns an error message, or null when this phone is joining.
+  String? joinOnline(String rawCode, String name) {
+    final error = _checkName(name);
+    if (error != null) return error;
+    final code = rawCode.trim().toUpperCase();
+    if (!RegExp(r'^[A-Z]{4}$').hasMatch(code)) return 'Le code fait 4 lettres.';
+    final uri = serverEndpoint;
+    if (uri == null) return 'Indique d’abord l’adresse du serveur.';
+    online?.dispose();
+    online = GuestSession(server: uri, code: code, name: myName, clientId: clientId);
+    notifyListeners();
+    return null;
+  }
+
+  /// Starts the online game hosted by this phone.
+  String? startOnlineGame() {
+    final h = host;
+    if (h == null) return 'Aucune partie en ligne.';
+    final active = activePacks;
+    if (active.isEmpty) return 'Choisis au moins un pack.';
+    return h.start(packs: active, settings: settings, bombThemes: bombThemes);
+  }
+
+  Future<void> leaveOnline() async {
+    final s = online;
+    online = null;
+    notifyListeners();
+    if (s != null) {
+      await s.leave();
+      s.dispose();
+    }
+  }
 }
 
 /// Gives every widget below access to [AppState].

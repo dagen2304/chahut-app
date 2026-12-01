@@ -73,6 +73,9 @@ class CardDef {
   String get optionA => (extra['a'] as String?) ?? '';
   String get optionB => (extra['b'] as String?) ?? '';
   int get seconds => (extra['s'] as num?)?.toInt() ?? 30;
+
+  /// Physical contact between players: only drawn when the host allows it.
+  bool get contact => (extra['x'] as num?)?.toInt() == 1;
 }
 
 class Pack {
@@ -220,6 +223,9 @@ class GameSettings {
   final bool rules;
   final bool custom;
 
+  /// Allows 18+ cards with physical contact between players.
+  final bool contact;
+
   const GameSettings({
     this.mode = PenaltyMode.gorgees,
     this.intensity = 2,
@@ -227,6 +233,7 @@ class GameSettings {
     this.bomb = true,
     this.rules = true,
     this.custom = true,
+    this.contact = false,
   });
 
   GameSettings copyWith({
@@ -236,6 +243,7 @@ class GameSettings {
     bool? bomb,
     bool? rules,
     bool? custom,
+    bool? contact,
   }) {
     return GameSettings(
       mode: mode ?? this.mode,
@@ -244,6 +252,7 @@ class GameSettings {
       bomb: bomb ?? this.bomb,
       rules: rules ?? this.rules,
       custom: custom ?? this.custom,
+      contact: contact ?? this.contact,
     );
   }
 
@@ -254,6 +263,7 @@ class GameSettings {
         'bomb': bomb,
         'rules': rules,
         'custom': custom,
+        'contact': contact,
       };
 
   factory GameSettings.fromJson(Map<String, dynamic> json) {
@@ -268,6 +278,7 @@ class GameSettings {
       bomb: json['bomb'] as bool? ?? true,
       rules: json['rules'] as bool? ?? true,
       custom: json['custom'] as bool? ?? true,
+      contact: json['contact'] as bool? ?? false,
     );
   }
 

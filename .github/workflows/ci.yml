@@ -15,6 +15,25 @@ permissions:
   contents: write
 
 jobs:
+  server:
+    name: Serveur temps réel
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - run: npm ci
+      - run: npm test
+
+      - name: Image Docker
+        run: docker build -t chahut-server:ci .
+
   android:
     name: Analyse, tests et APK Android
     runs-on: ubuntu-latest
@@ -43,7 +62,7 @@ jobs:
         run: flutter test
 
       - name: APK
-        run: flutter build apk --release
+        run: flutter build apk --release --dart-define=CHAHUT_SERVER=${{ vars.CHAHUT_SERVER }}
 
       - uses: actions/upload-artifact@v4
         with:
@@ -75,7 +94,7 @@ jobs:
 
       - run: bash tool/setup_platforms.sh
       - run: flutter pub get
-      - run: flutter build ios --release --no-codesign
+      - run: flutter build ios --release --no-codesign --dart-define=CHAHUT_SERVER=${{ vars.CHAHUT_SERVER }}
 
       - name: Archive
         run: cd build/ios/iphoneos && zip -r ../../../chahut-ios-unsigned.zip Runner.app
@@ -84,3 +103,28 @@ jobs:
         with:
           name: chahut-ios-unsigned
           path: chahut-ios-unsigned.zip
+
+  release:
+    name: Publier l'APK
+    needs: [server, android]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: chahut-android
+
+      - name: Release « apk-latest »
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv app-release.apk chahut.apk
+          git tag -f apk-latest
+          git push -f origin apk-latest
+          gh release delete apk-latest --yes || true
+          gh release create apk-latest chahut.apk \
+            --title "Chahut, dernière version" \
+            --notes "APK construit automatiquement depuis le commit ${GITHUB_SHA::7}." \
+            --prerelease

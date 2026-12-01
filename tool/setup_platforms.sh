@@ -20,6 +20,11 @@ fi
 manifest=android/app/src/main/AndroidManifest.xml
 sed -i.bak 's/android:label="[^"]*"/android:label="Chahut"/' "$manifest" && rm -f "$manifest.bak"
 
+# Online play needs the network in release builds too.
+if ! grep -q 'android.permission.INTERNET' "$manifest"; then
+  perl -0pi -e 's#(<manifest[^>]*>)#$1\n    <uses-permission android:name="android.permission.INTERNET"/>#' "$manifest"
+fi
+
 plist=ios/Runner/Info.plist
 if grep -q CFBundleDisplayName "$plist"; then
   perl -0pi -e 's#(<key>CFBundleDisplayName</key>\s*<string>)[^<]*(</string>)#${1}Chahut${2}#' "$plist"
