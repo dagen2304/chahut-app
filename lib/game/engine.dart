@@ -173,12 +173,7 @@ class GameEngine {
   void _buildDeck() {
     _deck
       ..clear()
-      ..addAll(packs.expand((p) => p.cards).where((c) {
-        if (c.level > settings.intensity) return false;
-        if (!settings.rules && c.type == CardType.rule) return false;
-        if (c.contact && !settings.contact) return false;
-        return true;
-      }))
+      ..addAll(packs.expand((p) => p.cards).where(settings.allows))
       ..shuffle(_rng);
     _index = 0;
   }

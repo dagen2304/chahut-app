@@ -24,13 +24,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Qui joue ?'), findsOneWidget);
 
-    await tester.tap(find.text('Choisir les packs'));
+    await tester.tap(find.text('Choisir le mode'));
     await tester.pumpAndSettle();
-    expect(find.text('Les packs'), findsOneWidget);
+    expect(find.text('Quelle soirée ?'), findsOneWidget);
 
-    await tester.tap(find.text('Régler la partie'));
+    await tester.tap(find.text('Entre amis'));
     await tester.pumpAndSettle();
     expect(find.text('Les règles'), findsOneWidget);
+    expect(find.text('Mode Entre amis'), findsOneWidget);
+    // The mode turns the bomb on; its endless animation would block pumpAndSettle.
+    state.updateSettings(state.settings.copyWith(bomb: false));
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text("C'est parti"));
     await tester.pumpAndSettle();

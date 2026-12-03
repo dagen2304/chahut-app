@@ -6,6 +6,7 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import 'game_screen.dart';
 import 'online_game_screen.dart';
+import 'packs_screen.dart';
 
 /// Step 3 of the set-up: penalties, intensity, length, extras.
 class SettingsScreen extends StatelessWidget {
@@ -42,6 +43,41 @@ class SettingsScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
               child: Column(
                 children: [
+                  Panel(
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 12,
+                          height: 12,
+                          decoration: BoxDecoration(
+                            color: Color(state.mode.color),
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('Mode ${state.mode.name}', style: TextStyles.section),
+                              Text(
+                                '${state.activePacks.length} packs · ${state.selectedCardCount} cartes',
+                                style: TextStyles.small,
+                              ),
+                            ],
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () => _editPacks(context),
+                          child: Text(
+                            'Packs',
+                            style: TextStyles.label.copyWith(color: Palette.accent),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
                   Panel(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -157,7 +193,6 @@ class SettingsScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    '${state.selectedCardCount} cartes dans le paquet. '
                     'Jouez avec modération : le mode Squats ou Points remplace l\'alcool.',
                     style: TextStyles.small,
                   ),
@@ -171,6 +206,22 @@ class SettingsScreen extends StatelessWidget {
         child: PrimaryButton(
           label: "C'est parti",
           onPressed: () => _start(context, state),
+        ),
+      ),
+    );
+  }
+
+  void _editPacks(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) => Scaffold(
+          body: const SafeArea(child: PacksScreen(flow: false)),
+          bottomNavigationBar: BottomAction(
+            child: PrimaryButton(
+              label: 'Valider les packs',
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+          ),
         ),
       ),
     );

@@ -76,6 +76,15 @@ class CardDef {
 
   /// Physical contact between players: only drawn when the host allows it.
   bool get contact => (extra['x'] as num?)?.toInt() == 1;
+
+  static const groupTypes = {CardType.vote, CardType.eyesClosed, CardType.trial};
+
+  /// Playable by exactly two people.
+  bool get fitsTwo {
+    if (groupTypes.contains(type)) return false;
+    final all = [text, ...extra.values.whereType<String>()].join(' ');
+    return !all.contains('{p3}');
+  }
 }
 
 class Pack {
@@ -226,6 +235,9 @@ class GameSettings {
   /// Allows 18+ cards with physical contact between players.
   final bool contact;
 
+  /// Couple modes: drop cards that need a group (votes, Tribunal…).
+  final bool twoPlayers;
+
   const GameSettings({
     this.mode = PenaltyMode.gorgees,
     this.intensity = 2,
@@ -234,6 +246,7 @@ class GameSettings {
     this.rules = true,
     this.custom = true,
     this.contact = false,
+    this.twoPlayers = false,
   });
 
   GameSettings copyWith({
@@ -244,6 +257,7 @@ class GameSettings {
     bool? rules,
     bool? custom,
     bool? contact,
+    bool? twoPlayers,
   }) {
     return GameSettings(
       mode: mode ?? this.mode,
@@ -253,6 +267,7 @@ class GameSettings {
       rules: rules ?? this.rules,
       custom: custom ?? this.custom,
       contact: contact ?? this.contact,
+      twoPlayers: twoPlayers ?? this.twoPlayers,
     );
   }
 
@@ -264,6 +279,7 @@ class GameSettings {
         'rules': rules,
         'custom': custom,
         'contact': contact,
+        'twoPlayers': twoPlayers,
       };
 
   factory GameSettings.fromJson(Map<String, dynamic> json) {
@@ -279,7 +295,17 @@ class GameSettings {
       rules: json['rules'] as bool? ?? true,
       custom: json['custom'] as bool? ?? true,
       contact: json['contact'] as bool? ?? false,
+      twoPlayers: json['twoPlayers'] as bool? ?? false,
     );
+  }
+
+  /// Whether a card can be drawn with these settings.
+  bool allows(CardDef c) {
+    if (c.level > intensity) return false;
+    if (!rules && c.type == CardType.rule) return false;
+    if (c.contact && !contact) return false;
+    if (twoPlayers && !c.fitsTwo) return false;
+    return true;
   }
 
   static String intensityLabel(int level) {

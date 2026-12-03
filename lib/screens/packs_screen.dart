@@ -57,7 +57,7 @@ class PacksScreen extends StatelessWidget {
         _PackTile(
           pack: pack,
           selected: state.isSelected(pack.id),
-          count: pack.cards.where((c) => c.level <= state.settings.intensity).length,
+          count: pack.cards.where(state.settings.allows).length,
           onTap: () => _toggle(context, state, pack),
         ),
       if (mine != null)

@@ -4,7 +4,7 @@ import '../game/models.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
-import 'packs_screen.dart';
+import 'modes_screen.dart';
 
 /// Players and saved groups. Step 1 of the set-up when [flow] is true,
 /// the "Groupes" tab otherwise.
@@ -220,11 +220,11 @@ class _PlayersScreenState extends State<PlayersScreen> {
       bottomNavigationBar: BottomAction(
         child: PrimaryButton(
           label: canGo
-              ? 'Choisir les packs'
+              ? 'Choisir le mode'
               : 'Encore ${2 - state.players.length} joueur${state.players.isEmpty ? 's' : ''}',
           onPressed: canGo
               ? () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(builder: (_) => const PacksScreen(flow: true)),
+                    MaterialPageRoute<void>(builder: (_) => const ModesScreen()),
                   )
               : null,
         ),

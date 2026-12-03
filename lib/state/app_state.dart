@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../game/engine.dart';
 import '../game/models.dart';
+import '../game/modes.dart';
 import '../online/connection.dart';
 import '../online/sessions.dart';
 
@@ -25,6 +26,7 @@ class AppState extends ChangeNotifier {
     'duo',
     'piment',
     'brulant',
+    'duocoquin',
   ];
   static const customPackId = 'mine';
 
@@ -39,6 +41,7 @@ class AppState extends ChangeNotifier {
   GameSettings settings = const GameSettings();
   List<CustomCard> customCards = [];
   bool adultConfirmed = false;
+  String modeId = 'amis';
 
   GameEngine? game;
   bool loaded = false;
@@ -102,6 +105,7 @@ class AppState extends ChangeNotifier {
           .toList();
     }
     adultConfirmed = json['adult'] as bool? ?? false;
+    modeId = json['mode'] as String? ?? 'amis';
     serverOverride = json['server'] as String? ?? '';
     myName = json['name'] as String? ?? '';
     clientId = json['clientId'] as String? ?? '';
@@ -115,6 +119,7 @@ class AppState extends ChangeNotifier {
       'settings': settings.toJson(),
       'custom': customCards.map((c) => c.toJson()).toList(),
       'adult': adultConfirmed,
+      'mode': modeId,
       'server': serverOverride,
       'name': myName,
       'clientId': clientId,
@@ -191,10 +196,8 @@ class AppState extends ChangeNotifier {
     return list;
   }
 
-  int get selectedCardCount => activePacks
-      .expand((p) => p.cards)
-      .where((c) => c.level <= settings.intensity)
-      .length;
+  int get selectedCardCount =>
+      activePacks.expand((p) => p.cards).where(settings.allows).length;
 
   // ---------- players ----------
 
@@ -253,6 +256,20 @@ class AppState extends ChangeNotifier {
   void deleteGroup(PlayerGroup group) {
     groups = groups.where((g) => g != group).toList();
     _changed();
+  }
+
+  // ---------- modes ----------
+
+  GameMode get mode => GameMode.byId(modeId);
+
+  /// Applies a mode. Returns false when it needs the 18+ confirmation first.
+  bool chooseMode(GameMode m) {
+    if (m.adult && !adultConfirmed) return false;
+    modeId = m.id;
+    if (!m.custom) selectedPacks = Set<String>.from(m.packs);
+    settings = m.apply(settings);
+    _changed();
+    return true;
   }
 
   // ---------- settings ----------

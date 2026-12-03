@@ -4,7 +4,7 @@ import '../online/sessions.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
-import 'packs_screen.dart';
+import 'modes_screen.dart';
 
 /// The host waits for the others, shows the code, then picks the packs.
 class HostLobbyScreen extends StatefulWidget {
@@ -172,10 +172,10 @@ class _HostLobbyScreenState extends State<HostLobbyScreen> {
           ),
           bottomNavigationBar: BottomAction(
             child: PrimaryButton(
-              label: canGo ? 'Choisir les packs' : 'En attente des joueurs…',
+              label: canGo ? 'Choisir le mode' : 'En attente des joueurs…',
               onPressed: canGo
                   ? () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(builder: (_) => const PacksScreen(flow: true)),
+                        MaterialPageRoute<void>(builder: (_) => const ModesScreen()),
                       )
                   : null,
             ),

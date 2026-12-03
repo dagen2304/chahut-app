@@ -5,7 +5,8 @@ Le jeu de soirée pour adultes, sur un seul téléphone qu'on se passe. Flutter,
 ## Ce qu'il y a dedans
 
 - **Deux façons de jouer** : sur un seul téléphone qu'on se passe, ou **en ligne, chacun son téléphone** (l'hôte crée la partie, les autres la rejoignent avec un code à 4 lettres).
-- **11 packs, 440 cartes**, toutes originales : Apéro, Sans filet, Commérages, Confidences, Tu préfères, Tribunal, Chrono, Afterwork, Duo, et deux packs réservés aux adultes, **Piment** (sexy, sans tabou) et **Brûlant** (cru et explicite), protégés par une confirmation 18+.
+- **12 packs, 480 cartes**, toutes originales : Apéro, Sans filet, Commérages, Confidences, Tu préfères, Tribunal, Chrono, Afterwork, Duo, et trois packs réservés aux adultes, **Piment** (sexy, sans tabou), **Brûlant** (cru et explicite) et **Duo coquin** (défis intimes à deux), protégés par une confirmation 18+.
+- **7 modes de jeu** qui règlent packs, intensité et types de cartes : Entre amis, En couple, Couple coquin (18+), Soirée coquine (18+), Brise-glace, Afterwork, Sur mesure. Les modes couple retirent les cartes qui n'ont pas de sens à deux (votes, Tribunal, Yeux fermés).
 - **Défis physiques 18+** (bisous, slows, massages…) désactivés par défaut : l'hôte les active dans les règles, et chaque carte rappelle que chacun peut refuser.
 - **11 types de cartes** : « Je n'ai jamais », Vote, Défi, Duel, Catégorie, Yeux fermés, Question, Règle durable, Tu préfères (A/B), Tribunal et Chrono (avec minuteur).
 - **Mini-jeu Bombe** : un thème, on se passe le téléphone, la mèche dure entre 10 et 40 secondes et personne ne sait combien.

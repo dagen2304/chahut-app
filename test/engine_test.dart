@@ -4,6 +4,7 @@ import 'dart:math';
 
 import 'package:chahut/game/engine.dart';
 import 'package:chahut/game/models.dart';
+import 'package:chahut/game/modes.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _packIds = [
@@ -18,6 +19,7 @@ const _packIds = [
   'duo',
   'piment',
   'brulant',
+  'duocoquin',
 ];
 
 List<Pack> _loadPacks() {
@@ -32,8 +34,8 @@ void main() {
   const players = ['Inès', 'Karim', 'Léa', 'Tom'];
 
   group('packs', () {
-    test('eleven packs of forty cards', () {
-      expect(packs.length, 11);
+    test('twelve packs of forty cards', () {
+      expect(packs.length, 12);
       for (final p in packs) {
         expect(p.cards.length, 40, reason: p.id);
       }
@@ -51,6 +53,40 @@ void main() {
           expect(CardType.labels.containsKey(c.type), isTrue, reason: c.type);
         }
       }
+    });
+  });
+
+  group('modes', () {
+    test('every mode uses existing packs', () {
+      final ids = packs.map((p) => p.id).toSet();
+      for (final m in GameMode.all) {
+        expect(ids.containsAll(m.packs), isTrue, reason: m.id);
+        expect(m.adult, m.packs.any((id) => packs.firstWhere((p) => p.id == id).adult), reason: m.id);
+      }
+    });
+
+    test('couple modes only keep cards playable by two', () {
+      for (final id in ['couple', 'couplecoquin']) {
+        final m = GameMode.byId(id);
+        final g = GameEngine(
+          packs: packs.where((p) => m.packs.contains(p.id)).toList(),
+          players: const ['Léa', 'Tom'],
+          settings: m.apply(const GameSettings(length: 0, bomb: false)),
+          random: Random(4),
+        );
+        expect(g.deckSize, greaterThan(30), reason: id);
+        for (var i = 0; i < 200; i++) {
+          final c = g.next()!;
+          expect(CardDef.groupTypes.contains(c.type), isFalse, reason: c.text);
+        }
+      }
+    });
+
+    test('naughty couple allows contact, afterwork counts points', () {
+      expect(GameMode.byId('couplecoquin').apply(const GameSettings()).contact, isTrue);
+      expect(GameMode.byId('couple').apply(const GameSettings(contact: true)).contact, isFalse);
+      expect(GameMode.byId('afterwork').apply(const GameSettings()).mode, PenaltyMode.points);
+      expect(GameMode.byId('surmesure').custom, isTrue);
     });
   });
 
