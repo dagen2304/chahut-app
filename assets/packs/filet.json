@@ -2,7 +2,7 @@
   "id": "filet",
   "name": "Sans filet",
   "desc": "Défis à relever ou à payer",
-  "color": "#E8452C",
+  "color": "#D9CFC2",
   "adult": false,
   "cards": [
     ["d", "{p1}, laisse {p2} écrire ton prochain statut. Il reste en ligne une heure. Refus : {T} {4}.", 2],

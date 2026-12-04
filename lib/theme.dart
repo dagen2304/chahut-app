@@ -14,9 +14,20 @@ class Palette {
   static const muted = Color(0xFFB3AAB1);
   static const accent = Color(0xFFFF5A36);
   static const champagne = Color(0xFFE3C58F);
-  static const optionA = Color(0xFFE9E5EF);
-  static const optionB = Color(0xFFEFE6D8);
+
+  /// The one neutral tone for packs, modes and avatars.
+  static const sand = Color(0xFFD9CFC2);
+
+  /// Marks 18+ content, and nothing else.
+  static const wine = Color(0xFF7A1F30);
+  static const backCard1 = Color(0xFF3A3439);
+  static const backCard2 = Color(0xFF4A434C);
+  static const optionA = Color(0xFFECE6DD);
+  static const optionB = Color(0xFFECE6DD);
 }
+
+/// Ink on light colours, paper on dark ones.
+Color onColor(Color c) => c.computeLuminance() < 0.2 ? Palette.paper : Palette.ink;
 
 class Fonts {
   static const display = 'Manrope';

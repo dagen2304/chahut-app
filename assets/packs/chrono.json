@@ -2,7 +2,7 @@
   "id": "chrono",
   "name": "Chrono",
   "desc": "Contre la montre",
-  "color": "#B9854A",
+  "color": "#D9CFC2",
   "adult": false,
   "cards": [
     ["k", "{p1}, cite 6 pays qui commencent par « M ».", 1, {"s": 20}],

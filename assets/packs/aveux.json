@@ -2,7 +2,7 @@
   "id": "aveux",
   "name": "Confidences",
   "desc": "Yeux fermés et aveux",
-  "color": "#6F9FB0",
+  "color": "#D9CFC2",
   "adult": false,
   "cards": [
     ["y", "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous avez déjà menti à quelqu'un dans cette pièce. {p1} annonce seulement le nombre.", 1],

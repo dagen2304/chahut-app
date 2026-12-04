@@ -208,10 +208,9 @@ class _CardStack extends StatelessWidget {
   Widget build(BuildContext context) {
     final game = state.game!;
     final pack = state.packById(card.packId) ?? game.packById(card.packId);
-    final color = card.isRuleEnd ? Palette.accent : Color(pack?.color ?? 0xFFE3C58F);
-    final others = game.packs.map((p) => Color(p.color)).toList();
-    final back1 = others.isEmpty ? color : others[game.drawn % others.length];
-    final back2 = others.isEmpty ? color : others[(game.drawn + 1) % others.length];
+    final color = card.isRuleEnd ? Palette.accent : Color(pack?.color ?? 0xFFD9CFC2);
+    const back1 = Palette.backCard1;
+    const back2 = Palette.backCard2;
 
     Widget ghost(Color c, double deg, EdgeInsets inset) => Positioned.fill(
           child: Padding(
@@ -306,20 +305,24 @@ class GameCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     CardType.label(card.type),
-                    style: TextStyles.section.copyWith(color: Palette.ink, fontSize: 14),
+                    style: TextStyles.section.copyWith(color: onColor(color), fontSize: 14),
                   ),
                 ),
                 if (card.ruleDuration != null)
                   Text(
                     'pendant ${card.ruleDuration} cartes',
-                    style: TextStyles.label.copyWith(color: Palette.ink, fontSize: 12),
+                    style: TextStyles.label.copyWith(color: onColor(color), fontSize: 12),
                   )
                 else if (!card.isRuleEnd) ...[
-                  Avatar(name: card.reader, color: readerColor, size: 26),
+                  Avatar(
+                    name: card.reader,
+                    color: onColor(color) == Palette.ink ? 0xFF141215 : 0xFFF6F2EC,
+                    size: 26,
+                  ),
                   const SizedBox(width: 6),
                   Text(
                     '${card.reader} lit',
-                    style: TextStyles.label.copyWith(color: Palette.ink, fontSize: 13),
+                    style: TextStyles.label.copyWith(color: onColor(color), fontSize: 13),
                   ),
                 ],
               ],
@@ -756,7 +759,7 @@ class BombPainter extends CustomPainter {
       }
       path.close();
       canvas.drawPath(path, burst);
-      canvas.drawCircle(c, r * 0.7, Paint()..color = Palette.champagne);
+      canvas.drawCircle(c, r * 0.7, Paint()..color = Palette.sand);
       return;
     }
 
@@ -789,7 +792,7 @@ class BombPainter extends CustomPainter {
     canvas.drawPath(
       fuse,
       Paint()
-        ..color = Palette.champagne
+        ..color = Palette.sand
         ..style = PaintingStyle.stroke
         ..strokeWidth = 5
         ..strokeCap = StrokeCap.round,

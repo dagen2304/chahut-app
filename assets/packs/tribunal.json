@@ -2,7 +2,7 @@
   "id": "tribunal",
   "name": "Tribunal",
   "desc": "Le groupe juge",
-  "color": "#8D6AA3",
+  "color": "#D9CFC2",
   "adult": false,
   "cards": [
     ["t", "{p1} est accusé·e d'être toujours en retard, à chaque soirée.", 1],

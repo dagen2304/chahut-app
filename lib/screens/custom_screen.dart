@@ -140,17 +140,17 @@ class _CustomScreenState extends State<CustomScreen> {
                       children: [
                         _TokenButton(
                           label: '+ Joueur',
-                          color: const Color(0xFF6F9FB0),
+                          color: Palette.sand,
                           onTap: () => _insert('{p1}'),
                         ),
                         _TokenButton(
                           label: '+ 2e joueur',
-                          color: const Color(0xFFD98A9B),
+                          color: Palette.sand,
                           onTap: () => _insert('{p2}'),
                         ),
                         _TokenButton(
                           label: '+ Pénalité',
-                          color: Palette.champagne,
+                          color: Palette.sand,
                           onTap: () => _insert('{T} {2}'),
                         ),
                       ],
@@ -177,7 +177,7 @@ class _CustomScreenState extends State<CustomScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Container(
-                      color: Palette.accent,
+                      color: Palette.sand,
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                       child: Text(
                         '${CardType.label(_type)} · Mes cartes',

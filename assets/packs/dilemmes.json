@@ -2,7 +2,7 @@
   "id": "dilemmes",
   "name": "Tu préfères",
   "desc": "Dilemmes impossibles",
-  "color": "#7E8CCB",
+  "color": "#D9CFC2",
   "adult": false,
   "cards": [
     ["p", "Tu préfères…", 1, {"a": "Lire tout haut tes messages de l'an dernier", "b": "Laisser {p1} écrire ta prochaine story"}],

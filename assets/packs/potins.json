@@ -2,7 +2,7 @@
   "id": "potins",
   "name": "Commérages",
   "desc": "Rumeurs et jalousies",
-  "color": "#D98A9B",
+  "color": "#D9CFC2",
   "adult": false,
   "cards": [
     ["v", "Qui ici a le plus d'ex dont on n'a jamais entendu parler ?", 2],

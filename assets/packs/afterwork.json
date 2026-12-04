@@ -2,7 +2,7 @@
   "id": "afterwork",
   "name": "Afterwork",
   "desc": "Entre collègues",
-  "color": "#A9A9B3",
+  "color": "#D9CFC2",
   "adult": false,
   "cards": [
     ["j", "Je n'ai jamais fait semblant d'être en réunion pour éviter quelqu'un.", 1],

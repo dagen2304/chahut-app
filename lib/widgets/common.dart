@@ -236,7 +236,7 @@ class Avatar extends StatelessWidget {
           fontFamily: Fonts.display,
           fontWeight: FontWeight.w700,
           fontSize: size * 0.36,
-          color: Palette.ink,
+          color: onColor(Color(color)),
         ),
       ),
     );

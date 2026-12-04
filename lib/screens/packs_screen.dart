@@ -173,7 +173,7 @@ class _PackTile extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
             side: BorderSide(
-              color: selected ? color : const Color(0x0FFFFFFF),
+              color: selected ? Palette.accent : const Color(0x0FFFFFFF),
               width: 2,
             ),
           ),
@@ -218,7 +218,7 @@ class _PackTile extends StatelessWidget {
                       child: Container(
                         width: 24,
                         height: 24,
-                        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+                        decoration: const BoxDecoration(color: Palette.accent, shape: BoxShape.circle),
                         child: const Icon(Icons.check_rounded, size: 16, color: Palette.ink),
                       ),
                     )

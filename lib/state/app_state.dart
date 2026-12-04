@@ -201,17 +201,8 @@ class AppState extends ChangeNotifier {
 
   // ---------- players ----------
 
-  static const avatarColors = [
-    0xFFE3C58F,
-    0xFFE8452C,
-    0xFF6F9FB0,
-    0xFFD98A9B,
-    0xFFB9854A,
-    0xFF7E8CCB,
-    0xFFC2477A,
-    0xFFA9A9B3,
-    0xFF8D6AA3,
-  ];
+  /// One neutral tone for every player: names, not colours, tell them apart.
+  static const avatarColors = [0xFFD9CFC2];
 
   int colorFor(String player) {
     final i = players.indexOf(player);

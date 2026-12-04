@@ -2,7 +2,7 @@
   "id": "duocoquin",
   "name": "Duo coquin",
   "desc": "À deux, intime et osé, 18+",
-  "color": "#B23A5E",
+  "color": "#7A1F30",
   "adult": true,
   "cards": [
     ["d", "{p1}, embrasse {p2} pendant dix secondes, sans t'arrêter.", 1, {"x": 1}],

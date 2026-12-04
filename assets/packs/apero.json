@@ -2,7 +2,7 @@
   "id": "apero",
   "name": "Apéro",
   "desc": "Pour chauffer la salle",
-  "color": "#E3C58F",
+  "color": "#D9CFC2",
   "adult": false,
   "cards": [
     ["j", "Je n'ai jamais raté un avion, un train ou un bus longue distance.", 1],

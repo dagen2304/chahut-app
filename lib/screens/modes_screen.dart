@@ -91,7 +91,7 @@ class _ModeTile extends StatelessWidget {
         color: Palette.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
-          side: BorderSide(color: selected ? color : const Color(0x0FFFFFFF), width: 2),
+          side: BorderSide(color: selected ? Palette.accent : const Color(0x0FFFFFFF), width: 2),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(18),
@@ -107,7 +107,7 @@ class _ModeTile extends StatelessWidget {
                   decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(14)),
                   child: Text(
                     mode.name.characters.first,
-                    style: TextStyles.section.copyWith(color: Palette.ink, fontSize: 18),
+                    style: TextStyles.section.copyWith(color: onColor(color), fontSize: 18),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -151,7 +151,7 @@ class _ModeTile extends StatelessWidget {
                 const SizedBox(width: 8),
                 Icon(
                   selected ? Icons.check_circle_rounded : Icons.chevron_right_rounded,
-                  color: selected ? color : Palette.muted,
+                  color: selected ? Palette.accent : Palette.muted,
                 ),
               ],
             ),

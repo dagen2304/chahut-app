@@ -61,7 +61,7 @@ class EndScreen extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  Avatar(name: top.key, color: state.colorFor(top.key), size: 72),
+                  Avatar(name: top.key, color: 0xFFFF5A36, size: 72),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(

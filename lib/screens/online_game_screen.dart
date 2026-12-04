@@ -226,7 +226,7 @@ class _PlayView extends StatelessWidget {
     }
 
     final pack = state.packById(card.packId);
-    final color = card.isRuleEnd ? Palette.accent : Color(pack?.color ?? 0xFFE3C58F);
+    final color = card.isRuleEnd ? Palette.accent : Color(pack?.color ?? 0xFFD9CFC2);
     final kind = AnswerKind.of(card.type);
 
     return Column(
@@ -680,7 +680,7 @@ class _OverView extends StatelessWidget {
             decoration: BoxDecoration(color: Palette.paper, borderRadius: BorderRadius.circular(24)),
             child: Row(
               children: [
-                Avatar(name: top.key, color: _colorOf(table, top.key), size: 64),
+                Avatar(name: top.key, color: 0xFFFF5A36, size: 64),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(

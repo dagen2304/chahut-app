@@ -2,7 +2,7 @@
   "id": "duo",
   "name": "Duo",
   "desc": "À deux, en couple",
-  "color": "#C2477A",
+  "color": "#D9CFC2",
   "adult": false,
   "cards": [
     ["q", "{p1}, quel est ton souvenir préféré avec {p2} ?", 1],

@@ -309,8 +309,8 @@ class _HeroCards extends StatelessWidget {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            back(const Color(0xFFE8452C), -12 * math.pi / 180, const Offset(-40, 10)),
-            back(const Color(0xFF6F9FB0), 9 * math.pi / 180, const Offset(40, 0)),
+            back(Palette.backCard1, -12 * math.pi / 180, const Offset(-40, 10)),
+            back(Palette.backCard2, 9 * math.pi / 180, const Offset(40, 0)),
             Transform.rotate(
               angle: -2 * math.pi / 180,
               child: Container(
@@ -329,7 +329,7 @@ class _HeroCards extends StatelessWidget {
                   children: [
                     Container(
                       width: double.infinity,
-                      color: Palette.champagne,
+                      color: Palette.sand,
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                       child: Text(
                         "Je n'ai jamais",
