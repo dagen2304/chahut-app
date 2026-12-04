@@ -135,7 +135,11 @@ class _HomeTab extends StatelessWidget {
         Row(
           children: [
             const Expanded(
-              child: Align(alignment: Alignment.centerLeft, child: ChahutLogo(size: 26)),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: ChahutLogo(size: 26),
+              ),
             ),
             HeaderChip(
               icon: Icons.wifi_rounded,

@@ -58,10 +58,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Partie en pause'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Squats'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Squats'));
     await tester.pumpAndSettle();
     expect(state.game!.words.unitPlural, 'squats');
 
+    await tester.ensureVisible(find.text('Reprendre'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Reprendre'));
     await tester.pumpAndSettle();
     expect(find.text('Partie en pause'), findsNothing);
