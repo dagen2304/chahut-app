@@ -135,9 +135,9 @@ class _OnlineHomeScreenState extends State<OnlineHomeScreen> {
               ],
             ),
             const SizedBox(height: 8),
-            const Text(
-              'Chacun sur son téléphone : les votes, verdicts et réponses secrètes se font en privé.',
-              style: TextStyles.small,
+            Text(
+              'Chacun sur son téléphone : votes, verdicts et réponses secrètes se font en privé.',
+              style: TextStyles.body.copyWith(color: Palette.muted, fontSize: 15),
             ),
             const SizedBox(height: 18),
             const Text('Ton prénom', style: TextStyles.label),
@@ -154,14 +154,14 @@ class _OnlineHomeScreenState extends State<OnlineHomeScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Créer une partie', style: TextStyles.section),
+                  Text('Créer une partie', style: TextStyles.section.copyWith(fontSize: 18, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
                   const Text(
-                    'Tu choisis les packs et tu fais avancer les cartes. Les autres rejoignent avec un code.',
+                    'Tu choisis le mode et tu fais avancer les cartes. Les autres rejoignent avec un code.',
                     style: TextStyles.small,
                   ),
                   const SizedBox(height: 12),
-                  PrimaryButton(label: 'Créer la partie', height: 54, onPressed: () => _create(state)),
+                  PrimaryButton(label: 'Créer la partie', onPressed: () => _create(state)),
                 ],
               ),
             ),
@@ -170,7 +170,9 @@ class _OnlineHomeScreenState extends State<OnlineHomeScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Rejoindre une partie', style: TextStyles.section),
+                  Text('Rejoindre une partie', style: TextStyles.section.copyWith(fontSize: 18, fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 4),
+                  const Text('Code de la partie', style: TextStyles.label),
                   const SizedBox(height: 10),
                   TextField(
                     controller: _code,
@@ -210,17 +212,20 @@ class _OnlineHomeScreenState extends State<OnlineHomeScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 child: Row(
                   children: [
-                    Icon(
-                      endpoint == null ? Icons.cloud_off_rounded : Icons.cloud_done_outlined,
-                      color: endpoint == null ? Palette.accent : Palette.muted,
-                      size: 20,
+                    Container(
+                      width: 10,
+                      height: 10,
+                      decoration: BoxDecoration(
+                        color: endpoint == null ? Palette.accent : Palette.online,
+                        shape: BoxShape.circle,
+                      ),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
                         endpoint == null
                             ? 'Aucun serveur configuré. Touche pour indiquer son adresse.'
-                            : 'Serveur : ${endpoint.host}',
+                            : 'Serveur ${endpoint.host}',
                         style: TextStyles.small,
                       ),
                     ),

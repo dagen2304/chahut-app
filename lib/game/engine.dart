@@ -33,6 +33,9 @@ class DrawnCard {
   /// Players named on the card, in order ({p1}, {p2}, {p3}).
   final List<String> names;
 
+  /// Physical contact between players: anyone may refuse, at no cost.
+  final bool contact;
+
   const DrawnCard({
     required this.type,
     required this.packId,
@@ -46,6 +49,7 @@ class DrawnCard {
     this.ruleDuration,
     this.bombTheme,
     this.names = const [],
+    this.contact = false,
   });
 
   bool get isBomb => type == CardType.bomb;
@@ -64,6 +68,7 @@ class DrawnCard {
         if (ruleDuration != null) 'd': ruleDuration,
         if (bombTheme != null) 'bomb': bombTheme,
         'names': names,
+        if (contact) 'x': true,
       };
 
   factory DrawnCard.fromJson(Map<String, dynamic> json) => DrawnCard(
@@ -79,6 +84,7 @@ class DrawnCard {
         ruleDuration: (json['d'] as num?)?.toInt(),
         bombTheme: json['bomb'] as String?,
         names: json['names'] is List ? List<String>.from(json['names'] as List) : const [],
+        contact: json['x'] == true,
       );
 }
 
@@ -119,7 +125,7 @@ String fillTemplate(String template, List<String> names, PenaltyWords words) {
 class GameEngine {
   final List<Pack> packs;
   final List<String> players;
-  final GameSettings settings;
+  GameSettings settings;
   final List<String> bombThemes;
   final Random _rng;
 
@@ -273,7 +279,7 @@ class GameEngine {
         break;
     }
     if (def.contact) {
-      const consent = 'Chacun reste libre de refuser : refus = {2}.';
+      const consent = 'Chacun reste libre de refuser, sans aucune pénalité.';
       footer = footer == null ? consent : '$footer $consent';
     }
 
@@ -289,6 +295,7 @@ class GameEngine {
       seconds: def.type == CardType.timed ? def.seconds : null,
       ruleDuration: def.type == CardType.rule ? def.ruleDuration : null,
       names: names,
+      contact: def.contact,
     );
 
     if (def.type == CardType.rule) {
@@ -300,6 +307,35 @@ class GameEngine {
       ));
     }
     return current;
+  }
+
+  /// Changes the settings mid-game. Cards already drawn stay as they are;
+  /// the rest of the deck is rebuilt when the card filter changed.
+  void updateSettings(GameSettings value) {
+    final old = settings;
+    settings = value;
+    final filterChanged = old.intensity != value.intensity ||
+        old.rules != value.rules ||
+        old.contact != value.contact ||
+        old.twoPlayers != value.twoPlayers;
+    if (filterChanged) {
+      final previous = List<CardDef>.from(_deck);
+      final previousIndex = _index;
+      _buildDeck();
+      if (_deck.isEmpty) {
+        // Nothing matches: keep the old deck rather than stop the game.
+        settings = value.copyWith(
+          intensity: old.intensity,
+          rules: old.rules,
+          contact: old.contact,
+          twoPlayers: old.twoPlayers,
+        );
+        _deck
+          ..clear()
+          ..addAll(previous);
+        _index = previousIndex;
+      }
+    }
   }
 
   /// Rules shown in the banner: the one just drawn is already on the card.

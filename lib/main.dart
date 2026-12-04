@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'screens/age_gate_screen.dart';
 import 'screens/home_shell.dart';
 import 'state/app_state.dart';
 import 'theme.dart';
+import 'widgets/common.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -42,11 +44,10 @@ class _Boot extends StatelessWidget {
     final state = AppScope.of(context);
     if (!state.loaded) {
       return const Scaffold(
-        body: Center(
-          child: Text('Chahut.', style: TextStyles.hero),
-        ),
+        body: Center(child: ChahutLogo(size: 34)),
       );
     }
+    if (!state.ageOk) return const AgeGateScreen();
     return const HomeShell();
   }
 }

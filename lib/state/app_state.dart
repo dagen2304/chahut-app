@@ -41,6 +41,9 @@ class AppState extends ChangeNotifier {
   GameSettings settings = const GameSettings();
   List<CustomCard> customCards = [];
   bool adultConfirmed = false;
+
+  /// Answered "J'ai 18 ans ou plus" on the first launch.
+  bool ageOk = false;
   String modeId = 'amis';
 
   GameEngine? game;
@@ -105,6 +108,7 @@ class AppState extends ChangeNotifier {
           .toList();
     }
     adultConfirmed = json['adult'] as bool? ?? false;
+    ageOk = json['age'] as bool? ?? false;
     modeId = json['mode'] as String? ?? 'amis';
     serverOverride = json['server'] as String? ?? '';
     myName = json['name'] as String? ?? '';
@@ -119,6 +123,7 @@ class AppState extends ChangeNotifier {
       'settings': settings.toJson(),
       'custom': customCards.map((c) => c.toJson()).toList(),
       'adult': adultConfirmed,
+      'age': ageOk,
       'mode': modeId,
       'server': serverOverride,
       'name': myName,
@@ -179,15 +184,24 @@ class AppState extends ChangeNotifier {
     _changed();
   }
 
+  void passAgeGate() {
+    ageOk = true;
+    _changed();
+  }
+
+  /// Ticks every pack except the 18+ ones, or unticks them all.
   void selectAllPacks() {
-    final all = packs.where((p) => !p.adult || adultConfirmed).map((p) => p.id);
+    final all = packs.where((p) => !p.adult).map((p) => p.id).toSet();
     if (selectedPacks.containsAll(all)) {
-      selectedPacks.clear();
+      selectedPacks.removeAll(all);
     } else {
       selectedPacks.addAll(all);
     }
     _changed();
   }
+
+  bool get allPacksSelected =>
+      selectedPacks.containsAll(packs.where((p) => !p.adult).map((p) => p.id));
 
   List<Pack> get activePacks {
     final list = packs.where((p) => selectedPacks.contains(p.id)).toList();
@@ -229,6 +243,18 @@ class AppState extends ChangeNotifier {
     _changed();
   }
 
+  /// Changes the reading order.
+  void movePlayer(int from, int to) {
+    if (from < 0 || from >= players.length) return;
+    final list = List<String>.from(players);
+    final p = list.removeAt(from);
+    var target = to > from ? to - 1 : to;
+    target = target.clamp(0, list.length).toInt();
+    list.insert(target, p);
+    players = list;
+    _changed();
+  }
+
   void saveGroup(String rawName) {
     final name = rawName.trim();
     if (name.isEmpty || players.isEmpty) return;
@@ -266,7 +292,13 @@ class AppState extends ChangeNotifier {
   // ---------- settings ----------
 
   void updateSettings(GameSettings value) {
-    settings = value;
+    final g = game;
+    if (g != null && !g.over) {
+      g.updateSettings(value);
+      settings = g.settings;
+    } else {
+      settings = value;
+    }
     _changed();
   }
 
@@ -303,6 +335,12 @@ class AppState extends ChangeNotifier {
     game!.next();
     notifyListeners();
     return null;
+  }
+
+  /// Applies a mode then starts a game with it.
+  String? startWithMode(GameMode m) {
+    if (!chooseMode(m)) return 'Ce mode est réservé aux adultes.';
+    return startGame();
   }
 
   void nextCard() {

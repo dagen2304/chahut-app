@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../theme.dart';
@@ -36,7 +38,7 @@ class PrimaryButton extends StatelessWidget {
               child: Text(
                 label,
                 style: TextStyles.button.copyWith(
-                  color: enabled ? Palette.ink : Palette.muted,
+                  color: enabled ? onColor(color) : Palette.muted,
                 ),
               ),
             ),
@@ -209,7 +211,18 @@ class StepHeader extends StatelessWidget {
   }
 }
 
-/// Coloured circle with the player's initial.
+/// Two letters of the player's name, so that Léa and Léo stay apart.
+String initialsOf(String name) {
+  final clean = name.trim();
+  if (clean.isEmpty) return '?';
+  final words = clean.split(RegExp(r'\s+'));
+  if (words.length > 1) {
+    return (words[0].characters.first + words[1].characters.first).toUpperCase();
+  }
+  return clean.characters.take(2).toString().toUpperCase();
+}
+
+/// Round badge with the player's initials.
 class Avatar extends StatelessWidget {
   final String name;
   final int color;
@@ -218,13 +231,13 @@ class Avatar extends StatelessWidget {
   const Avatar({
     super.key,
     required this.name,
-    required this.color,
+    this.color = 0xFFD9CFC2,
     this.size = 58,
   });
 
   @override
   Widget build(BuildContext context) {
-    final initial = name.isEmpty ? '?' : name.characters.first.toUpperCase();
+    final initial = initialsOf(name);
     return Container(
       width: size,
       height: size,
@@ -235,7 +248,7 @@ class Avatar extends StatelessWidget {
         style: TextStyle(
           fontFamily: Fonts.display,
           fontWeight: FontWeight.w700,
-          fontSize: size * 0.36,
+          fontSize: size * 0.34,
           color: onColor(Color(color)),
         ),
       ),
@@ -249,6 +262,7 @@ class Segmented<T> extends StatelessWidget {
   final T selected;
   final String Function(T) labelOf;
   final ValueChanged<T> onChanged;
+  final Color rail;
 
   const Segmented({
     super.key,
@@ -256,6 +270,7 @@ class Segmented<T> extends StatelessWidget {
     required this.selected,
     required this.labelOf,
     required this.onChanged,
+    this.rail = Palette.ground,
   });
 
   @override
@@ -263,7 +278,7 @@ class Segmented<T> extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: Palette.ground,
+        color: rail,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
@@ -286,6 +301,8 @@ class Segmented<T> extends StatelessWidget {
                   ),
                   child: Text(
                     labelOf(v),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyles.label.copyWith(
                       color: on ? Palette.ink : Palette.text,
                     ),
@@ -352,7 +369,7 @@ class ToggleRow extends StatelessWidget {
                   width: 24,
                   height: 24,
                   decoration: const BoxDecoration(
-                    color: Colors.white,
+                    color: Palette.paper,
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -394,4 +411,235 @@ void showSnack(BuildContext context, String message) {
         behavior: SnackBarBehavior.floating,
       ),
     );
+}
+
+/// "18+" badge: paper on dark surfaces, so it reads at a glance.
+class Badge18 extends StatelessWidget {
+  final bool onLight;
+
+  const Badge18({super.key, this.onLight = false});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+      decoration: BoxDecoration(
+        color: onLight ? Palette.wine : Palette.paper,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Text(
+        '18+',
+        style: TextStyle(
+          fontFamily: Fonts.display,
+          fontSize: 12,
+          fontWeight: FontWeight.w800,
+          color: onLight ? Palette.paper : Palette.wine,
+        ),
+      ),
+    );
+  }
+}
+
+/// Intensity, in words: Tranquille, Ça chauffe, Sans limite.
+class IntensityTag extends StatelessWidget {
+  final int level;
+
+  const IntensityTag({super.key, required this.level});
+
+  static String label(int level) {
+    switch (level) {
+      case 1:
+        return 'Tranquille';
+      case 2:
+        return 'Ça chauffe';
+      default:
+        return 'Sans limite';
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Color bg;
+    final Color fg;
+    if (level <= 1) {
+      bg = const Color(0xFF3A3439);
+      fg = Palette.text;
+    } else if (level == 2) {
+      bg = Palette.sand;
+      fg = Palette.ink;
+    } else {
+      bg = Palette.paper;
+      fg = Palette.ink;
+    }
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(8)),
+      child: Text(
+        label(level),
+        style: TextStyle(
+          fontFamily: Fonts.body,
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+          color: fg,
+        ),
+      ),
+    );
+  }
+}
+
+/// Chahut's mark: a thick "C" shouting three strokes.
+class ChahutMark extends StatelessWidget {
+  final double height;
+  final Color cColor;
+  final Color strokeColor;
+
+  const ChahutMark({
+    super.key,
+    required this.height,
+    this.cColor = Palette.paper,
+    this.strokeColor = Palette.accent,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      size: Size(height * 82 / 68, height),
+      painter: _MarkPainter(cColor, strokeColor),
+    );
+  }
+}
+
+class _MarkPainter extends CustomPainter {
+  final Color cColor;
+  final Color strokeColor;
+
+  _MarkPainter(this.cColor, this.strokeColor);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final k = size.height / 68;
+    canvas.save();
+    canvas.scale(k);
+    canvas.translate(-12, -18);
+    final c = Paint()
+      ..color = cColor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 15
+      ..strokeCap = StrokeCap.round;
+    canvas.drawArc(
+      Rect.fromCircle(center: const Offset(46, 52), radius: 24),
+      40 * math.pi / 180,
+      280 * math.pi / 180,
+      false,
+      c,
+    );
+    final s = Paint()
+      ..color = strokeColor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5.5
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(const Offset(76, 52), const Offset(88, 52), s);
+    canvas.drawLine(const Offset(74, 39), const Offset(83, 32), s);
+    canvas.drawLine(const Offset(74, 65), const Offset(83, 72), s);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_MarkPainter old) => old.cColor != cColor || old.strokeColor != strokeColor;
+}
+
+/// The mark followed by the word "Chahut".
+class ChahutLogo extends StatelessWidget {
+  final double size;
+  final Color color;
+
+  const ChahutLogo({super.key, this.size = 26, this.color = Palette.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: 'Chahut',
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ChahutMark(height: size * 0.95, cColor: color),
+          SizedBox(width: size * 0.22),
+          Text(
+            'Chahut',
+            style: TextStyle(
+              fontFamily: Fonts.display,
+              fontWeight: FontWeight.w800,
+              fontSize: size,
+              height: 1,
+              letterSpacing: -0.03 * size,
+              color: color,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Small rounded chip with an icon, used in headers ("En ligne").
+class HeaderChip extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  const HeaderChip({super.key, required this.icon, required this.label, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      shape: const StadiumBorder(side: BorderSide(color: Palette.line, width: 2)),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: onTap,
+        child: SizedBox(
+          height: 44,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, size: 18, color: Palette.text),
+                const SizedBox(width: 6),
+                Text(label, style: TextStyles.label),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Asks once whether every player is an adult, before 18+ content.
+Future<bool> confirmAdult(BuildContext context) async {
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      backgroundColor: Palette.surface,
+      title: const Text('Réservé aux adultes', style: TextStyles.section),
+      content: const Text(
+        'Ce contenu parle ouvertement de sexe et peut proposer des défis physiques entre joueurs. '
+        'Tous les joueurs ont-ils 18 ans ou plus, et sont-ils d’accord pour ce type de jeu ?',
+        style: TextStyles.body,
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: const Text('Non', style: TextStyles.label),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text('Oui, tous majeurs', style: TextStyles.label.copyWith(color: Palette.accent)),
+        ),
+      ],
+    ),
+  );
+  return ok == true;
 }

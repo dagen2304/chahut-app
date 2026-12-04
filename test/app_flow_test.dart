@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('from the home screen to a few cards', (tester) async {
+  Future<AppState> boot(WidgetTester tester) async {
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
@@ -13,39 +13,68 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final state = AppState();
     await tester.runAsync(state.load);
-    // The bomb animates forever, which would keep pumpAndSettle busy.
-    state.updateSettings(state.settings.copyWith(bomb: false));
-
     await tester.pumpWidget(ChahutApp(state: state));
     await tester.pumpAndSettle();
-    expect(find.text('Nouvelle partie'), findsOneWidget);
+    return state;
+  }
 
-    await tester.tap(find.text('Nouvelle partie'));
-    await tester.pumpAndSettle();
-    expect(find.text('Qui joue ?'), findsOneWidget);
+  testWidgets('age screen, then a mode, then a few cards', (tester) async {
+    final state = await boot(tester);
 
-    await tester.tap(find.text('Choisir le mode'));
+    expect(find.text('Un jeu de soirée pour adultes'), findsOneWidget);
+    await tester.tap(find.text('J’ai 18 ans ou plus'));
     await tester.pumpAndSettle();
-    expect(find.text('Quelle soirée ?'), findsOneWidget);
+    expect(state.ageOk, isTrue);
+    expect(find.text('Choisis ta soirée'), findsOneWidget);
 
     await tester.tap(find.text('Entre amis'));
     await tester.pumpAndSettle();
-    expect(find.text('Les règles'), findsOneWidget);
-    expect(find.text('Mode Entre amis'), findsOneWidget);
-    // The mode turns the bomb on; its endless animation would block pumpAndSettle.
+    expect(state.game, isNotNull);
+    expect(state.modeId, 'amis');
+    // Keep the bomb away: this test only walks through cards.
     state.updateSettings(state.settings.copyWith(bomb: false));
     await tester.pumpAndSettle();
-
-    await tester.tap(find.text("C'est parti"));
-    await tester.pumpAndSettle();
-    expect(find.text('Carte suivante'), findsOneWidget);
-    expect(state.game, isNotNull);
+    expect(find.text('Touche l’écran pour continuer'), findsOneWidget);
 
     for (var i = 0; i < 5; i++) {
-      await tester.tap(find.text('Carte suivante'));
+      await tester.tap(find.text('Touche l’écran pour continuer'));
       await tester.pumpAndSettle();
     }
     expect(state.game!.drawn, greaterThanOrEqualTo(5));
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('pause sheet changes the penalties mid-game', (tester) async {
+    final state = await boot(tester);
+    state.passAgeGate();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Entre amis'));
+    await tester.pumpAndSettle();
+    state.updateSettings(state.settings.copyWith(bomb: false));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Pause et réglages'));
+    await tester.pumpAndSettle();
+    expect(find.text('Partie en pause'), findsOneWidget);
+
+    await tester.tap(find.text('Squats'));
+    await tester.pumpAndSettle();
+    expect(state.game!.words.unitPlural, 'squats');
+
+    await tester.tap(find.text('Reprendre'));
+    await tester.pumpAndSettle();
+    expect(find.text('Partie en pause'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('players can be reordered from the app state', (tester) async {
+    final state = await boot(tester);
+    state.passAgeGate();
+    await tester.pumpAndSettle();
+
+    final first = state.players.first;
+    state.movePlayer(0, state.players.length);
+    expect(state.players.last, first);
   });
 }

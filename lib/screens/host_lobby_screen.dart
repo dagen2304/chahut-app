@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../online/sessions.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import 'modes_screen.dart';
+import 'online_game_screen.dart';
 
-/// The host waits for the others, shows the code, then picks the packs.
+/// The host shows the code, picks the mode and launches the game.
 class HostLobbyScreen extends StatefulWidget {
   const HostLobbyScreen({super.key});
 
@@ -30,6 +32,17 @@ class _HostLobbyScreenState extends State<HostLobbyScreen> {
     final navigator = Navigator.of(context);
     await state.leaveOnline();
     navigator.popUntil((r) => r.isFirst);
+  }
+
+  void _start(AppState state) {
+    final error = state.startOnlineGame();
+    if (error != null) {
+      showSnack(context, error);
+      return;
+    }
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(builder: (_) => const OnlineGameScreen()),
+    );
   }
 
   @override
@@ -61,64 +74,89 @@ class _HostLobbyScreenState extends State<HostLobbyScreen> {
                   children: [
                     CircleIconButton(
                       icon: Icons.close_rounded,
-                      tooltip: 'Quitter',
+                      tooltip: 'Fermer le salon',
                       onPressed: () => _leave(state),
                     ),
                     const SizedBox(width: 12),
                     const Expanded(child: Text('Le salon', style: TextStyles.title)),
                   ],
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 16),
                 _CodeCard(code: host.code, notice: host.notice),
-                const SizedBox(height: 20),
+                const SizedBox(height: 12),
+                Material(
+                  color: Palette.surface,
+                  borderRadius: BorderRadius.circular(16),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(16),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(builder: (_) => const ModePickerScreen()),
+                    ),
+                    child: SizedBox(
+                      height: 52,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text('Mode : ${state.mode.name}', style: TextStyles.label.copyWith(fontSize: 15)),
+                            ),
+                            Text('Changer', style: TextStyles.label.copyWith(color: Palette.accent)),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 18),
                 Text(
                   '${players.length} joueur${players.length > 1 ? 's' : ''}',
                   style: TextStyles.section,
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 8),
                 for (final p in players)
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
+                    padding: const EdgeInsets.only(bottom: 6),
                     child: Container(
-                      padding: const EdgeInsets.fromLTRB(10, 8, 4, 8),
-                      decoration: BoxDecoration(
-                        color: Palette.surface,
-                        borderRadius: BorderRadius.circular(16),
-                      ),
+                      height: 52,
+                      padding: const EdgeInsets.only(left: 10),
+                      decoration: BoxDecoration(color: Palette.surface, borderRadius: BorderRadius.circular(14)),
                       child: Row(
                         children: [
-                          Avatar(
-                            name: p.name,
-                            color: AppState.avatarColors[players.indexOf(p) % AppState.avatarColors.length],
-                            size: 36,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Text(p.name, style: TextStyles.label.copyWith(fontSize: 15)),
-                          ),
-                          Text(
-                            p.host
+                          Avatar(name: p.name, size: 32),
+                          const SizedBox(width: 10),
+                          Expanded(child: Text(p.name, style: TextStyles.label.copyWith(fontSize: 15))),
+                          _Status(
+                            label: p.host
                                 ? 'Hôte'
                                 : !p.phone
                                     ? 'Sans téléphone'
                                     : p.online
                                         ? 'Connecté'
-                                        : 'Déconnecté',
-                            style: TextStyles.small,
+                                        : 'En attente…',
+                            color: p.host || (p.phone && p.online)
+                                ? Palette.online
+                                : !p.phone
+                                    ? Palette.muted
+                                    : Palette.accent,
                           ),
                           if (!p.host)
-                            IconButton(
-                              tooltip: 'Retirer ${p.name}',
-                              onPressed: () => host.removePlayer(p.name),
-                              icon: const Icon(Icons.close_rounded, size: 18, color: Palette.muted),
+                            SizedBox(
+                              width: 44,
+                              height: 44,
+                              child: IconButton(
+                                tooltip: 'Retirer ${p.name}',
+                                onPressed: () => host.removePlayer(p.name),
+                                icon: const Icon(Icons.close_rounded, size: 18, color: Palette.muted),
+                              ),
                             )
                           else
-                            const SizedBox(width: 12),
+                            const SizedBox(width: 14),
                         ],
                       ),
                     ),
                   ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
                 const Text('Quelqu’un joue sans téléphone ?', style: TextStyles.label),
                 const SizedBox(height: 8),
                 Row(
@@ -143,16 +181,21 @@ class _HostLobbyScreenState extends State<HostLobbyScreen> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Material(
-                      color: Palette.surfaceHigh,
-                      borderRadius: BorderRadius.circular(14),
-                      child: InkWell(
+                    Semantics(
+                      button: true,
+                      label: 'Ajouter un joueur sans téléphone',
+                      excludeSemantics: true,
+                      child: Material(
+                        color: Palette.surfaceHigh,
                         borderRadius: BorderRadius.circular(14),
-                        onTap: () => _addLocal(host),
-                        child: const SizedBox(
-                          width: 50,
-                          height: 50,
-                          child: Icon(Icons.add_rounded, color: Palette.text),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(14),
+                          onTap: () => _addLocal(host),
+                          child: const SizedBox(
+                            width: 50,
+                            height: 50,
+                            child: Icon(Icons.add_rounded, color: Palette.text),
+                          ),
                         ),
                       ),
                     ),
@@ -163,21 +206,14 @@ class _HostLobbyScreenState extends State<HostLobbyScreen> {
                   Text(_error!, style: TextStyles.label.copyWith(color: Palette.accent)),
                 ],
                 const SizedBox(height: 8),
-                const Text(
-                  'Ces joueurs apparaissent dans les cartes mais ne votent pas.',
-                  style: TextStyles.small,
-                ),
+                const Text('Ces joueurs apparaissent dans les cartes mais ne votent pas.', style: TextStyles.small),
               ],
             ),
           ),
           bottomNavigationBar: BottomAction(
             child: PrimaryButton(
-              label: canGo ? 'Choisir le mode' : 'En attente des joueurs…',
-              onPressed: canGo
-                  ? () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(builder: (_) => const ModesScreen()),
-                      )
-                  : null,
+              label: canGo ? 'Lancer la partie · ${players.length} joueurs' : 'En attente des joueurs…',
+              onPressed: canGo ? () => _start(state) : null,
             ),
           ),
         );
@@ -192,6 +228,25 @@ class _HostLobbyScreenState extends State<HostLobbyScreen> {
   }
 }
 
+class _Status extends StatelessWidget {
+  final String label;
+  final Color color;
+
+  const _Status({required this.label, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(width: 8, height: 8, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+        const SizedBox(width: 6),
+        Text(label, style: TextStyles.label.copyWith(color: color, fontSize: 13)),
+      ],
+    );
+  }
+}
+
 class _CodeCard extends StatelessWidget {
   final String code;
   final String? notice;
@@ -201,35 +256,40 @@ class _CodeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Palette.paper,
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: const [
-          BoxShadow(color: Color(0x8C000000), blurRadius: 40, offset: Offset(0, 16)),
-        ],
-      ),
+      padding: const EdgeInsets.fromLTRB(18, 16, 12, 12),
+      decoration: BoxDecoration(color: Palette.paper, borderRadius: BorderRadius.circular(22)),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Code de la partie',
-            style: TextStyles.label.copyWith(color: Palette.inkSoft, fontSize: 13),
+          Text('Code de la partie', style: TextStyles.label.copyWith(color: Palette.inkSoft, fontSize: 13)),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  code.isEmpty ? '····' : code,
+                  style: const TextStyle(
+                    fontFamily: Fonts.display,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 44,
+                    letterSpacing: 8,
+                    color: Palette.ink,
+                  ),
+                ),
+              ),
+              if (code.isNotEmpty)
+                TextButton.icon(
+                  style: TextButton.styleFrom(minimumSize: const Size(44, 44), foregroundColor: Palette.ink),
+                  onPressed: () async {
+                    await Clipboard.setData(ClipboardData(text: code));
+                    if (context.mounted) showSnack(context, 'Code $code copié.');
+                  },
+                  icon: const Icon(Icons.copy_rounded, size: 18),
+                  label: Text('Copier', style: TextStyles.label.copyWith(color: Palette.ink)),
+                ),
+            ],
           ),
-          const SizedBox(height: 6),
           Text(
-            code.isEmpty ? '····' : code,
-            style: const TextStyle(
-              fontFamily: Fonts.display,
-              fontWeight: FontWeight.w800,
-              fontSize: 56,
-              letterSpacing: 14,
-              color: Palette.ink,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            notice ?? 'Les autres ouvrent Chahut, touchent « Jouer en ligne » puis « Rejoindre » et tapent ce code.',
-            textAlign: TextAlign.center,
+            notice ?? 'Les autres ouvrent Chahut, touchent « En ligne » puis « Rejoindre » et tapent ce code.',
             style: TextStyles.small.copyWith(color: Palette.inkSoft),
           ),
         ],

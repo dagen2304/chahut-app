@@ -6,12 +6,11 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import 'modes_screen.dart';
 
-/// Players and saved groups. Step 1 of the set-up when [flow] is true,
-/// the "Groupes" tab otherwise.
+/// "Joueurs" tab: who plays, in which order, and saved groups.
 class PlayersScreen extends StatefulWidget {
-  final bool flow;
+  final VoidCallback onNeedPlayers;
 
-  const PlayersScreen({super.key, required this.flow});
+  const PlayersScreen({super.key, required this.onNeedPlayers});
 
   @override
   State<PlayersScreen> createState() => _PlayersScreenState();
@@ -44,7 +43,7 @@ class _PlayersScreenState extends State<PlayersScreen> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: Palette.surface,
-        title: const Text('Enregistrer le groupe', style: TextStyles.section),
+        title: const Text('Enregistrer ce groupe', style: TextStyles.section),
         content: TextField(
           controller: controller,
           autofocus: true,
@@ -60,10 +59,7 @@ class _PlayersScreenState extends State<PlayersScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(controller.text),
-            child: Text(
-              'Enregistrer',
-              style: TextStyles.label.copyWith(color: Palette.accent),
-            ),
+            child: Text('Enregistrer', style: TextStyles.label.copyWith(color: Palette.accent)),
           ),
         ],
       ),
@@ -75,28 +71,68 @@ class _PlayersScreenState extends State<PlayersScreen> {
     }
   }
 
+  Future<void> _deleteGroup(AppState state, PlayerGroup group) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: Palette.surface,
+        title: Text('Supprimer « ${group.name} » ?', style: TextStyles.section),
+        content: Text(group.players.join(', '), style: TextStyles.body),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Garder', style: TextStyles.label),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text('Supprimer', style: TextStyles.label.copyWith(color: Palette.accent)),
+          ),
+        ],
+      ),
+    );
+    if (ok == true) state.deleteGroup(group);
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
-    final canGo = state.players.length >= 2;
+    final players = state.players;
+    final n = players.length;
+    final mode = state.mode;
 
-    final body = ListView(
-      padding: const EdgeInsets.only(bottom: 24),
+    return Column(
       children: [
-        if (widget.flow)
-          const StepHeader(step: 1, total: 3, title: 'Qui joue ?')
-        else
-          const Padding(
-            padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
-            child: Text('Groupes', style: TextStyles.title),
-          ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
             children: [
-              const Text('Ajouter un joueur', style: TextStyles.label),
-              const SizedBox(height: 8),
+              const Text('Joueurs', style: TextStyles.title),
+              const SizedBox(height: 4),
+              const Text(
+                'Ordre de passage : maintiens la poignée pour déplacer un joueur.',
+                style: TextStyles.small,
+              ),
+              const SizedBox(height: 14),
+              ReorderableListView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                buildDefaultDragHandles: false,
+                itemCount: n,
+                onReorder: state.movePlayer,
+                itemBuilder: (context, i) {
+                  final p = players[i];
+                  return Padding(
+                    key: ValueKey('player-$p'),
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: _PlayerRow(
+                      index: i,
+                      name: p,
+                      onRemove: () => state.removePlayer(p),
+                    ),
+                  );
+                },
+              ),
+              const SizedBox(height: 4),
               Row(
                 children: [
                   Expanded(
@@ -108,13 +144,13 @@ class _PlayersScreenState extends State<PlayersScreen> {
                       onSubmitted: (_) => _add(state),
                       style: TextStyles.body.copyWith(color: Palette.ink),
                       decoration: InputDecoration(
-                        hintText: 'Prénom',
+                        hintText: 'Ajouter un joueur',
                         hintStyle: TextStyles.body.copyWith(color: Palette.inkSoft),
                         filled: true,
                         fillColor: Palette.paper,
                         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(14),
                           borderSide: BorderSide.none,
                         ),
                       ),
@@ -124,11 +160,12 @@ class _PlayersScreenState extends State<PlayersScreen> {
                   Semantics(
                     button: true,
                     label: 'Ajouter le joueur',
+                    excludeSemantics: true,
                     child: Material(
                       color: Palette.accent,
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(14),
                       child: InkWell(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(14),
                         onTap: () => _add(state),
                         child: const SizedBox(
                           width: 52,
@@ -144,185 +181,135 @@ class _PlayersScreenState extends State<PlayersScreen> {
                 const SizedBox(height: 8),
                 Text(_error!, style: TextStyles.label.copyWith(color: Palette.accent)),
               ],
-            ],
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 22, 20, 10),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  '${state.players.length} joueur${state.players.length > 1 ? 's' : ''}',
-                  style: TextStyles.section,
-                ),
+              const SizedBox(height: 22),
+              Row(
+                children: [
+                  const Expanded(child: Text('Groupes enregistrés', style: TextStyles.section)),
+                  if (n > 0)
+                    TextButton(
+                      style: TextButton.styleFrom(minimumSize: const Size(44, 44)),
+                      onPressed: () => _saveGroup(state),
+                      child: Text(
+                        'Enregistrer ce groupe',
+                        style: TextStyles.label.copyWith(color: Palette.accent),
+                      ),
+                    ),
+                ],
               ),
-              if (state.players.isNotEmpty)
-                TextButton(
-                  onPressed: () => _saveGroup(state),
-                  child: Text(
-                    'Enregistrer le groupe',
-                    style: TextStyles.label.copyWith(color: Palette.accent),
-                  ),
+              const SizedBox(height: 6),
+              if (state.groups.isEmpty)
+                const Text(
+                  'Enregistre ta bande habituelle pour la retrouver en un geste.',
+                  style: TextStyles.small,
+                )
+              else
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final g in state.groups)
+                      Semantics(
+                        button: true,
+                        label: '${g.name}, ${g.players.length} joueurs. Appui long pour supprimer.',
+                        excludeSemantics: true,
+                        child: Material(
+                          color: Palette.surface,
+                          borderRadius: BorderRadius.circular(22),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(22),
+                            onTap: () {
+                              state.loadGroup(g);
+                              showSnack(context, '« ${g.name} » est prêt à jouer.');
+                            },
+                            onLongPress: () => _deleteGroup(state, g),
+                            child: SizedBox(
+                              height: 44,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 16),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(g.name, style: TextStyles.label),
+                                    Text(' · ${g.players.length}', style: TextStyles.label.copyWith(color: Palette.muted)),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
             ],
           ),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: state.players.isEmpty
-              ? const Panel(
-                  child: Text(
-                    'Ajoute les prénoms de tous les joueurs. Il en faut au moins deux.',
-                    style: TextStyles.small,
-                  ),
-                )
-              : GridView.count(
-                  crossAxisCount: 3,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 10,
-                  childAspectRatio: 0.9,
-                  children: state.players
-                      .map((p) => _PlayerTile(
-                            name: p,
-                            color: state.colorFor(p),
-                            onRemove: () => state.removePlayer(p),
-                          ))
-                      .toList(),
-                ),
-        ),
-        if (state.groups.isNotEmpty) ...[
-          const Padding(
-            padding: EdgeInsets.fromLTRB(20, 24, 20, 10),
-            child: Text('Groupes enregistrés', style: TextStyles.section),
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+          child: PrimaryButton(
+            label: n >= 2
+                ? 'Lancer « ${mode.name} » · $n joueurs'
+                : 'Encore ${2 - n} joueur${n == 1 ? '' : 's'}',
+            onPressed: n >= 2 ? () => launchMode(context, mode, onNeedPlayers: widget.onNeedPlayers) : null,
           ),
-          ...state.groups.map((g) => Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-                child: _GroupTile(
-                  group: g,
-                  onLoad: () {
-                    state.loadGroup(g);
-                    showSnack(context, '« ${g.name} » est prêt à jouer.');
-                  },
-                  onDelete: () => state.deleteGroup(g),
-                ),
-              )),
-        ],
-      ],
-    );
-
-    if (!widget.flow) return body;
-
-    return Scaffold(
-      body: SafeArea(child: body),
-      bottomNavigationBar: BottomAction(
-        child: PrimaryButton(
-          label: canGo
-              ? 'Choisir le mode'
-              : 'Encore ${2 - state.players.length} joueur${state.players.isEmpty ? 's' : ''}',
-          onPressed: canGo
-              ? () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(builder: (_) => const ModesScreen()),
-                  )
-              : null,
         ),
-      ),
+      ],
     );
   }
 }
 
-class _PlayerTile extends StatelessWidget {
+class _PlayerRow extends StatelessWidget {
+  final int index;
   final String name;
-  final int color;
   final VoidCallback onRemove;
 
-  const _PlayerTile({required this.name, required this.color, required this.onRemove});
+  const _PlayerRow({required this.index, required this.name, required this.onRemove});
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      height: 56,
       decoration: BoxDecoration(
         color: Palette.surface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
       ),
-      child: Stack(
+      child: Row(
         children: [
-          Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Avatar(name: name, color: color),
-                const SizedBox(height: 8),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                  child: Text(
-                    name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyles.label.copyWith(fontSize: 15),
-                  ),
-                ),
-              ],
+          ReorderableDragStartListener(
+            index: index,
+            child: Semantics(
+              label: 'Déplacer $name',
+              child: const SizedBox(
+                width: 44,
+                height: 56,
+                child: Icon(Icons.drag_indicator_rounded, color: Palette.muted),
+              ),
             ),
           ),
-          Positioned(
-            top: 0,
-            right: 0,
+          SizedBox(
+            width: 22,
+            child: Text('${index + 1}', style: TextStyles.label.copyWith(color: Palette.muted)),
+          ),
+          Avatar(name: name, size: 34),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyles.label.copyWith(fontSize: 16),
+            ),
+          ),
+          SizedBox(
+            width: 44,
+            height: 44,
             child: IconButton(
               tooltip: 'Retirer $name',
               onPressed: onRemove,
-              icon: const Icon(Icons.close_rounded, size: 18, color: Palette.muted),
+              icon: const Icon(Icons.close_rounded, size: 20, color: Palette.muted),
             ),
           ),
+          const SizedBox(width: 6),
         ],
-      ),
-    );
-  }
-}
-
-class _GroupTile extends StatelessWidget {
-  final PlayerGroup group;
-  final VoidCallback onLoad;
-  final VoidCallback onDelete;
-
-  const _GroupTile({required this.group, required this.onLoad, required this.onDelete});
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Palette.surface,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: onLoad,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 10, 6, 10),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(group.name, style: TextStyles.label.copyWith(fontSize: 15)),
-                    Text(
-                      group.players.join(', '),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyles.small,
-                    ),
-                  ],
-                ),
-              ),
-              IconButton(
-                tooltip: 'Supprimer le groupe',
-                onPressed: onDelete,
-                icon: const Icon(Icons.delete_outline_rounded, color: Palette.muted),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

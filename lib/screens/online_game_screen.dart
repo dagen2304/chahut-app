@@ -6,7 +6,9 @@ import '../online/table.dart';
 import '../online/tally.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
+import '../widgets/card_kind.dart';
 import '../widgets/common.dart';
+import 'end_screen.dart';
 import 'game_screen.dart';
 import 'host_lobby_screen.dart';
 
@@ -30,12 +32,6 @@ class OnlineGameScreen extends StatelessWidget {
       builder: (context, _) => _OnlineBody(state: state, session: session),
     );
   }
-}
-
-int _colorOf(TableState table, String name) {
-  final i = table.names.indexOf(name);
-  final index = i >= 0 ? i : name.codeUnits.fold<int>(0, (a, b) => a + b);
-  return AppState.avatarColors[index % AppState.avatarColors.length];
 }
 
 class _OnlineBody extends StatelessWidget {
@@ -79,72 +75,89 @@ class _OnlineBody extends StatelessWidget {
     }
 
     Widget body;
-    if (table.phase == TablePhase.play && table.card != null) {
-      body = _PlayView(state: state, session: session, table: table);
+    CardKind? kind;
+    final card = table.card;
+    if (table.phase == TablePhase.play && card != null) {
+      kind = card.isBomb
+          ? CardKind.game
+          : kindOf(card.type, adultPack: state.packById(card.packId)?.adult ?? false);
+      body = _PlayView(state: state, session: session, table: table, kind: kind);
     } else if (table.phase == TablePhase.over) {
       body = _OverView(state: state, session: session, table: table);
     } else {
       body = _WaitingView(session: session, table: table);
     }
+    final ink = kind?.ink ?? Palette.text;
 
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _leave(context);
       },
-      child: Scaffold(
-        body: SafeArea(
-          bottom: false,
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
-                child: Row(
-                  children: [
-                    CircleIconButton(
-                      icon: Icons.close_rounded,
-                      tooltip: 'Quitter la partie',
-                      onPressed: () => _leave(context),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            table.phase == TablePhase.play
-                                ? (table.limit > 0
-                                    ? 'Carte ${table.drawn} sur ${table.limit}'
-                                    : 'Carte ${table.drawn}')
-                                : 'Salon',
-                            style: TextStyles.label.copyWith(fontSize: 13),
-                          ),
-                          Text(
-                            'Partie ${table.code} · ${table.players.length} joueurs',
-                            style: TextStyles.small,
-                          ),
-                        ],
-                      ),
-                    ),
-                    Avatar(name: session.myName, color: _colorOf(table, session.myName), size: 36),
-                  ],
-                ),
-              ),
-              if (session.notice != null)
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 260),
+        color: kind?.color ?? Palette.ground,
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          body: SafeArea(
+            bottom: false,
+            child: Column(
+              children: [
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-                    decoration: BoxDecoration(
-                      color: Palette.surfaceHigh,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Text(session.notice!, style: TextStyles.label.copyWith(fontSize: 13)),
+                  child: Row(
+                    children: [
+                      if (kind != null)
+                        SoftIconButton(
+                          icon: Icons.close_rounded,
+                          tooltip: 'Quitter la partie',
+                          kind: kind,
+                          onPressed: () => _leave(context),
+                        )
+                      else
+                        CircleIconButton(
+                          icon: Icons.close_rounded,
+                          tooltip: 'Quitter la partie',
+                          onPressed: () => _leave(context),
+                        ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          table.phase == TablePhase.play
+                              ? 'Partie ${table.code} · carte ${table.drawn}${table.limit > 0 ? ' sur ${table.limit}' : ''}'
+                              : 'Partie ${table.code} · ${table.players.length} joueurs',
+                          style: TextStyles.label.copyWith(color: ink),
+                        ),
+                      ),
+                      Container(
+                        width: 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          color: session.notice == null ? Palette.online : Palette.accent,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(session.myName, style: TextStyles.label.copyWith(color: ink, fontSize: 13)),
+                    ],
                   ),
                 ),
-              Expanded(child: body),
-            ],
+                if (session.notice != null)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+                    child: Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                      decoration: BoxDecoration(
+                        color: Palette.surfaceHigh,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(session.notice!, style: TextStyles.label.copyWith(fontSize: 13)),
+                    ),
+                  ),
+                Expanded(child: body),
+              ],
+            ),
           ),
         ),
       ),
@@ -182,7 +195,7 @@ class _WaitingView extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 8),
             child: Row(
               children: [
-                Avatar(name: p.name, color: _colorOf(table, p.name), size: 34),
+                Avatar(name: p.name, size: 34),
                 const SizedBox(width: 12),
                 Expanded(child: Text(p.name, style: TextStyles.label.copyWith(fontSize: 15))),
                 Text(p.host ? 'Hôte' : (p.phone ? '' : 'Sans téléphone'), style: TextStyles.small),
@@ -209,8 +222,9 @@ class _PlayView extends StatelessWidget {
   final AppState state;
   final OnlineSession session;
   final TableState table;
+  final CardKind kind;
 
-  const _PlayView({required this.state, required this.session, required this.table});
+  const _PlayView({required this.state, required this.session, required this.table, required this.kind});
 
   @override
   Widget build(BuildContext context) {
@@ -225,103 +239,91 @@ class _PlayView extends StatelessWidget {
       );
     }
 
-    final pack = state.packById(card.packId);
-    final color = card.isRuleEnd ? Palette.accent : Color(pack?.color ?? 0xFFD9CFC2);
-    final kind = AnswerKind.of(card.type);
+    final answerKind = AnswerKind.of(card.type);
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final rule in table.rules)
+        if (table.rules.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(
-                color: Palette.surface,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0x73FF5A36)),
-              ),
-              child: Row(
-                children: [
-                  const Icon(Icons.gavel_rounded, size: 18, color: Palette.accent),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      rule.text,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyles.label.copyWith(fontSize: 13),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Text('${rule.left} carte${rule.left > 1 ? 's' : ''}', style: TextStyles.small.copyWith(fontSize: 12)),
-                ],
-              ),
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+            child: RuleChip(
+              kind: kind,
+              count: table.rules.length,
+              text: table.rules.first.text,
+              left: table.rules.first.left,
             ),
           ),
         Expanded(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
-            child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 280),
-              transitionBuilder: (child, animation) => FadeTransition(
-                opacity: animation,
-                child: SlideTransition(
-                  position: Tween<Offset>(begin: const Offset(0.2, 0.03), end: Offset.zero)
-                      .animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
-                  child: child,
-                ),
-              ),
-              child: GameCard(
-                key: ValueKey('card-${table.seq}'),
-                card: card,
-                color: color,
-                packName: card.isRuleEnd ? 'Règle terminée' : (pack?.name ?? ''),
-                readerColor: _colorOf(table, card.reader),
-              ),
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 260),
+            layoutBuilder: (current, previous) => Stack(
+              fit: StackFit.expand,
+              children: [...previous, if (current != null) current],
             ),
+            transitionBuilder: (child, animation) => FadeTransition(opacity: animation, child: child),
+            child: CardFace(key: ValueKey('card-${table.seq}'), card: card, kind: kind),
           ),
         ),
-        if (kind != null)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-            child: _AnswerPanel(session: session, table: table, kind: kind),
-          ),
-        if (host != null) ...[
-          const SizedBox(height: 10),
-          _HostScores(host: host, table: table),
-        ],
-        BottomAction(
-          child: host != null
-              ? Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    PrimaryButton(
-                      label: host.needsReveal
-                          ? 'Révéler (${table.answered.length}/${table.voters.length})'
-                          : 'Carte suivante',
-                      onPressed: () {
-                        HapticFeedback.selectionClick();
-                        host.needsReveal ? host.reveal() : host.nextCard();
-                      },
-                    ),
-                    if (host.needsReveal)
-                      TextButton(
-                        onPressed: host.nextCard,
-                        child: const Text('Passer sans révéler', style: TextStyles.label),
-                      ),
-                  ],
-                )
-              : Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Text(
-                    '${table.hostName} fait avancer les cartes.',
-                    textAlign: TextAlign.center,
-                    style: TextStyles.small,
+        _BottomSheet(
+          children: [
+            if (answerKind != null) _AnswerPanel(session: session, table: table, kind: answerKind),
+            if (host != null) ...[
+              if (answerKind != null) const SizedBox(height: 14),
+              _HostScores(host: host, table: table),
+              const SizedBox(height: 10),
+              PrimaryButton(
+                label: host.needsReveal
+                    ? 'Révéler (${table.answered.length}/${table.voters.length})'
+                    : 'Carte suivante',
+                onPressed: () {
+                  HapticFeedback.selectionClick();
+                  host.needsReveal ? host.reveal() : host.nextCard();
+                },
+              ),
+              if (host.needsReveal)
+                Center(
+                  child: TextButton(
+                    style: TextButton.styleFrom(minimumSize: const Size(44, 44)),
+                    onPressed: host.nextCard,
+                    child: const Text('Passer sans révéler', style: TextStyles.label),
                   ),
                 ),
+            ] else ...[
+              if (answerKind != null) const SizedBox(height: 10),
+              Text(
+                '${table.hostName} fait avancer les cartes.',
+                textAlign: answerKind == null ? TextAlign.center : TextAlign.start,
+                style: TextStyles.small,
+              ),
+            ],
+          ],
         ),
       ],
+    );
+  }
+}
+
+/// Dark panel at the bottom of the screen, under the coloured card.
+class _BottomSheet extends StatelessWidget {
+  final List<Widget> children;
+
+  const _BottomSheet({required this.children});
+
+  @override
+  Widget build(BuildContext context) {
+    final bottom = MediaQuery.of(context).padding.bottom;
+    return Container(
+      padding: EdgeInsets.fromLTRB(20, 18, 20, 16 + bottom),
+      decoration: const BoxDecoration(
+        color: Palette.ground,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      ),
     );
   }
 }
@@ -336,81 +338,99 @@ class _AnswerPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (table.revealed) {
-      return Panel(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (var i = 0; i < table.result.length; i++)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: Text(
-                  table.result[i],
-                  style: i == table.result.length - 1
-                      ? TextStyles.label.copyWith(fontSize: 16, color: Palette.accent)
-                      : TextStyles.body.copyWith(fontSize: 15),
-                ),
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Résultat', style: TextStyles.section.copyWith(fontSize: 17, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 8),
+          for (var i = 0; i < table.result.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Text(
+                table.result[i],
+                style: i == table.result.length - 1
+                    ? TextStyles.label.copyWith(fontSize: 16, color: Palette.accent)
+                    : TextStyles.body.copyWith(fontSize: 15),
               ),
-          ],
-        ),
+            ),
+        ],
       );
     }
 
     final canAnswer = table.voters.contains(session.myName);
     final mine = session.myAnswer;
     final options = answerOptions(kind, table.names);
+    final n = table.answered.length;
+    final total = table.voters.length;
 
-    return Panel(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(child: Text(AnswerKind.prompt(kind), style: TextStyles.label)),
-              Text('${table.answered.length}/${table.voters.length}', style: TextStyles.small),
-            ],
-          ),
-          const SizedBox(height: 10),
-          if (!canAnswer)
-            const Text('Tu regardes cette partie sans voter.', style: TextStyles.small)
-          else if (kind == AnswerKind.player)
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxHeight: 132),
-              child: SingleChildScrollView(
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: options
-                      .map((o) => _Choice(
-                            label: o.label,
-                            selected: mine == o.value,
-                            onTap: () => session.answer(o.value),
-                          ))
-                      .toList(),
-                ),
+    String? sent;
+    if (mine != null) {
+      final match = options.where((o) => o.value == mine);
+      final label = match.isEmpty ? mine : match.first.label;
+      sent = kind == AnswerKind.player
+          ? 'Vote envoyé pour $label. Tu peux changer d’avis jusqu’au résultat.'
+          : 'Réponse envoyée : $label. Tu peux changer d’avis jusqu’au résultat.';
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: Text(
+                AnswerKind.prompt(kind),
+                style: TextStyles.section.copyWith(fontSize: 17, fontWeight: FontWeight.w700),
               ),
-            )
-          else
-            Row(
+            ),
+            Text('$n sur $total ${n > 1 ? 'ont' : 'a'} répondu', style: TextStyles.label.copyWith(color: Palette.muted)),
+          ],
+        ),
+        const SizedBox(height: 12),
+        if (!canAnswer)
+          const Text('Tu regardes cette partie sans voter.', style: TextStyles.small)
+        else if (kind == AnswerKind.player)
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxHeight: 180),
+            child: GridView.count(
+              crossAxisCount: 2,
+              shrinkWrap: true,
+              mainAxisSpacing: 8,
+              crossAxisSpacing: 8,
+              childAspectRatio: 3.1,
               children: [
-                for (var i = 0; i < options.length; i++) ...[
-                  if (i > 0) const SizedBox(width: 10),
-                  Expanded(
-                    child: _Choice(
-                      label: options[i].label,
-                      selected: mine == options[i].value,
-                      large: true,
-                      onTap: () => session.answer(options[i].value),
-                    ),
+                for (final o in options)
+                  _Choice(
+                    label: o.label,
+                    avatar: true,
+                    selected: mine == o.value,
+                    onTap: () => session.answer(o.value),
                   ),
-                ],
               ],
             ),
-          if (canAnswer && mine != null) ...[
-            const SizedBox(height: 8),
-            const Text('Réponse envoyée. Tu peux encore changer d’avis.', style: TextStyles.small),
-          ],
+          )
+        else
+          Row(
+            children: [
+              for (var i = 0; i < options.length; i++) ...[
+                if (i > 0) const SizedBox(width: 10),
+                Expanded(
+                  child: _Choice(
+                    label: options[i].label,
+                    selected: mine == options[i].value,
+                    onTap: () => session.answer(options[i].value),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        if (canAnswer && sent != null) ...[
+          const SizedBox(height: 10),
+          Text(sent, style: TextStyles.small),
         ],
-      ),
+      ],
     );
   }
 }
@@ -418,34 +438,47 @@ class _AnswerPanel extends StatelessWidget {
 class _Choice extends StatelessWidget {
   final String label;
   final bool selected;
-  final bool large;
+  final bool avatar;
   final VoidCallback onTap;
 
-  const _Choice({required this.label, required this.selected, required this.onTap, this.large = false});
+  const _Choice({required this.label, required this.selected, required this.onTap, this.avatar = false});
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
       selected: selected,
+      label: label,
+      excludeSemantics: true,
       child: Material(
-        color: selected ? Palette.accent : Palette.ground,
-        borderRadius: BorderRadius.circular(14),
+        color: selected ? const Color(0x24FF5A36) : Palette.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: BorderSide(color: selected ? Palette.accent : const Color(0xFF3A3439), width: 2),
+        ),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
           onTap: onTap,
           child: Container(
-            height: large ? 52 : 44,
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            alignment: Alignment.center,
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyles.label.copyWith(
-                fontSize: large ? 16 : 14,
-                color: selected ? Palette.ink : Palette.text,
-              ),
+            height: 52,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            alignment: avatar ? Alignment.centerLeft : Alignment.center,
+            child: Row(
+              mainAxisSize: avatar ? MainAxisSize.max : MainAxisSize.min,
+              children: [
+                if (avatar) ...[
+                  Avatar(name: label, size: 28),
+                  const SizedBox(width: 10),
+                ],
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyles.label.copyWith(fontSize: 15),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -454,7 +487,7 @@ class _Choice extends StatelessWidget {
   }
 }
 
-/// Host only: tap a player to add a penalty, long-press to remove one.
+/// Host only: tap a player to add a gage, long-press to remove one.
 class _HostScores extends StatelessWidget {
   final HostSession host;
   final TableState table;
@@ -465,39 +498,38 @@ class _HostScores extends StatelessWidget {
   Widget build(BuildContext context) {
     final players = host.engine?.players ?? table.names;
     return SizedBox(
-      height: 46,
+      height: 44,
       child: ListView.separated(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
         scrollDirection: Axis.horizontal,
         itemCount: players.length,
-        separatorBuilder: (context, index) => const SizedBox(width: 8),
+        separatorBuilder: (context, index) => const SizedBox(width: 6),
         itemBuilder: (context, i) {
           final p = players[i];
           final n = table.scores[p] ?? 0;
           return Semantics(
             button: true,
-            label: '$p, $n ${table.words.unitPlural}. Toucher pour ajouter, appui long pour retirer.',
+            label: '$p, $n ${table.words.unitPlural}. Toucher pour ajouter un gage, appui long pour en retirer un.',
             excludeSemantics: true,
-            child: InkWell(
-              borderRadius: BorderRadius.circular(23),
-              onTap: () {
-                HapticFeedback.lightImpact();
-                host.addPenalty(p, 1);
-              },
-              onLongPress: () => host.addPenalty(p, -1),
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(4, 4, 12, 4),
-                decoration: BoxDecoration(
-                  color: Palette.surface,
-                  borderRadius: BorderRadius.circular(23),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Avatar(name: p, color: _colorOf(table, p), size: 30),
-                    const SizedBox(width: 8),
-                    Text('$n', style: TextStyles.section.copyWith(color: n > 0 ? Palette.text : Palette.muted)),
-                  ],
+            child: Material(
+              color: Palette.surface,
+              borderRadius: BorderRadius.circular(22),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(22),
+                onTap: () {
+                  HapticFeedback.lightImpact();
+                  host.addPenalty(p, 1);
+                },
+                onLongPress: () => host.addPenalty(p, -1),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(4, 4, 12, 4),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Avatar(name: p, size: 30),
+                      const SizedBox(width: 8),
+                      Text('$n', style: TextStyles.section.copyWith(color: n > 0 ? Palette.text : Palette.muted)),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -559,95 +591,92 @@ class _OnlineBombState extends State<_OnlineBomb> with SingleTickerProviderState
     final host = session is HostSession ? session as HostSession : null;
 
     final String status;
-    Widget? action;
     if (bomb.exploded) {
-      status = 'Boum ! $holder ${words.third} ${words.qty(3)}.';
-      if (host != null) {
-        action = PrimaryButton(label: 'Carte suivante', onPressed: host.nextCard);
-      }
+      status = 'Boum ! $holder tenait la bombe : $holder ${words.third} ${words.qty(3)}.';
     } else if (bomb.lit) {
-      status = mine
-          ? 'Tu as la bombe ! Réponds à voix haute, puis passe-la.'
-          : '$holder a la bombe…';
-      if (mine) {
-        action = PrimaryButton(label: "J'ai répondu, je passe", height: 72, onPressed: session.passBomb);
-      }
+      status = mine ? 'Tu as la bombe ! Réponds à voix haute, puis passe-la.' : '$holder a la bombe…';
     } else {
       status = 'Chacun son tour, citez un mot du thème et passez la bombe d’un téléphone à l’autre. '
           'La mèche dure entre 10 et 40 secondes.';
-      if (host != null) {
-        action = Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            PrimaryButton(label: 'Allumer la mèche', onPressed: host.lightBomb),
-            TextButton(
-              onPressed: host.nextCard,
-              child: const Text('Passer le mini-jeu', style: TextStyles.label),
-            ),
-          ],
-        );
-      }
     }
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            decoration: BoxDecoration(color: Palette.surface, borderRadius: BorderRadius.circular(999)),
-            child: Text('Mini-jeu · Bombe', style: TextStyles.label.copyWith(fontSize: 13)),
-          ),
-          Expanded(
-            child: AnimatedBuilder(
-              animation: _spark,
-              builder: (context, _) => CustomPaint(
-                painter: BombPainter(
-                  glow: bomb.lit && !bomb.exploded ? _spark.value : 0,
-                  exploded: bomb.exploded,
-                ),
-                child: const SizedBox.expand(),
-              ),
-            ),
-          ),
-          const Text('Thème', style: TextStyles.small),
-          const SizedBox(height: 4),
-          Text(card.bombTheme ?? '', style: TextStyles.hero.copyWith(fontSize: 30)),
-          const SizedBox(height: 10),
-          Text(
-            status,
-            style: mine && bomb.lit && !bomb.exploded
-                ? TextStyles.label.copyWith(fontSize: 18, color: Palette.accent)
-                : TextStyles.body,
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Avatar(name: holder, color: _colorOf(table, holder), size: 34),
-              const SizedBox(width: 10),
-              Expanded(
+    Widget bottom;
+    if (bomb.exploded) {
+      bottom = BottomAction(
+        child: host != null
+            ? PrimaryButton(label: 'Carte suivante', color: Palette.ink, onPressed: host.nextCard)
+            : Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Text(
-                  bomb.exploded ? '$holder a perdu' : '$holder tient la bombe',
-                  style: TextStyles.label.copyWith(fontSize: 15),
+                  '${table.hostName} passe à la suite.',
+                  textAlign: TextAlign.center,
+                  style: TextStyles.label.copyWith(color: Palette.ink),
                 ),
               ),
-            ],
-          ),
-          SafeArea(
-            top: false,
-            minimum: const EdgeInsets.only(bottom: 16),
-            child: Padding(
-              padding: const EdgeInsets.only(top: 14),
-              child: action ??
-                  Text(
-                    bomb.exploded ? '${table.hostName} passe à la suite.' : 'Attends ton tour…',
-                    style: TextStyles.small,
-                  ),
+      );
+    } else if (bomb.lit) {
+      bottom = BombZone(
+        holder: holder,
+        nextOne: null,
+        title: mine ? 'J’ai répondu : touche n’importe où ici pour passer' : 'Attends ton tour…',
+        hint: 'Si elle explose dans tes mains : ${words.qty(3)}.',
+        onTap: mine ? session.passBomb : null,
+      );
+    } else {
+      bottom = Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (host != null)
+            TextButton(
+              style: TextButton.styleFrom(minimumSize: const Size(44, 44)),
+              onPressed: host.nextCard,
+              child: Text('Passer le mini-jeu', style: TextStyles.label.copyWith(color: Palette.ink)),
             ),
+          BombZone(
+            holder: holder,
+            nextOne: null,
+            title: host != null ? 'Touche ici pour allumer la mèche' : '${table.hostName} va allumer la mèche…',
+            hint: 'Si elle explose dans tes mains : ${words.qty(3)}.',
+            onTap: host?.lightBomb,
           ),
         ],
-      ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Padding(
+          padding: EdgeInsets.fromLTRB(20, 12, 20, 0),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: KindPill(kind: CardKind.game, text: 'Mini-jeu · Bombe'),
+          ),
+        ),
+        Expanded(
+          child: AnimatedBuilder(
+            animation: _spark,
+            builder: (context, _) => CustomPaint(
+              painter: BombPainter(glow: bomb.lit && !bomb.exploded ? _spark.value : 0, exploded: bomb.exploded),
+              child: const SizedBox.expand(),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Thème', style: TextStyles.label.copyWith(color: Palette.ink.withValues(alpha: 0.85))),
+              const SizedBox(height: 2),
+              Text(card.bombTheme ?? '', style: TextStyles.hero.copyWith(color: Palette.ink, fontSize: 30)),
+              const SizedBox(height: 10),
+              Text(status, style: TextStyles.body.copyWith(color: Palette.ink, fontWeight: FontWeight.w600)),
+            ],
+          ),
+        ),
+        bottom,
+      ],
     );
   }
 }
@@ -667,71 +696,28 @@ class _OverView extends StatelessWidget {
     final ranking = table.scores.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
     final host = session is HostSession ? session as HostSession : null;
     final top = ranking.isEmpty ? null : ranking.first;
-    final maxScore = (top == null || top.value == 0) ? 1 : top.value;
+    final total = ranking.fold<int>(0, (a, e) => a + e.value);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
       children: [
+        Text('${table.drawn} cartes · ${table.players.length} joueurs', style: TextStyles.label.copyWith(color: Palette.muted)),
+        const SizedBox(height: 4),
         const Text('Partie terminée', style: TextStyles.hero),
         const SizedBox(height: 16),
-        if (top != null && top.value > 0)
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(color: Palette.paper, borderRadius: BorderRadius.circular(24)),
-            child: Row(
-              children: [
-                Avatar(name: top.key, color: 0xFFFF5A36, size: 64),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Le plus chahuté de la soirée',
-                        style: TextStyles.label.copyWith(color: Palette.inkSoft, fontSize: 13),
-                      ),
-                      Text(top.key, style: TextStyles.title.copyWith(color: Palette.ink, fontSize: 24)),
-                      Text(words.qty(top.value), style: TextStyles.label.copyWith(color: Palette.ink)),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        const SizedBox(height: 18),
-        for (final e in ranking)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Row(
-              children: [
-                SizedBox(
-                  width: 80,
-                  child: Text(e.key, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyles.label),
-                ),
-                Expanded(
-                  child: Container(
-                    height: 20,
-                    alignment: Alignment.centerLeft,
-                    decoration: BoxDecoration(color: Palette.surface, borderRadius: BorderRadius.circular(6)),
-                    child: FractionallySizedBox(
-                      widthFactor: e.value == 0 ? 0.02 : e.value / maxScore,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Color(_colorOf(table, e.key)),
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  width: 36,
-                  child: Text('${e.value}', textAlign: TextAlign.right, style: TextStyles.label),
-                ),
-              ],
-            ),
-          ),
+        GagesHero(
+          name: top != null && top.value > 0 ? top.key : null,
+          detail: top != null && top.value > 0
+              ? '${top.value} gage${top.value > 1 ? 's' : ''}, payés en ${words.unitPlural}'
+              : 'Personne n’a compté de gage',
+        ),
         const SizedBox(height: 20),
+        if (total > 0) ...[
+          const Text('Gages par joueur', style: TextStyles.section),
+          const SizedBox(height: 10),
+          GagesBars(ranking: ranking),
+          const SizedBox(height: 20),
+        ],
         if (host != null) ...[
           PrimaryButton(
             label: 'Rejouer avec les mêmes',
@@ -743,7 +729,7 @@ class _OverView extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           GhostButton(
-            label: 'Changer les packs',
+            label: 'Changer de mode',
             onPressed: () {
               host.backToLobby();
               Navigator.of(context).pushReplacement(
@@ -753,6 +739,12 @@ class _OverView extends StatelessWidget {
           ),
         ] else
           Text('${table.hostName} peut relancer une partie.', style: TextStyles.small),
+        const SizedBox(height: 12),
+        const Text(
+          'Pensez à boire de l’eau et à rentrer en sécurité.',
+          textAlign: TextAlign.center,
+          style: TextStyles.small,
+        ),
       ],
     );
   }

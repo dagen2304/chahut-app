@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import 'game_screen.dart';
-import 'packs_screen.dart';
+
+String formatDuration(Duration d) {
+  final h = d.inHours;
+  final m = d.inMinutes.remainder(60);
+  if (h > 0) return '$h h ${m.toString().padLeft(2, '0')}';
+  return '${d.inMinutes} min';
+}
 
 class EndScreen extends StatelessWidget {
   const EndScreen({super.key});
-
-  String _duration(Duration d) {
-    final h = d.inHours;
-    final m = d.inMinutes.remainder(60);
-    if (h > 0) return '$h h ${m.toString().padLeft(2, '0')}';
-    return '${d.inMinutes} min';
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,134 +34,53 @@ class EndScreen extends StatelessWidget {
     final words = game.words;
     final ranking = game.ranking;
     final top = ranking.first;
-    final calm = ranking.last;
-    final maxScore = top.value == 0 ? 1 : top.value;
-    final anyScore = top.value > 0;
+    final total = ranking.fold<int>(0, (a, e) => a + e.value);
+    final duration = formatDuration(game.elapsed);
+    final meta = '${state.mode.name} · ${game.drawn} cartes · $duration · ${game.players.length} joueurs';
+
+    String summary() {
+      final lines = [
+        'Chahut · $meta',
+        if (top.value > 0) 'Le plus de gages : ${top.key} (${top.value})',
+        for (final e in ranking) '${e.key} : ${e.value}',
+      ];
+      return lines.join('\n');
+    }
 
     return Scaffold(
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
           children: [
-            Text(
-              '${game.drawn} cartes · ${_duration(game.elapsed)} · ${game.players.length} joueurs',
-              style: TextStyles.small,
-            ),
+            Text(meta, style: TextStyles.label.copyWith(color: Palette.muted)),
             const SizedBox(height: 4),
             const Text('Partie terminée', style: TextStyles.hero),
-            const SizedBox(height: 18),
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Palette.paper,
-                borderRadius: BorderRadius.circular(24),
-                boxShadow: const [
-                  BoxShadow(color: Color(0x8C000000), blurRadius: 40, offset: Offset(0, 16)),
-                ],
-              ),
-              child: Row(
-                children: [
-                  Avatar(name: top.key, color: 0xFFFF5A36, size: 72),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          anyScore ? 'Le plus chahuté de la soirée' : 'Personne n\'a rien compté',
-                          style: TextStyles.label.copyWith(color: Palette.inkSoft, fontSize: 13),
-                        ),
-                        Text(
-                          anyScore ? top.key : 'Tout le monde est innocent',
-                          style: TextStyles.title.copyWith(color: Palette.ink, fontSize: 24),
-                        ),
-                        if (anyScore)
-                          Text(
-                            words.qty(top.value),
-                            style: TextStyles.label.copyWith(color: Palette.ink),
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+            const SizedBox(height: 16),
+            GagesHero(
+              name: top.value > 0 ? top.key : null,
+              detail: top.value > 0
+                  ? '${top.value} gage${top.value > 1 ? 's' : ''}, payés en ${words.unitPlural}'
+                  : 'Personne n’a compté de gage',
             ),
-            if (anyScore) ...[
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(
-                    child: _Stat(
-                      label: 'Le plus sage',
-                      value: calm.key,
-                      detail: calm.value == 0 ? 'aucune pénalité' : words.qty(calm.value),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: _Stat(
-                      label: 'Total du groupe',
-                      value: '${ranking.fold<int>(0, (a, e) => a + e.value)}',
-                      detail: words.unitPlural,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 20),
-              Text('${words.label} par joueur', style: TextStyles.section),
-              const SizedBox(height: 10),
-              for (final e in ranking)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Row(
-                    children: [
-                      SizedBox(
-                        width: 72,
-                        child: Text(
-                          e.key,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyles.label,
-                        ),
-                      ),
-                      Expanded(
-                        child: Container(
-                          height: 22,
-                          alignment: Alignment.centerLeft,
-                          decoration: BoxDecoration(
-                            color: Palette.surface,
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: FractionallySizedBox(
-                            widthFactor: e.value == 0 ? 0.02 : e.value / maxScore,
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: Color(state.colorFor(e.key)),
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      SizedBox(
-                        width: 36,
-                        child: Text(
-                          '${e.value}',
-                          textAlign: TextAlign.right,
-                          style: TextStyles.label,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-            ] else ...[
-              const SizedBox(height: 14),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(child: _Stat(label: 'Gages au total', value: '$total', detail: 'en ${words.unitPlural}')),
+                const SizedBox(width: 10),
+                Expanded(child: _Stat(label: 'Cartes jouées', value: '${game.drawn}', detail: 'en $duration')),
+              ],
+            ),
+            const SizedBox(height: 20),
+            const Text('Gages par joueur', style: TextStyles.section),
+            const SizedBox(height: 10),
+            if (total == 0)
               const Text(
-                'Astuce : pendant la partie, touchez l\'avatar d\'un joueur sous la carte '
-                'chaque fois qu\'il prend une pénalité. Le classement apparaîtra ici.',
+                'Astuce : pendant la partie, touche le prénom d’un joueur sous la carte '
+                'chaque fois qu’il prend un gage. Le classement apparaîtra ici.',
                 style: TextStyles.small,
-              ),
-            ],
+              )
+            else
+              GagesBars(ranking: ranking),
           ],
         ),
       ),
@@ -183,19 +102,126 @@ class EndScreen extends StatelessWidget {
               },
             ),
             const SizedBox(height: 10),
-            GhostButton(
-              label: 'Changer les packs',
-              onPressed: () {
-                state.endGame();
-                Navigator.of(context).pushAndRemoveUntil(
-                  MaterialPageRoute<void>(builder: (_) => const PacksScreen(flow: true)),
-                  (route) => route.isFirst,
-                );
-              },
+            Row(
+              children: [
+                Expanded(
+                  child: GhostButton(
+                    label: 'Changer de mode',
+                    onPressed: () {
+                      state.endGame();
+                      Navigator.of(context).popUntil((r) => r.isFirst);
+                    },
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: GhostButton(
+                    label: 'Copier le résumé',
+                    onPressed: () async {
+                      await Clipboard.setData(ClipboardData(text: summary()));
+                      if (context.mounted) showSnack(context, 'Résumé copié : colle-le dans ta conversation.');
+                    },
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Pensez à boire de l’eau et à rentrer en sécurité.',
+              textAlign: TextAlign.center,
+              style: TextStyles.small,
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Paper card naming the player with the most gages.
+class GagesHero extends StatelessWidget {
+  final String? name;
+  final String detail;
+
+  const GagesHero({super.key, required this.name, required this.detail});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(color: Palette.paper, borderRadius: BorderRadius.circular(22)),
+      child: Row(
+        children: [
+          Avatar(name: name ?? '?', color: 0xFFFF5A36, size: 64),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Le plus de gages', style: TextStyles.label.copyWith(color: Palette.inkSoft)),
+                Text(
+                  name ?? 'Tout le monde est innocent',
+                  style: TextStyles.title.copyWith(color: Palette.ink, fontSize: 24),
+                ),
+                Text(detail, style: TextStyles.label.copyWith(color: Palette.ink)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One bar per player, the leader in vermilion.
+class GagesBars extends StatelessWidget {
+  final List<MapEntry<String, int>> ranking;
+
+  const GagesBars({super.key, required this.ranking});
+
+  @override
+  Widget build(BuildContext context) {
+    final maxScore = ranking.isEmpty || ranking.first.value == 0 ? 1 : ranking.first.value;
+    return Column(
+      children: [
+        for (var i = 0; i < ranking.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 84,
+                  child: Text(
+                    ranking[i].key,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyles.label.copyWith(fontSize: 15),
+                  ),
+                ),
+                Expanded(
+                  child: Container(
+                    height: 22,
+                    alignment: Alignment.centerLeft,
+                    decoration: BoxDecoration(color: Palette.surface, borderRadius: BorderRadius.circular(6)),
+                    child: FractionallySizedBox(
+                      widthFactor: ranking[i].value == 0 ? 0.02 : ranking[i].value / maxScore,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: i == 0 && ranking[i].value > 0 ? Palette.accent : Palette.sand,
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: 36,
+                  child: Text('${ranking[i].value}', textAlign: TextAlign.right, style: TextStyles.label.copyWith(fontSize: 15)),
+                ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }
@@ -213,14 +239,9 @@ class _Stat extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: TextStyles.small.copyWith(fontSize: 12)),
+          Text(label, style: TextStyles.small),
           const SizedBox(height: 2),
-          Text(
-            value,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyles.section.copyWith(fontSize: 17),
-          ),
+          Text(value, style: TextStyles.title.copyWith(fontSize: 22)),
           Text(detail, style: TextStyles.small),
         ],
       ),

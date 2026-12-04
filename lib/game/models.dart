@@ -37,7 +37,10 @@ class CardType {
   };
 
   /// Types a player can pick when writing a custom card.
-  static const customChoices = [dare, question, vote, neverHave];
+  static const customChoices = [dare, question, vote, neverHave, rule];
+
+  /// Mini-games: timed or played out loud between players.
+  static const games = {timed, category, duel, bomb};
 
   static String label(String type) => labels[type] ?? 'Carte';
 }

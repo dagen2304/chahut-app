@@ -1,4 +1,4 @@
-# Chahut.
+# Chahut
 
 Le jeu de soirée pour adultes, sur un seul téléphone qu'on se passe. Flutter, pour Android et iPhone.
 
@@ -6,18 +6,21 @@ Le jeu de soirée pour adultes, sur un seul téléphone qu'on se passe. Flutter,
 
 - **Deux façons de jouer** : sur un seul téléphone qu'on se passe, ou **en ligne, chacun son téléphone** (l'hôte crée la partie, les autres la rejoignent avec un code à 4 lettres).
 - **12 packs, 480 cartes**, toutes originales : Apéro, Sans filet, Commérages, Confidences, Tu préfères, Tribunal, Chrono, Afterwork, Duo, et trois packs réservés aux adultes, **Piment** (sexy, sans tabou), **Brûlant** (cru et explicite) et **Duo coquin** (défis intimes à deux), protégés par une confirmation 18+.
-- **7 modes de jeu** qui règlent packs, intensité et types de cartes : Entre amis, En couple, Couple coquin (18+), Soirée coquine (18+), Brise-glace, Afterwork, Sur mesure. Les modes couple retirent les cartes qui n'ont pas de sens à deux (votes, Tribunal, Yeux fermés).
-- **Défis physiques 18+** (bisous, slows, massages…) désactivés par défaut : l'hôte les active dans les règles, et chaque carte rappelle que chacun peut refuser.
+- **L'accueil, c'est le choix du mode** : 7 modes qui règlent packs, intensité et types de cartes (Entre amis, En couple, Couple coquin 18+, Soirée coquine 18+, Brise-glace, Afterwork, Sur mesure). Un geste et la première carte s'affiche. Les modes couple retirent les cartes qui n'ont pas de sens à deux (votes, Tribunal, Yeux fermés).
+- **Une couleur par type de carte**, en plein écran : vert pour les classiques, jaune pour les règles, bordeaux pour le 18+, vermillon pour les mini-jeux. On touche l'écran pour passer à la suivante.
+- **Pause et réglages en jeu** : pénalités, intensité, Bombe, règles durables et contact physique se changent sans quitter la partie.
+- **Écran d'âge au premier lancement**, puis une seconde confirmation avant chaque contenu 18+.
+- **Défis physiques 18+** (bisous, slows, massages…) désactivés par défaut : on les active dans les réglages, et chaque carte rappelle que chacun peut refuser sans pénalité.
 - **11 types de cartes** : « Je n'ai jamais », Vote, Défi, Duel, Catégorie, Yeux fermés, Question, Règle durable, Tu préfères (A/B), Tribunal et Chrono (avec minuteur).
 - **Mini-jeu Bombe** : un thème, on se passe le téléphone, la mèche dure entre 10 et 40 secondes et personne ne sait combien.
 - **Trois modes de pénalité** : gorgées, squats ou points. Toutes les cartes s'accordent (« le perdant boit 2 gorgées », « fais 2 squats », « prends 2 points »).
-- **Curseur d'intensité** : Tranquille, Ça chauffe, Sans limite. Chaque carte a un niveau de 1 à 3.
-- **Score de la soirée** : on touche l'avatar d'un joueur sous la carte à chaque pénalité ; l'écran de fin désigne le plus chahuté.
-- **Groupes enregistrés** et **cartes perso** (avec aperçu), sauvegardés sur le téléphone.
+- **Trois intensités** : Tranquille, Ça chauffe, Sans limite. Chaque carte a un niveau de 1 à 3.
+- **Gages de la soirée** : on touche le prénom d'un joueur sous la carte à chaque gage ; l'écran de fin montre qui en a le plus, et le résumé se copie pour le groupe.
+- **Ordre de passage**, **groupes enregistrés** et **cartes perso** (avec aperçu en couleur), sauvegardés sur le téléphone.
 
 ## Le mode en ligne
 
-- L'hôte touche **Jouer en ligne → Créer la partie** et montre le code. Les autres touchent **Rejoindre** et tapent le code. On peut aussi ajouter des joueurs sans téléphone : ils apparaissent dans les cartes mais ne votent pas.
+- L'hôte touche **En ligne → Créer la partie**, montre le code, choisit le mode dans le salon et lance. Les autres touchent **Rejoindre** et tapent le code. On peut aussi ajouter des joueurs sans téléphone : ils apparaissent dans les cartes mais ne votent pas.
 - Chaque téléphone affiche la carte. Pour les cartes **Vote, Tribunal, Tu préfères, Yeux fermés et Je n'ai jamais**, chacun répond en secret sur son téléphone ; le résultat s'affiche quand tout le monde a répondu (ou quand l'hôte révèle) et les pénalités sont comptées automatiquement.
 - La **Bombe** passe réellement d'un téléphone à l'autre.
 - Le téléphone de l'hôte fait tourner la partie. Le serveur (dossier [`server/`](server/README.md)) ne fait que relayer les messages ; il se déploie en quelques minutes sur Dokploy.

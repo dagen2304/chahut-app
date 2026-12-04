@@ -6,7 +6,11 @@ class Palette {
   static const ground = Color(0xFF141215);
   static const surface = Color(0xFF221E24);
   static const surfaceHigh = Color(0xFF2D2830);
-  static const line = Color(0x29FFFFFF);
+  /// Borders and switch tracks: 3:1 against the ground and the surface.
+  static const line = Color(0xFF7A7179);
+
+  /// Hairlines between panels.
+  static const hairline = Color(0x29FFFFFF);
   static const paper = Color(0xFFF6F2EC);
   static const ink = Color(0xFF141215);
   static const inkSoft = Color(0xFF5A5259);
@@ -22,8 +26,15 @@ class Palette {
   static const wine = Color(0xFF7A1F30);
   static const backCard1 = Color(0xFF3A3439);
   static const backCard2 = Color(0xFF4A434C);
-  static const optionA = Color(0xFFECE6DD);
-  static const optionB = Color(0xFFECE6DD);
+
+  /// One colour per kind of card, during the game.
+  static const cardClassic = Color(0xFF1F5C46);
+  static const cardRule = Color(0xFFD4A12A);
+  static const cardAdult = wine;
+  static const cardGame = accent;
+
+  /// Online status dot.
+  static const online = Color(0xFF5FBF8F);
 }
 
 /// Ink on light colours, paper on dark ones.
