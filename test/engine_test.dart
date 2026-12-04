@@ -34,10 +34,20 @@ void main() {
   const players = ['Inès', 'Karim', 'Léa', 'Tom'];
 
   group('packs', () {
-    test('twelve packs of forty cards', () {
+    test('twelve packs, at least forty cards each, more for couples and 18+', () {
       expect(packs.length, 12);
       for (final p in packs) {
-        expect(p.cards.length, 40, reason: p.id);
+        expect(p.cards.length, greaterThanOrEqualTo(40), reason: p.id);
+      }
+      for (final id in ['duo', 'duocoquin', 'piment', 'brulant']) {
+        expect(packs.firstWhere((p) => p.id == id).cards.length, greaterThanOrEqualTo(70), reason: id);
+      }
+    });
+
+    test('no two cards share the same text in a pack', () {
+      for (final p in packs) {
+        final texts = p.cards.where((c) => c.type != CardType.wouldRather).map((c) => c.text).toList();
+        expect(texts.toSet().length, texts.length, reason: p.id);
       }
     });
 

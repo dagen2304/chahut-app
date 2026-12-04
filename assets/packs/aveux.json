@@ -1,49 +1,209 @@
 {
-  "id": "aveux",
-  "name": "Confidences",
-  "desc": "Yeux fermés et aveux",
-  "color": "#D9CFC2",
-  "adult": false,
-  "cards": [
-    ["y", "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous avez déjà menti à quelqu'un dans cette pièce. {p1} annonce seulement le nombre.", 1],
-    ["y", "Yeux fermés, sauf {p1}. Levez le pouce si vous avez déjà eu un crush sur quelqu'un ici. {p1} annonce le nombre, sans noms.", 2],
-    ["y", "Yeux fermés, sauf {p1}. Levez la main si vous avez déjà regretté d'être venu à une soirée avec ce groupe. {p1} annonce le nombre.", 1],
-    ["y", "Yeux fermés. Chacun pointe la personne à qui il confierait son plus gros secret. {p1} décrit le résultat sans dire qui a pointé qui.", 1],
-    ["y", "Yeux fermés, sauf {p1}. Levez la main si vous pensez que ce groupe existera encore dans dix ans. {p1} annonce le nombre.", 1],
-    ["y", "Yeux fermés, sauf {p1}. Levez la main si vous avez déjà pleuré à cause de quelqu'un ici. {p1} annonce le nombre.", 2],
-    ["y", "Yeux fermés, sauf {p1}. Levez la main si vous cachez quelque chose d'important à vos parents en ce moment. {p1} annonce le nombre.", 2],
-    ["y", "Yeux fermés, sauf {p1}. Levez la main si vous êtes amoureux ou amoureuse en ce moment. {p1} annonce le nombre.", 2],
-    ["y", "Yeux fermés, sauf {p1}. Levez la main si vous avez déjà eu envie de tout plaquer pour partir loin. {p1} annonce le nombre.", 1],
-    ["y", "Yeux fermés. Chacun pointe la personne qui le fait le plus rire. {p1} décrit le résultat sans dire qui a pointé qui.", 1],
-    ["q", "{p1}, de quoi as-tu le plus honte cette année ? Refus : {T} {3}.", 2],
-    ["q", "{p1}, de quoi as-tu vraiment peur ?", 1],
-    ["q", "{p1}, quel est le meilleur conseil qu'on t'ait donné ? L'as-tu suivi ?", 1],
-    ["q", "{p1}, à quand remonte la dernière fois que tu as pleuré ?", 1],
-    ["q", "{p1}, quel secret pourrais-tu révéler maintenant sans aucune conséquence ?", 2],
-    ["q", "{p1}, qu'est-ce que {p2} ne sait pas sur toi et devrait savoir ?", 2],
-    ["q", "{p1}, si tu pouvais effacer un seul message envoyé dans ta vie, lequel ?", 2],
-    ["q", "{p1}, ta plus grosse erreur amoureuse, en une phrase.", 2],
-    ["q", "{p1}, qui ici te connaît le mieux ? Cette personne doit deviner ton plat préféré. Raté : vous {BV} {1} chacun.", 1],
-    ["q", "Tout le monde dit en même temps un mot qui résume {p1}. {p1} choisit le plus juste ; son auteur distribue {2}.", 1],
-    ["q", "{p1}, quelle qualité de {p2} aimerais-tu avoir ?", 1],
-    ["q", "{p1}, quelle décision de ta vie referais-tu exactement pareil ?", 1],
-    ["q", "{p1}, quel rêve as-tu abandonné, et regrettes-tu ?", 2],
-    ["q", "{p1}, quelle est la chose la plus gentille qu'un inconnu ait faite pour toi ?", 1],
-    ["q", "{p1}, de qui ici aimerais-tu être plus proche ? Pourquoi ?", 2],
-    ["q", "{p1}, quelle opinion as-tu changée cette année ?", 1],
-    ["q", "{p1}, quel est le mensonge que tu racontes le plus souvent ?", 2],
-    ["q", "{p1}, qu'est-ce qui te rend vraiment fier ou fière de toi ?", 1],
-    ["q", "{p1}, qu'aimerais-tu dire à la version de toi d'il y a cinq ans ?", 1],
-    ["q", "{p1}, quelle est la chose que tu n'as jamais osé dire à {p2} ?", 3],
-    ["q", "{p1}, quelle relation, amicale ou amoureuse, t'a le plus changé ?", 2],
-    ["q", "{p1}, sur quoi as-tu menti dans cette partie ? Avoue ou {T} {3}.", 2],
-    ["j", "Je n'ai jamais dit « je t'aime » sans le penser.", 2],
-    ["j", "Je n'ai jamais fait semblant d'aller bien alors que ça n'allait pas du tout.", 1],
-    ["j", "Je n'ai jamais lu le journal intime ou les messages de quelqu'un.", 2],
-    ["j", "Je n'ai jamais coupé les ponts avec un ami sans explication.", 2],
-    ["j", "Je n'ai jamais pleuré au travail ou en cours.", 1],
-    ["j", "Je n'ai jamais regretté une déclaration.", 2],
-    ["v", "Qui ici donne les meilleurs conseils ?", 1],
-    ["v", "Qui ici cache le mieux ses émotions ?", 1]
+ "id": "aveux",
+ "name": "Confidences",
+ "desc": "Questions sincères, réponses en secret",
+ "color": "#D9CFC2",
+ "adult": false,
+ "cards": [
+  [
+   "q",
+   "{p1}, quelle est la chose dont tu es le plus fier ou la plus fière cette année ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quel est ton plus grand regret avec tes parents ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, qu'est-ce qui te manquerait le plus si tu partais vivre en mbengue ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quand as-tu pleuré pour la dernière fois, et pourquoi ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quelle est ta plus grande peur pour l'avenir ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quel rêve d'enfance as-tu abandonné ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, qui t'a le plus aidé dans la vie sans jamais rien demander en retour ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quelle pression de la famille te pèse le plus : le mariage, le bolo ou l'argent ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quel conseil donnerais-tu à toi-même à 18 ans ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, as-tu déjà eu le cœur brisé au point de ne plus manger ? Raconte.",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quelle est la chose la plus courageuse que tu aies faite ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quel mensonge racontes-tu le plus souvent à ta famille ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, qu'est-ce que les gens se trompent souvent sur toi ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, à quel moment as-tu eu le plus honte de toi ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, as-tu déjà pensé à tout quitter pour recommencer ailleurs ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quelle personne de ce groupe connais-tu le moins, et que veux-tu lui demander ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quelle est la dernière fois que tu as dit « je t'aime » à quelqu'un de ta famille ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, as-tu déjà prêté de l'argent que tu savais ne jamais revoir ? À qui ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, qu'est-ce que tu n'as jamais osé dire à ton père ou à ta mère ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, quel est le plus gros sacrifice que tu aies fait pour quelqu'un ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quelle tradition du village aimerais-tu transmettre à tes enfants ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, as-tu déjà menti à quelqu'un ici ? Sur quoi ?",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais pleuré devant un film ou une série.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais menti sur mes notes à mes parents.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais envoyé de l'argent à la famille en me privant moi-même.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais eu envie de couper les ponts avec quelqu'un de ma famille.",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais regretté un choix d'études ou de bolo.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais aimé quelqu'un sans jamais le lui dire.",
+   2
+  ],
+  [
+   "v",
+   "Qui ici est le plus sensible derrière son air de dur ?",
+   2
+  ],
+  [
+   "v",
+   "Qui ici réussira le mieux sa vie, selon vous ?",
+   1
+  ],
+  [
+   "y",
+   "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous avez déjà menti à quelqu'un dans cette pièce. {p1} annonce seulement le nombre.",
+   1
+  ],
+  [
+   "y",
+   "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous avez déjà pensé à partir vivre en mbengue pour toujours. {p1} annonce seulement le nombre.",
+   1
+  ],
+  [
+   "y",
+   "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous avez déjà eu des sentiments pour quelqu'un ici. {p1} annonce seulement le nombre.",
+   2
+  ],
+  [
+   "y",
+   "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous avez une dette que vous n'avez pas encore remboursée. {p1} annonce seulement le nombre.",
+   2
+  ],
+  [
+   "y",
+   "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous avez déjà caché une relation à vos parents. {p1} annonce seulement le nombre.",
+   2
+  ],
+  [
+   "y",
+   "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous vous sentez seul ces temps-ci. {p1} annonce seulement le nombre.",
+   2
+  ],
+  [
+   "y",
+   "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous êtes amoureux en ce moment. {p1} annonce seulement le nombre.",
+   2
+  ],
+  [
+   "y",
+   "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous avez déjà regretté un tatouage, une coupe ou une photo. {p1} annonce seulement le nombre.",
+   1
+  ],
+  [
+   "y",
+   "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous avez déjà trahi un ami. {p1} annonce seulement le nombre.",
+   3
+  ],
+  [
+   "y",
+   "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous avez déjà donné de l'argent pour réussir un concours. {p1} annonce seulement le nombre.",
+   2
   ]
+ ]
 }

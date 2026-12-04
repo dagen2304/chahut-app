@@ -35,13 +35,13 @@ class PacksScreen extends StatelessWidget {
       return;
     }
     if (state.players.length < 2) {
-      showSnack(context, 'Ajoute au moins deux joueurs.');
+      showSnack(context, 'Ajoute au moins deux joueurs pour lancer la partie.', error: true);
       onNeedPlayers?.call();
       return;
     }
     final error = state.startGame();
     if (error != null) {
-      showSnack(context, error);
+      showSnack(context, error, error: true);
       return;
     }
     final route = MaterialPageRoute<void>(builder: (_) => const GameScreen());
@@ -58,7 +58,7 @@ class PacksScreen extends StatelessWidget {
     final active = state.activePacks;
     final mine = state.customPack;
     final words = PenaltyWords.of(state.settings.mode);
-    final sampleNames = state.players.length >= 3 ? state.players.take(3).toList() : const ['Léa', 'Tom', 'Inès'];
+    final sampleNames = state.players.length >= 3 ? state.players.take(3).toList() : const ['Larissa', 'Junior', 'Christelle'];
 
     String sample(Pack pack) {
       if (pack.cards.isEmpty) return '';

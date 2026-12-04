@@ -1,49 +1,428 @@
 {
-  "id": "piment",
-  "name": "Piment",
-  "desc": "Sexy et sans tabou, 18+",
-  "color": "#7A1F30",
-  "adult": true,
-  "cards": [
-    ["j", "Je n'ai jamais simulé un orgasme.", 2],
-    ["j", "Je n'ai jamais eu d'aventure d'un soir.", 1],
-    ["j", "Je n'ai jamais fait l'amour dans une voiture.", 2],
-    ["j", "Je n'ai jamais couché avec un ou une ex après la rupture.", 2],
-    ["j", "Je n'ai jamais envoyé de photo déshabillée.", 3],
-    ["j", "Je n'ai jamais fait l'amour dans un lieu public.", 3],
-    ["j", "Je n'ai jamais été surpris ou surprise en pleine action.", 3],
-    ["j", "Je n'ai jamais utilisé de sextoy.", 2],
-    ["j", "Je n'ai jamais couché avec quelqu'un dont j'avais oublié le prénom le lendemain.", 3],
-    ["j", "Je n'ai jamais couché avec un ou une collègue.", 2],
-    ["v", "Qui ici a la vie sexuelle la plus active ?", 1],
-    ["v", "Qui serait le plus bruyant au lit ?", 1],
-    ["v", "Qui ici cache les fantasmes les plus inavouables ?", 2],
-    ["v", "Qui serait le premier à pousser la porte d'un club libertin ?", 2],
-    ["v", "Qui ici a la meilleure réputation au lit ?", 2],
-    ["v", "Qui ici a déjà fait l'amour dans le lit de ses parents ?", 3],
-    ["q", "{p1}, quel est l'endroit le plus insolite où tu as fait l'amour ? Refus : {T} {3}.", 2],
-    ["q", "{p1}, mime ta position préférée avec les mains. Refus : {T} {3}.", 2],
-    ["q", "{p1}, quel fantasme n'as-tu encore jamais osé réaliser ? Refus : {T} {3}.", 2],
-    ["q", "{p1}, note ta dernière nuit d'amour sur 10, et justifie ta note.", 2],
-    ["q", "{p1}, qu'est-ce qui t'excite le plus chez quelqu'un ? Un seul mot.", 1],
-    ["q", "{p1}, à quel âge as-tu perdu ta virginité, et où ? Refus : {T} {3}.", 2],
-    ["q", "{p1}, combien de partenaires as-tu eus ? Le groupe parie plus ou moins de cinq ; ceux qui se trompent {BP} {1}. Refus : {T} {4}.", 3],
-    ["q", "{p1}, raconte ton pire moment au lit en 30 secondes.", 1],
-    ["q", "{p1}, s'il fallait passer une nuit avec quelqu'un ici, ce serait qui ? Refus : {T} {4}.", 3],
-    ["q", "{p1}, quel accessoire ou jouet aimerais-tu essayer ?", 2],
-    ["q", "{p1}, lumière allumée ou éteinte ? Matin ou nuit ? Lent ou intense ? Réponds vite.", 1],
-    ["y", "Yeux fermés, sauf {p1}. Levez la main si vous avez déjà couché avec quelqu'un dans cette pièce. {p1} annonce le nombre.", 3],
-    ["y", "Yeux fermés, sauf {p1}. Levez la main si vous avez fait l'amour cette semaine. {p1} annonce le nombre.", 2],
-    ["y", "Yeux fermés, sauf {p1}. Levez la main si vous avez déjà fantasmé sur quelqu'un ici. {p1} annonce le nombre.", 2],
-    ["d", "{p1}, imite ton orgasme le plus convaincant. Le groupe note sur 10 ; sous 5, {T} {2}.", 2],
-    ["d", "{p1}, lis à voix haute ton message le plus coquin de la semaine, prénom masqué. Refus : {T} {4}.", 3],
-    ["d", "{p1}, danse de la façon la plus sensuelle possible pendant 15 secondes.", 1],
-    ["d", "{p1}, décris ton dernier rêve érotique en trois mots.", 2],
-    ["d", "{p1}, assieds-toi sur les genoux de {p2} jusqu'à la prochaine carte.", 2, {"x": 1}],
-    ["d", "{p1}, fais un massage sensuel des épaules à {p2} pendant 30 secondes.", 2, {"x": 1}],
-    ["d", "{p1}, dépose un bisou dans le cou de {p2}.", 3, {"x": 1}],
-    ["u", "{p1} et {p2}, un slow collé-serré de 30 secondes.", 2, {"x": 1}],
-    ["d", "{p1}, fais un bisou à la personne de ton choix, où tu veux sauf sur la bouche.", 2, {"x": 1}],
-    ["r", "{p1} et {p2} restent collés l'un à l'autre jusqu'à nouvel ordre. Se séparer : {T} {2}.", 2, {"d": 5, "e": "{p1} et {p2} peuvent se décoller.", "x": 1}]
+ "id": "piment",
+ "name": "Piment",
+ "desc": "Sexy et sans tabou, 18+",
+ "color": "#7A1F30",
+ "adult": true,
+ "cards": [
+  [
+   "j",
+   "Je n'ai jamais simulé un orgasme.",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais eu d'aventure d'un soir après une soirée en boîte à Akwa.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais fait l'amour dans une voiture.",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais couché avec un ou une ex après la rupture.",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais envoyé de photo déshabillée.",
+   3
+  ],
+  [
+   "j",
+   "Je n'ai jamais fait l'amour dans un lieu public.",
+   3
+  ],
+  [
+   "j",
+   "Je n'ai jamais été le deuxième bureau de quelqu'un.",
+   3
+  ],
+  [
+   "j",
+   "Je n'ai jamais eu un deuxième bureau.",
+   3
+  ],
+  [
+   "j",
+   "Je n'ai jamais tchatché quelqu'un juste pour qu'il ou elle paie ma soirée.",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais été le mougou de quelqu'un.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais embrassé quelqu'un dont je ne connaissais pas le prénom.",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais passé la nuit dans une auberge de passage.",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais fait l'amour chez mes parents pendant qu'ils étaient là.",
+   3
+  ],
+  [
+   "j",
+   "Je n'ai jamais rêvé de quelqu'un présent ce soir.",
+   3
+  ],
+  [
+   "v",
+   "Qui ici a le plus de succès en boîte ?",
+   1
+  ],
+  [
+   "v",
+   "Qui ici est le meilleur pour tchatcher ?",
+   1
+  ],
+  [
+   "v",
+   "Qui a le plus de chances d'avoir un deuxième bureau caché ?",
+   2
+  ],
+  [
+   "v",
+   "Qui ici est le plus coquin derrière son air sage ?",
+   2
+  ],
+  [
+   "v",
+   "Qui ici embrasse le mieux, à votre avis ?",
+   2
+  ],
+  [
+   "v",
+   "Qui finira la soirée dans les bras de quelqu'un ?",
+   2
+  ],
+  [
+   "v",
+   "Qui a le body count le plus élevé ?",
+   3
+  ],
+  [
+   "v",
+   "Qui ici serait le meilleur au lit ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, quel est ton type physique, en décrivant quelqu'un ici ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quelle est la phrase de drague la plus nulle qu'on t'ait faite ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quelle est ta meilleure technique pour tchatcher ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quel est l'endroit le plus fou où tu as embrassé quelqu'un ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quelle est ta zone la plus sensible ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quel est ton plus gros fantasme ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, combien de temps après une rencontre as-tu déjà couché avec quelqu'un ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, qui ici aurais-tu tchatché si tu étais célibataire ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, quelle est ta pire expérience au lit ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quelle tenue te rend irrésistible, selon toi ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, qu'est-ce qui te fait craquer tout de suite chez quelqu'un ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, as-tu déjà été pris en flagrant délit ? Raconte.",
+   3
+  ],
+  [
+   "q",
+   "{p1}, quel message coquin as-tu déjà envoyé à la mauvaise personne ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, préfères-tu tchatcher ou être tchatché ? Raconte la dernière fois.",
+   1
+  ],
+  [
+   "y",
+   "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous avez déjà eu envie d'embrasser quelqu'un ici. {p1} annonce seulement le nombre.",
+   2
+  ],
+  [
+   "y",
+   "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous avez déjà eu un deuxième bureau. {p1} annonce seulement le nombre.",
+   3
+  ],
+  [
+   "y",
+   "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous avez déjà fait l'amour le jour d'une première rencontre. {p1} annonce seulement le nombre.",
+   3
+  ],
+  [
+   "y",
+   "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous avez déjà envoyé un nude. {p1} annonce seulement le nombre.",
+   3
+  ],
+  [
+   "d",
+   "{p1}, fais un bisou dans le cou de {p2}.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, chuchote une phrase coquine à l'oreille de {p2}. {p2} note sur 10 ; sous 5, {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, fais ta meilleure technique de drague sur {p2}, comme en boîte à Akwa. Le groupe note.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, danse collé-serré avec {p2} sur un bikutsi pendant trente secondes.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, assieds-toi sur les genoux de {p2} jusqu'à ton prochain tour.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, embrasse {p2} sur la joue, très près des lèvres.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, enlève un vêtement. Refus : {T} {3}.",
+   2
+  ],
+  [
+   "d",
+   "{p1}, fais un massage des épaules à {p2} pendant trente secondes.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, montre au groupe ta dernière conversation de drague. Refus : {T} {3}.",
+   2
+  ],
+  [
+   "d",
+   "{p1}, fais une danse sexy de vingt secondes devant {p2}. Refus : {T} {2}.",
+   2
+  ],
+  [
+   "d",
+   "{p1}, mime ce que tu ferais à ton crush s'il était là. Refus : {T} {2}.",
+   2
+  ],
+  [
+   "d",
+   "{p1}, envoie un message coquin à ton gars, ta go ou ton crush, dicté par le groupe. Refus : {T} {4}.",
+   3
+  ],
+  [
+   "d",
+   "{p1}, lèche le chocolat, le miel ou le sel que {p2} met sur sa main.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, mordille l'oreille de {p2} pendant cinq secondes.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, embrasse {p2} sur la bouche. Rapide, mais pour de vrai.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, échange un vêtement avec {p2} jusqu'à la fin de la partie. Refus : chacun {B} {3}.",
+   2
+  ],
+  [
+   "d",
+   "{p1}, laisse {p2} te faire un suçon là où il ou elle veut.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, fais deviner au groupe une position en la mimant avec {p2}, habillés.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : qui fait le plus beau regard de séduction ? Le groupe vote, le perdant {B} {2}.",
+   1
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : qui a la phrase de drague la plus efficace ? {p3} arbitre, le perdant {B} {2}.",
+   1
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : qui fait le plus sensuel déhanché de bikutsi ? Le groupe vote, le perdant enlève un vêtement.",
+   2
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : le premier qui sourit en se regardant à quinze centimètres embrasse l'autre sur la joue.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "r",
+   "Chaque fois que quelqu'un dit « non », il retire un vêtement ou {B} {2}.",
+   1,
+   {
+    "d": 8,
+    "e": "Vous pouvez de nouveau dire « non » sans risque."
+   }
+  ],
+  [
+   "r",
+   "{p1} doit appeler tout le monde « mon bébé » jusqu'à la fin de la règle. Chaque oubli : {T} {1}.",
+   1,
+   {
+    "d": 8,
+    "e": "{p1} peut arrêter d'appeler tout le monde « mon bébé »."
+   }
+  ],
+  [
+   "r",
+   "Pour boire, chacun doit croiser les bras avec son voisin de droite. Chaque oubli : {T} {1}.",
+   1,
+   {
+    "d": 8,
+    "e": "Chacun reprend son verre tout seul.",
+    "x": 1
+   }
+  ],
+  [
+   "r",
+   "{p1} est assis entre {p2} et {p3}, et doit tenir leurs mains jusqu'à la fin de la règle.",
+   1,
+   {
+    "d": 6,
+    "e": "{p1} peut lâcher les mains.",
+    "x": 1
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   2,
+   {
+    "a": "Embrasser {p1}",
+    "b": "Embrasser {p2}",
+    "x": 1
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   2,
+   {
+    "a": "Une nuit avec ton crush sans lendemain",
+    "b": "Dix ans avec quelqu'un qui ne te fait pas vibrer"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   3,
+   {
+    "a": "Que tout le groupe voie ta dernière photo coquine",
+    "b": "Que tes parents voient ta dernière conversation coquine"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   2,
+   {
+    "a": "Un massage de {p1}",
+    "b": "Un slow avec {p2}",
+    "x": 1
+   }
   ]
+ ]
 }

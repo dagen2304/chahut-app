@@ -1,49 +1,209 @@
 {
-  "id": "tribunal",
-  "name": "Tribunal",
-  "desc": "Le groupe juge",
-  "color": "#D9CFC2",
-  "adult": false,
-  "cards": [
-    ["t", "{p1} est accusé·e d'être toujours en retard, à chaque soirée.", 1],
-    ["t", "{p1} est accusé·e de ne jamais répondre au groupe de discussion.", 1],
-    ["t", "{p1} est accusé·e d'avoir les pires goûts musicaux de la bande.", 1],
-    ["t", "{p1} est accusé·e de toujours partir avant la fin des soirées.", 1],
-    ["t", "{p1} est accusé·e de raconter toujours les mêmes histoires.", 1],
-    ["t", "{p1} est accusé·e d'être de mauvaise foi aux jeux de société.", 1],
-    ["t", "{p1} est accusé·e de ne jamais rembourser ce qu'on lui prête.", 1],
-    ["t", "{p1} est accusé·e de passer la soirée sur son téléphone.", 1],
-    ["t", "{p1} est accusé·e de finir les snacks sans en racheter.", 1],
-    ["t", "{p1} est accusé·e d'oublier les anniversaires du groupe.", 1],
-    ["t", "{p1} est accusé·e de dire « j'arrive » alors qu'il ou elle n'est pas encore sorti de chez soi.", 1],
-    ["t", "{p1} est accusé·e de toujours choisir le restaurant.", 1],
-    ["t", "{p1} est accusé·e d'envoyer des messages vocaux interminables.", 1],
-    ["t", "{p1} est accusé·e d'être le pire conducteur ou la pire conductrice du groupe.", 1],
-    ["t", "{p1} est accusé·e d'avoir disparu du groupe pendant sa dernière relation.", 2],
-    ["t", "{p1} est accusé·e de toujours retomber chez son ex.", 2],
-    ["t", "{p1} est accusé·e d'être trop jaloux ou jalouse en couple.", 2],
-    ["t", "{p1} est accusé·e de flirter avec tout le monde, sans exception.", 2],
-    ["t", "{p1} est accusé·e de lire les messages sans jamais répondre.", 1],
-    ["t", "{p1} est accusé·e de raconter les secrets du groupe à d'autres.", 2],
-    ["t", "{p1} est accusé·e de toujours avoir raison, même quand il ou elle a tort.", 1],
-    ["t", "{p1} est accusé·e d'être le premier ou la première à annuler les plans.", 1],
-    ["t", "{p1} est accusé·e de stalker ses ex sur les réseaux.", 2],
-    ["t", "{p1} est accusé·e d'avoir déjà menti ce soir.", 2],
-    ["t", "{p1} est accusé·e de se plaindre de son travail à chaque soirée.", 1],
-    ["t", "{p1} est accusé·e de ne jamais choisir de film, puis de critiquer celui choisi.", 1],
-    ["t", "{p1} est accusé·e d'avoir un crush sur quelqu'un ici.", 3],
-    ["t", "{p1} est accusé·e de prendre plus de photos qu'il ou elle ne vit la soirée.", 1],
-    ["t", "{p1} est accusé·e d'être le plus dramatique du groupe.", 1],
-    ["t", "{p1} est accusé·e de toujours demander « vous faites quoi ce soir ? » sans jamais organiser.", 1],
-    ["t", "{p1} est accusé·e de dépenser tout son salaire en une semaine.", 1],
-    ["t", "{p1} est accusé·e d'avoir oublié le prénom de quelqu'un ici, au moins une fois.", 1],
-    ["t", "{p1} est accusé·e de garder des messages de son ex.", 2],
-    ["t", "{p1} est accusé·e de faire semblant d'écouter quand on lui parle.", 1],
-    ["t", "{p1} est accusé·e d'avoir déjà brisé le cœur de quelqu'un ici.", 3],
-    ["t", "{p1} est accusé·e de toujours raconter les histoires des autres comme les siennes.", 1],
-    ["t", "{p1} est accusé·e d'avoir des photos gênantes de tout le monde ici, et de s'en servir.", 2],
-    ["t", "{p1} est accusé·e de prétendre aimer le sport.", 1],
-    ["t", "{p1} est accusé·e de ne jamais laver la vaisselle chez les autres.", 1],
-    ["t", "{p1} est accusé·e d'être déjà tombé amoureux ou amoureuse en une seule soirée.", 2]
+ "id": "tribunal",
+ "name": "Tribunal",
+ "desc": "Le groupe juge",
+ "color": "#D9CFC2",
+ "adult": false,
+ "cards": [
+  [
+   "t",
+   "{p1} est accusé·e d'être toujours en retard, en appelant ça « l'heure camerounaise ».",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de ne jamais répondre au groupe WhatsApp, mais de toujours voir les statuts.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e d'avoir les pires goûts musicaux de la bande.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de partir chaque fois avant de payer sa part au snack.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de raconter toujours les mêmes histoires du village.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de faire le nyanga même pour aller acheter le pain.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e d'être un mougou professionnel.",
+   2
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de biper au lieu d'appeler, alors qu'il a du crédit.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de faire le kongossa plus vite que la radio du quartier.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e d'avoir disparu au moment de cotiser pour un deuil.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de dire « je suis en route » alors qu'il n'est même pas encore douché.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de dormir pendant les réunions de famille.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de jouer au long crayon pour impressionner les gens.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de toujours finir le plat de poisson braisé avant les autres.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de toujours avoir un « petit gombo » qui ne rapporte jamais rien.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de tchatcher toutes les go ou tous les gars de la soirée.",
+   2
+  ],
+  [
+   "t",
+   "{p1} est accusé·e d'avoir un deuxième bureau quelque part.",
+   3
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de mentir sur son âge.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de toujours demander « tu as même combien ? » avant de sortir.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de garder rancune pour une histoire d'il y a cinq ans.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de mettre ses lunettes de soleil la nuit pour faire le mbenguiste.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de ne jamais rendre les marmites qu'on lui prête.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e d'avoir oublié l'anniversaire de {p2}.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e d'être trop jaloux ou jalouse en amour.",
+   2
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de prendre toujours le siège avant dans le taxi.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de manger chez tout le monde sans jamais inviter.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de danser le bikutsi n'importe comment.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e d'avoir envoyé un message à son ex cette année.",
+   2
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de toujours dire « on est ensemble » sans jamais être là.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de faire semblant d'aimer le ndolé de sa belle-mère.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de stalker ses ex sur Facebook.",
+   2
+  ],
+  [
+   "t",
+   "{p1} est accusé·e d'avoir menti sur son salaire pour échapper à la famille.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de connaître tous les feymen de la ville.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e d'avoir déjà embrassé quelqu'un de ce groupe.",
+   3
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de dépenser tout son salaire en sapes et en parfums.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de ne jamais décrocher quand c'est sa mère qui appelle.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de se plaindre des embouteillages alors qu'il habite à cinq minutes.",
+   1
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de garder des photos de son ex dans son téléphone.",
+   2
+  ],
+  [
+   "t",
+   "{p1} est accusé·e d'avoir déjà dragué {p2}.",
+   2
+  ],
+  [
+   "t",
+   "{p1} est accusé·e de toujours vouloir parler de politique au mauvais moment.",
+   1
   ]
+ ]
 }

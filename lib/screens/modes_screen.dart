@@ -31,13 +31,13 @@ Future<void> launchMode(
   }
   if (state.players.length < 2) {
     state.chooseMode(mode);
-    showSnack(context, 'Ajoute au moins deux joueurs pour lancer « ${mode.name} ».');
+    showSnack(context, 'Ajoute au moins deux joueurs pour lancer « ${mode.name} ».', error: true);
     onNeedPlayers();
     return;
   }
   final error = state.startWithMode(mode);
   if (error != null) {
-    showSnack(context, error);
+    showSnack(context, error, error: true);
     return;
   }
   Navigator.of(context).push(

@@ -1,49 +1,656 @@
 {
-  "id": "duocoquin",
-  "name": "Duo coquin",
-  "desc": "À deux, intime et osé, 18+",
-  "color": "#7A1F30",
-  "adult": true,
-  "cards": [
-    ["d", "{p1}, embrasse {p2} pendant dix secondes, sans t'arrêter.", 1, {"x": 1}],
-    ["d", "{p1}, dépose trois bisous sur {p2}, à trois endroits différents de ton choix.", 1, {"x": 1}],
-    ["d", "{p1}, masse lentement les épaules de {p2} pendant une minute.", 1, {"x": 1}],
-    ["d", "{p1}, chuchote à l'oreille de {p2} ce qui te plaît le plus dans son corps.", 1, {"x": 1}],
-    ["d", "{p1}, dis à {p2} où tu aimerais être embrassé ou embrassée. {p2} s'exécute.", 1, {"x": 1}],
-    ["d", "{p1}, écris un mot coquin avec ton doigt dans le dos de {p2}. {p2} doit le deviner, sinon {B} {1}.", 1, {"x": 1}],
-    ["d", "{p1}, reproduis votre tout premier baiser, le plus fidèlement possible.", 1, {"x": 1}],
-    ["d", "{p1}, fais un massage des pieds à {p2}, avec ou sans huile.", 1, {"x": 1}],
-    ["d", "{p1}, montre sur la main de {p2} ta façon préférée d'être embrassé ou embrassée.", 1, {"x": 1}],
-    ["d", "{p1}, embrasse {p2} dans le cou jusqu'à ce que {p2} dise stop.", 2, {"x": 1}],
-    ["d", "{p1}, enlève un vêtement à {p2}. C'est {p2} qui choisit lequel.", 2, {"x": 1}],
-    ["d", "{p1}, enlève un de tes vêtements, choisi par {p2}. Refus : {T} {2}.", 2],
-    ["d", "{p1}, {p2} désigne un endroit de son corps : embrasse-le.", 2, {"x": 1}],
-    ["d", "{p1}, offre une danse lente et sensuelle à {p2}, assis ou assise sur ses genoux.", 2, {"x": 1}],
-    ["d", "{p1}, mordille doucement l'oreille de {p2}.", 2, {"x": 1}],
-    ["d", "{p1}, fais goûter quelque chose à {p2}, yeux fermés, directement de tes lèvres.", 2, {"x": 1}],
-    ["d", "{p1}, caresse {p2} uniquement avec tes lèvres pendant 30 secondes, par-dessus les vêtements.", 2, {"x": 1}],
-    ["d", "{p1}, prends une pose sexy et laisse {p2} te photographier, rien que pour vous deux. Refus : {T} {2}.", 2],
-    ["d", "{p1}, choisis ce que {p2} portera, ou ne portera plus, jusqu'à la fin de la soirée.", 2],
-    ["d", "{p1}, déshabille {p2} jusqu'aux sous-vêtements. Refus : {T} {3}.", 3, {"x": 1}],
-    ["d", "{p1}, laisse {p2} guider ta main là où il ou elle a envie d'une caresse.", 3, {"x": 1}],
-    ["d", "{p1}, strip-tease de deux vêtements, en musique, rien que pour {p2}.", 3],
-    ["d", "{p1}, laisse un suçon à {p2}, là où {p2} l'accepte.", 3, {"x": 1}],
-    ["d", "{p1}, invente une carte encore plus coquine que celle-ci et propose-la à {p2}. {p2} relève le défi ou {B} {3}.", 3],
-    ["k", "{p1}, bande les yeux de {p2} et dépose des baisers où tu veux. {p2} devine chaque endroit.", 2, {"s": 45, "x": 1}],
-    ["k", "{p1}, caresse le dos de {p2} sous son haut, sans jamais t'arrêter.", 2, {"s": 60, "x": 1}],
-    ["k", "{p1} et {p2}, embrassez-vous sans vous servir de vos mains.", 1, {"s": 30, "x": 1}],
-    ["k", "{p1}, couvre le visage et le cou de {p2} de bisous, le plus possible.", 1, {"s": 20, "x": 1}],
-    ["k", "{p1}, fais frissonner {p2} sans toucher sa peau, rien qu'avec ton souffle.", 2, {"s": 30, "x": 1}],
-    ["u", "Duel : {p1} et {p2} se regardent dans les yeux à dix centimètres. Le premier qui embrasse l'autre a perdu et {B} {1}.", 1, {"x": 1}],
-    ["u", "Duel : chacun embrasse le cou de l'autre pendant dix secondes. Celui qui frissonne le plus a perdu et {B} {2}.", 2, {"x": 1}],
-    ["r", "{p1} et {p2} gardent un contact physique permanent. Le premier qui lâche {B} {1}.", 1, {"d": 6, "e": "{p1} et {p2} peuvent se lâcher.", "x": 1}],
-    ["r", "Chaque pénalité se paie aussi par un bisou, à l'endroit choisi par l'autre.", 2, {"d": 6, "e": "Fin des bisous obligatoires.", "x": 1}],
-    ["r", "{p1} joue sans haut jusqu'à la fin de la règle. Refus : {T} {3}.", 3, {"d": 5, "e": "{p1} peut se rhabiller."}],
-    ["p", "Tu préfères…", 1, {"a": "Un massage d'une heure", "b": "Dix minutes de bisous partout"}],
-    ["p", "Tu préfères…", 2, {"a": "Une nuit dans un ascenseur bloqué", "b": "Une nuit sur une plage déserte"}],
-    ["p", "Tu préfères…", 2, {"a": "Mener toute la nuit", "b": "Te laisser complètement guider"}],
-    ["p", "Tu préfères…", 2, {"a": "Lumière éteinte et sans retenue", "b": "Lumière allumée et en silence"}],
-    ["q", "{p1}, quel fantasme n'as-tu jamais osé proposer à {p2} ? Refus : {T} {3}.", 2],
-    ["q", "{p1}, qu'est-ce que {p2} fait au lit qui te rend complètement fou ou folle ?", 2]
+ "id": "duocoquin",
+ "name": "Duo coquin",
+ "desc": "À deux, intime et osé, 18+",
+ "color": "#7A1F30",
+ "adult": true,
+ "cards": [
+  [
+   "d",
+   "{p1}, embrasse {p2} pendant dix secondes, sans t'arrêter.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, dépose trois bisous sur {p2}, à trois endroits différents de ton choix.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, masse lentement les épaules de {p2} pendant une minute.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, chuchote à l'oreille de {p2} ce qui te plaît le plus dans son corps.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, dis à {p2} où tu aimerais être embrassé ou embrassée. {p2} s'exécute.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, écris un mot coquin avec ton doigt dans le dos de {p2}. {p2} doit le deviner, sinon {B} {1}.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, mets une chanson de mbolé ou de makossa et danse collé-serré avec {p2} jusqu'au refrain.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, embrasse le cou de {p2} pendant que {p2} compte lentement jusqu'à dix.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, masse les pieds de {p2} avec du beurre de karité ou ce que tu trouves, pendant une minute.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, assieds-toi sur les genoux de {p2} jusqu'à ton prochain tour.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, bande les yeux de {p2} avec un foulard ou un pagne, puis embrasse-le ou la trois fois. {p2} devine où.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, mordille doucement l'oreille de {p2}.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, fais glisser tes lèvres de la joue jusqu'au cou de {p2}, sans l'embrasser.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, caresse le visage de {p2} les yeux fermés, comme si tu voulais le dessiner de mémoire.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, regarde {p2} dans les yeux et dis-lui ce que tu as envie de lui faire ce soir. Pas de détail : {T} {1}.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, fais un suçon discret à {p2}, là où ça ne se verra pas au bolo demain.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, enlève un vêtement de {p2}, avec les dents si tu peux.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, retire un de tes vêtements, choisi par {p2}.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, fais un massage du dos à {p2}, sous le haut, pendant deux minutes.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, embrasse {p2} en partant du nombril et en remontant lentement.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, fais une danse lascive pour {p2}, qui n'a pas le droit de te toucher. 30 secondes.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, prends un glaçon dans la bouche et promène-le sur le cou de {p2}.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, déboutonne ou dézippe un vêtement de {p2} sans utiliser tes mains.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, embrasse l'intérieur des cuisses de {p2}, par-dessus les vêtements.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, guide la main de {p2} là où tu aimes être caressé ou caressée.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, assieds-toi à califourchon sur {p2} et embrasse-le ou la pendant trente secondes.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, mange un fruit sur le corps de {p2}, à l'endroit que {p2} choisit.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, mets du miel ou du chocolat sur un endroit de ton choix. {p2} vient le nettoyer.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, enlève ton haut et laisse {p2} te couvrir de bisous pendant trente secondes.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, plaque doucement {p2} contre le mur et embrasse-le ou la sans le laisser bouger.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, caresse {p2} uniquement avec ton souffle, du cou jusqu'à la poitrine.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, fais un strip-tease de trente secondes sur une chanson choisie par {p2}.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, attache les poignets de {p2} avec un foulard. {p2} reste attaché jusqu'à ton prochain tour.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, embrasse {p2} partout où il ou elle a un grain de beauté.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, enlève les sous-vêtements de {p2} sans lui retirer le reste.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, fais un massage sensuel du ventre et des hanches de {p2} avec de l'huile.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, lèche lentement le lobe de l'oreille de {p2} en lui disant un mot coquin.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, mime à {p2} ta position préférée, sans parler. {p2} doit deviner, sinon {B} {1}.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, laisse {p2} te déshabiller entièrement, en prenant tout son temps.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, fais tout ce que {p2} te demande pendant une minute, sans discuter.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, embrasse {p2} là où il ou elle n'a jamais été embrassé.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, caresse {p2} à travers ses sous-vêtements pendant trente secondes, sans aller plus loin.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, mets-toi entièrement nu ou nue et reste ainsi jusqu'à la fin de la partie.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, fais une gâterie à {p2} pendant le temps d'un refrain.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, choisis une position et prends-la avec {p2}, habillés, pendant vingt secondes.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, prends la main de {p2} et montre-lui exactement comment tu aimes être touché ou touchée.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, bande les yeux de {p2}. Pendant une minute, tu fais ce que tu veux, {p2} ne peut que dire « encore » ou « stop ».",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, embrasse le corps de {p2} de haut en bas, sans rien oublier.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, laisse {p2} te caresser où il ou elle veut pendant une minute, les mains derrière ton dos.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, fais jouir {p2} avec tes doigts uniquement. Le temps est illimité.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, dis à {p2} ton fantasme le plus fou, puis réalisez-en une petite partie tout de suite.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, déshabille {p2} et couvre son corps de bisous jusqu'à ce qu'il ou elle te supplie d'arrêter.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "k",
+   "{p1}, embrasse {p2} sur le plus d'endroits possible avant la fin du chrono.",
+   1,
+   {
+    "s": 20,
+    "x": 1
+   }
+  ],
+  [
+   "k",
+   "{p1}, enlève le plus de vêtements possible à {p2} avant la fin du chrono.",
+   2,
+   {
+    "s": 20,
+    "x": 1
+   }
+  ],
+  [
+   "k",
+   "{p1}, fais frissonner {p2} avant la fin du chrono, sans le chatouiller.",
+   2,
+   {
+    "s": 30,
+    "x": 1
+   }
+  ],
+  [
+   "k",
+   "{p1}, trouve trois zones sensibles de {p2} les yeux bandés avant la fin du chrono.",
+   2,
+   {
+    "s": 30,
+    "x": 1
+   }
+  ],
+  [
+   "k",
+   "{p1}, fais rougir {p2} avec des mots uniquement avant la fin du chrono.",
+   1,
+   {
+    "s": 20
+   }
+  ],
+  [
+   "k",
+   "{p1}, fais gémir {p2} avant la fin du chrono. Réussi : {p2} {B} {2}.",
+   3,
+   {
+    "s": 45,
+    "x": 1
+   }
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : trente secondes les yeux dans les yeux, à quelques centimètres. Le premier qui craque et embrasse l'autre enlève un vêtement.",
+   1,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : chacun embrasse l'autre dans le cou. Le premier qui frissonne retire un vêtement.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : pierre-feuille-ciseaux. Le perdant obéit à un ordre coquin du gagnant.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : qui tient le plus longtemps sans réagir aux caresses de l'autre ? Le perdant choisit la prochaine position.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "r",
+   "{p1} est l'esclave des désirs de {p2} : à chaque carte, {p2} donne un petit ordre coquin.",
+   2,
+   {
+    "d": 5,
+    "e": "{p1} est libéré de ses chaînes. Pour l'instant.",
+    "x": 1
+   }
+  ],
+  [
+   "r",
+   "Interdit de garder les mains loin du corps de l'autre. Chaque oubli : un vêtement en moins.",
+   2,
+   {
+    "d": 6,
+    "e": "Vous pouvez reprendre vos mains. Si vous voulez.",
+    "x": 1
+   }
+  ],
+  [
+   "r",
+   "Chaque carte se lit assis sur les genoux de l'autre. Chaque oubli : {T} {1}.",
+   1,
+   {
+    "d": 6,
+    "e": "Vous pouvez vous relever.",
+    "x": 1
+   }
+  ],
+  [
+   "r",
+   "À chaque carte, le lecteur donne un bisou à l'endroit de son choix avant de lire.",
+   1,
+   {
+    "d": 8,
+    "e": "Plus de bisou obligatoire. Plus que des bisous volontaires.",
+    "x": 1
+   }
+  ],
+  [
+   "r",
+   "{p1} et {p2} jouent en sous-vêtements jusqu'à la fin de la règle.",
+   3,
+   {
+    "d": 8,
+    "e": "Vous pouvez vous rhabiller. Rien ne vous y oblige.",
+    "x": 1
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Une nuit à l'hôtel à Kribi",
+    "b": "Une nuit sur la natte à la maison, sans téléphone"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   2,
+   {
+    "a": "Être déshabillé par {p1} lentement",
+    "b": "Déshabiller {p1} rapidement",
+    "x": 1
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   3,
+   {
+    "a": "Faire l'amour en silence",
+    "b": "Faire l'amour sans te retenir"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   3,
+   {
+    "a": "Les yeux bandés",
+    "b": "Les mains attachées",
+    "x": 1
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   2,
+   {
+    "a": "Un massage d'une heure sans aller plus loin",
+    "b": "Dix minutes de passion sans préliminaires"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   2,
+   {
+    "a": "Le matin au réveil",
+    "b": "Tard dans la nuit après une soirée"
+   }
+  ],
+  [
+   "q",
+   "{p1}, quel est le meilleur moment intime que vous ayez vécu, {p2} et toi ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quel endroit de ton corps {p2} néglige trop souvent ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quel est ton fantasme que tu n'as jamais avoué à {p2} ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, où aimerais-tu faire l'amour avec {p2}, au moins une fois ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, qu'est-ce que {p2} fait au lit qui te rend fou ou folle ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, qu'aimerais-tu que {p2} ose plus souvent ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, quelle tenue aimerais-tu voir porter à {p2} ce soir ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, combien de temps pourrais-tu tenir sans câlin avec {p2} ?",
+   1
   ]
+ ]
 }

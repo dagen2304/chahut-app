@@ -1,49 +1,225 @@
 {
-  "id": "apero",
-  "name": "Apéro",
-  "desc": "Pour chauffer la salle",
-  "color": "#D9CFC2",
-  "adult": false,
-  "cards": [
-    ["j", "Je n'ai jamais raté un avion, un train ou un bus longue distance.", 1],
-    ["j", "Je n'ai jamais fait semblant de reconnaître quelqu'un qui me disait bonjour.", 1],
-    ["j", "Je n'ai jamais pleuré devant un dessin animé.", 1],
-    ["j", "Je n'ai jamais menti sur mon âge.", 1],
-    ["j", "Je n'ai jamais quitté une soirée sans dire au revoir.", 1],
-    ["j", "Je n'ai jamais envoyé un message à la mauvaise personne.", 1],
-    ["j", "Je n'ai jamais fini une série en un seul week-end.", 1],
-    ["v", "Qui est le plus susceptible d'arriver en retard à son propre mariage ?", 1],
-    ["v", "Qui a les pires goûts musicaux ? Le plus désigné choisit aussi le prochain morceau.", 1],
-    ["v", "Qui tiendrait le moins longtemps sur une île déserte ?", 1],
-    ["v", "Qui serait le premier à se perdre dans une ville inconnue ?", 1],
-    ["v", "Qui passe le plus de temps sur son téléphone ?", 1],
-    ["v", "Qui deviendrait célèbre pour une raison complètement absurde ?", 1],
-    ["d", "{p1}, imite {p2} en train de commander au restaurant. Si le groupe reconnaît, {p2} {B} {1}.", 1],
-    ["d", "{p1}, donne un surnom à chaque joueur. Si un surnom fait rire tout le monde, tu distribues {2}.", 1],
-    ["d", "{p1}, tu as 10 secondes pour citer 5 pays d'Afrique. Échec : {T} {2}.", 1],
-    ["d", "{p1}, raconte ta pire coupe de cheveux. Refus : {T} {3}.", 1],
-    ["d", "{p1}, fais deviner un métier à {p2} uniquement avec des bruits. 30 secondes. Échec : vous {BV} {1} chacun.", 1],
-    ["c", "Catégorie : marques de céréales. {p1} commence, puis on tourne. Le premier qui sèche {B} {2}.", 1],
-    ["c", "Catégorie : objets qu'on trouve dans une salle de bain. {p1} commence. Le premier qui sèche {B} {2}.", 1],
-    ["c", "Catégorie : capitales du monde. {p1} commence. Le premier qui sèche ou se trompe {B} {2}.", 1],
-    ["c", "Catégorie : choses qu'on dit à un premier rendez-vous. {p1} commence. Le premier qui sèche {B} {2}.", 1],
-    ["c", "Catégorie : chanteurs et chanteuses francophones. {p1} commence. Le premier qui sèche {B} {2}.", 1],
-    ["r", "Interdit de dire « oui ». Celui qui craque {B} {1}.", 1, {"d": 8, "e": "Fin de la règle : vous pouvez de nouveau dire « oui »."}],
-    ["r", "{p1} est le maître des questions. Quiconque répond à une de ses questions {B} {1}.", 1, {"d": 10, "e": "{p1} n'est plus le maître des questions."}],
-    ["r", "Interdit de montrer du doigt. Chaque doigt pointé : {T} {1}.", 1, {"d": 8, "e": "Vous pouvez de nouveau pointer du doigt."}],
-    ["r", "Avant de lire une carte, il faut dire « Santé ! ». Chaque oubli : le lecteur {B} {1}.", 1, {"d": 8, "e": "Plus besoin de dire « Santé ! »."}],
-    ["q", "Tous ceux dont le prénom contient un « a » {BP} {1}.", 1],
-    ["q", "Le dernier à avoir posté une story {B} {1}.", 1],
-    ["q", "Ceux qui portent du noir {BP} {1}.", 1],
-    ["q", "Le plus jeune du groupe distribue {2}.", 1],
-    ["q", "Ceux qui ont déjà vu {p1} pleurer {BP} {1}. {p1} confirme ou dément.", 1],
-    ["q", "{p1}, quelle est la meilleure soirée que tu aies passée avec ce groupe ? Tout le monde trinque, sans pénalité.", 1],
-    ["q", "{p1}, quel est le talent inutile dont tu es le plus fier ou la plus fière ? Montre-le ou {T} {2}.", 1],
-    ["u", "{p1} contre {p2} : pierre-feuille-ciseaux en deux manches gagnantes. Le perdant {B} {2}.", 1],
-    ["u", "Concours de regard : {p1} contre {p2}. Le premier qui rit ou cligne {B} {2}.", 1],
-    ["u", "{p1} contre {p2} : le premier à citer trois films avec Omar Sy gagne. Le perdant {B} {2}.", 1],
-    ["u", "{p1} contre {p2} : qui tient le plus longtemps sur un pied, les yeux fermés ? Le perdant {B} {2}.", 2],
-    ["v", "Qui ici ferait le pire candidat de télé-réalité ? Et le meilleur ?", 2],
-    ["j", "Je n'ai jamais fouillé le téléphone de quelqu'un.", 2]
+ "id": "apero",
+ "name": "Apéro",
+ "desc": "Pour chauffer l'ambiance",
+ "color": "#D9CFC2",
+ "adult": false,
+ "cards": [
+  [
+   "j",
+   "Je n'ai jamais dit « je suis déjà en route » alors que j'étais encore sous la douche.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais bipé quelqu'un pour qu'il me rappelle avec son crédit.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais fini un plat de ndolé tout seul alors qu'il était pour toute la famille.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais pris un benskin à trois sur la même moto.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais fait semblant de ne pas voir un ami au marché pour éviter qu'il me demande l'argent.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais mangé des beignets-haricots-bouillie après minuit en rentrant de boîte.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais quitté un deuil avant la fin pour aller en boîte.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais négocié le prix d'un taxi pendant plus longtemps que le trajet lui-même.",
+   1
+  ],
+  [
+   "v",
+   "Qui ici est le plus susceptible de dire « on est ensemble » et de disparaître pendant trois mois ?",
+   1
+  ],
+  [
+   "v",
+   "Qui arrive toujours en retard, avec l'excuse des embouteillages de Ndokoti ?",
+   1
+  ],
+  [
+   "v",
+   "Qui finit toujours par commander le dernier tour de 33 Export alors que tout le monde voulait rentrer ?",
+   1
+  ],
+  [
+   "v",
+   "Qui a le plus de photos de nyanga dans son téléphone ?",
+   1
+  ],
+  [
+   "v",
+   "Qui serait le premier à se perdre en allant au village tout seul ?",
+   1
+  ],
+  [
+   "v",
+   "Qui danse le bikutsi comme si sa vie en dépendait ?",
+   1
+  ],
+  [
+   "v",
+   "Qui envoie des vocaux de cinq minutes pour dire « appelle-moi » ?",
+   1
+  ],
+  [
+   "d",
+   "{p1}, imite un vendeur de soya qui appelle les clients. Pas assez convaincant : {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, fais la voix d'un animateur de radio qui annonce un avis de décès très long. 20 secondes. Refus : {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, montre au groupe ton meilleur pas de makossa. Le groupe note sur 10 ; sous 5, {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, présente {p2} comme un grand ministre qui arrive en cortège. Refus : {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, salue tout le monde à la manière d'un tonton au village, une main sur l'épaule. Refus : {T} {1}.",
+   1
+  ],
+  [
+   "c",
+   "Catégorie : plats camerounais. {p1} commence. Le premier qui sèche ou répète {B} {2}.",
+   1
+  ],
+  [
+   "c",
+   "Catégorie : quartiers de Douala ou de Yaoundé. {p1} commence. Le premier qui sèche {B} {2}.",
+   1
+  ],
+  [
+   "c",
+   "Catégorie : bières et boissons d'ici. {p1} commence. Le premier qui sèche {B} {2}.",
+   1
+  ],
+  [
+   "c",
+   "Catégorie : expressions qu'on n'entend qu'au mboa. {p1} commence. Le premier qui sèche {B} {2}.",
+   1
+  ],
+  [
+   "c",
+   "Catégorie : choses qu'on trouve au marché Mokolo. {p1} commence. Le premier qui sèche {B} {2}.",
+   1
+  ],
+  [
+   "r",
+   "Interdit de dire « on dit quoi ». Chaque oubli : {T} {1}.",
+   1,
+   {
+    "d": 8,
+    "e": "Vous pouvez de nouveau vous dire « on dit quoi » comme des gens normaux."
+   }
+  ],
+  [
+   "r",
+   "{p1} est le chef du quartier : avant de boire, chacun dit « Massa, permission ». Chaque oubli : {T} {1}.",
+   1,
+   {
+    "d": 8,
+    "e": "Le chef du quartier rend son pouvoir. Plus de permission à demander."
+   }
+  ],
+  [
+   "r",
+   "Interdit de pointer quelqu'un du doigt. Chaque doigt pointé : {T} {1}.",
+   1,
+   {
+    "d": 10,
+    "e": "Vous pouvez de nouveau vous montrer du doigt."
+   }
+  ],
+  [
+   "r",
+   "Chaque phrase doit finir par « hein ». Chaque oubli : {T} {1}.",
+   1,
+   {
+    "d": 6,
+    "e": "Fini les « hein » à la fin des phrases."
+   }
+  ],
+  [
+   "q",
+   "{p1}, quel est le pire plat qu'on t'ait servi à un mariage ou à un deuil ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, raconte ta pire galère en taxi ou en benskin.",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quelle expression camerounaise tu utilises le plus sans t'en rendre compte ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, si tu gagnais la tontine ce soir, qu'est-ce que tu achèterais en premier ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quel est le meilleur tourne-dos que tu connais, et qu'est-ce qu'il faut y commander ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quelle est la meilleure excuse que tu aies donnée pour ne pas aller à un deuil au village ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, Douala ou Yaoundé pour faire la fête ? Défends ton camp en 20 secondes.",
+   1
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : qui connaît le plus de paroles d'un tube de makossa ? Le perdant {B} {2}.",
+   1
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : concours de la meilleure imitation d'une bayam-sellam qui négocie. Le groupe vote, le perdant {B} {2}.",
+   1
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : qui tient le plus longtemps sur une jambe en dansant le bikutsi ? Le perdant {B} {2}.",
+   1
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : qui a le plus petit solde Orange Money ou MoMo ? Montrez. Le plus pauvre distribue {2}, par pitié.",
+   1
   ]
+ ]
 }

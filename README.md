@@ -5,7 +5,7 @@ Le jeu de soirée pour adultes, sur un seul téléphone qu'on se passe. Flutter,
 ## Ce qu'il y a dedans
 
 - **Deux façons de jouer** : sur un seul téléphone qu'on se passe, ou **en ligne, chacun son téléphone** (l'hôte crée la partie, les autres la rejoignent avec un code à 4 lettres).
-- **12 packs, 480 cartes**, toutes originales : Apéro, Sans filet, Commérages, Confidences, Tu préfères, Tribunal, Chrono, Afterwork, Duo, et trois packs réservés aux adultes, **Piment** (sexy, sans tabou), **Brûlant** (cru et explicite) et **Duo coquin** (défis intimes à deux), protégés par une confirmation 18+.
+- **12 packs, 611 cartes**, toutes originales et ancrées au Cameroun (Douala, Yaoundé, le village, le kongossa, le bolo, la tontine… et les expressions qui vont avec) : Apéro, Sans filet, Kongossa, Confidences, Tu préfères, Tribunal, Chrono, Afterwork, Duo, et trois packs réservés aux adultes, **Piment** (sexy, sans tabou), **Brûlant** (cru et explicite) et **Duo coquin** (défis intimes à deux, plus de 80 cartes), protégés par une confirmation 18+.
 - **L'accueil, c'est le choix du mode** : 7 modes qui règlent packs, intensité et types de cartes (Entre amis, En couple, Couple coquin 18+, Soirée coquine 18+, Brise-glace, Afterwork, Sur mesure). Un geste et la première carte s'affiche. Les modes couple retirent les cartes qui n'ont pas de sens à deux (votes, Tribunal, Yeux fermés).
 - **Une couleur par type de carte**, en plein écran : vert pour les classiques, jaune pour les règles, bordeaux pour le 18+, vermillon pour les mini-jeux. On touche l'écran pour passer à la suivante.
 - **Pause et réglages en jeu** : pénalités, intensité, Bombe, règles durables et contact physique se changent sans quitter la partie.

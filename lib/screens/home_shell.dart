@@ -215,7 +215,7 @@ class _HomeTab extends StatelessWidget {
   }
 }
 
-/// "5 joueurs · Inès, Karim, Léa…" with the first avatars.
+/// "4 joueurs · Christelle, Boris, Larissa…" with the first avatars.
 class _PlayersChip extends StatelessWidget {
   final List<String> players;
   final VoidCallback onTap;

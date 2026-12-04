@@ -35,7 +35,7 @@ class AppState extends ChangeNotifier {
   List<Pack> packs = [];
   List<String> bombThemes = [];
 
-  List<String> players = ['Inès', 'Karim', 'Léa', 'Tom'];
+  List<String> players = ['Christelle', 'Boris', 'Larissa', 'Junior'];
   List<PlayerGroup> groups = [];
   Set<String> selectedPacks = {'apero', 'filet', 'potins', 'dilemmes', 'chrono'};
   GameSettings settings = const GameSettings();

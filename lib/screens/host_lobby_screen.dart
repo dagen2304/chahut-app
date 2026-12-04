@@ -37,7 +37,7 @@ class _HostLobbyScreenState extends State<HostLobbyScreen> {
   void _start(AppState state) {
     final error = state.startOnlineGame();
     if (error != null) {
-      showSnack(context, error);
+      showSnack(context, error, error: true);
       return;
     }
     Navigator.of(context).pushReplacement(

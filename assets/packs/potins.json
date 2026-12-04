@@ -1,49 +1,217 @@
 {
-  "id": "potins",
-  "name": "Commérages",
-  "desc": "Rumeurs et jalousies",
-  "color": "#D9CFC2",
-  "adult": false,
-  "cards": [
-    ["v", "Qui ici a le plus d'ex dont on n'a jamais entendu parler ?", 2],
-    ["v", "Qui serait le premier à balancer un secret du groupe ?", 1],
-    ["v", "Qui envoie le plus de vocaux de quatre minutes ?", 1],
-    ["v", "Qui ici change le plus souvent d'avis sur ses ex ?", 2],
-    ["v", "Qui lit les messages sans jamais répondre ?", 1],
-    ["v", "Qui ici a la vie amoureuse la plus compliquée ?", 2],
-    ["v", "Qui serait capable de garder un secret d'État ?", 1],
-    ["v", "Qui ici est le plus jaloux ou la plus jalouse ?", 2],
-    ["q", "{p1}, qui dans ce groupe ferait le pire colocataire ? Explique. La personne désignée se défend ou {B} {2}.", 1],
-    ["q", "{p1}, quelle rumeur sur toi était vraie ? Refus : {T} {3}.", 2],
-    ["q", "Qui ment le mieux ? Pointez tous en même temps. Le plus désigné dit une vérité et un mensonge ; s'il est démasqué, il {B} {2}.", 1],
-    ["q", "{p1}, de qui dans ce groupe as-tu déjà été jaloux ou jalouse, et pourquoi ? Refus : {T} {3}.", 2],
-    ["q", "{p1}, qui ici a le meilleur goût en matière de crush ? Et le pire ?", 2],
-    ["q", "{p1}, raconte le dernier potin que tu as entendu, sans citer de nom.", 1],
-    ["q", "{p1}, quel couple de ton entourage ne passera pas l'année ? Pas de nom, seulement des indices.", 2],
-    ["q", "{p1}, quel est le pire défaut de {p2} ? {p2} a le droit de riposter.", 2],
-    ["q", "{p1}, qui ici a déjà eu raison à ton sujet alors que tu refusais de l'admettre ?", 1],
-    ["q", "{p1}, quelle est la première impression que tu as eue de {p2} ? Sois honnête.", 1],
-    ["q", "{p1}, qui dans ce groupe a le plus changé depuis que tu le ou la connais ? En bien ou en mal ?", 1],
-    ["q", "{p1}, quel secret de {p2} pourrais-tu révéler sans le ou la fâcher ? {p2} peut opposer son veto : alors {p2} {B} {2}.", 3],
-    ["q", "{p1}, à qui dans ce groupe ne confierais-tu jamais ton téléphone déverrouillé ? Refus : {T} {3}.", 2],
-    ["q", "{p1}, quel message as-tu reçu récemment et préféré ne pas montrer ici ? Résume-le en une phrase.", 3],
-    ["q", "{p1}, quelle dispute de ce groupe aurais-tu gérée autrement ?", 2],
-    ["j", "Je n'ai jamais dit du mal de quelqu'un présent ce soir.", 2],
-    ["j", "Je n'ai jamais espionné l'ex de quelqu'un ici sur les réseaux.", 2],
-    ["j", "Je n'ai jamais dragué quelqu'un qui était déjà pris.", 3],
-    ["j", "Je n'ai jamais fait une capture d'écran d'une conversation pour la montrer à quelqu'un d'autre.", 1],
-    ["j", "Je n'ai jamais répété un secret qu'on m'avait confié.", 2],
-    ["j", "Je n'ai jamais créé un faux compte pour surveiller quelqu'un.", 3],
-    ["j", "Je n'ai jamais eu un crush sur l'ex d'un ami.", 3],
-    ["j", "Je n'ai jamais ignoré un appel de quelqu'un présent ce soir.", 1],
-    ["u", "{p1} ou {p2} : qui répond le plus lentement aux messages ? Le groupe tranche. Le perdant {B} {2}.", 1],
-    ["u", "{p1} ou {p2} : qui a le plus de secrets ? Le groupe tranche. Le perdant en révèle un ou {B} {3}.", 2],
-    ["u", "{p1} ou {p2} : qui est le plus de mauvaise foi ? Le groupe vote. Le perdant {B} {2}.", 1],
-    ["r", "Chaque fois que quelqu'un prononce le prénom d'un autre joueur, il {B} {1}.", 1, {"d": 8, "e": "Vous pouvez de nouveau vous appeler par vos prénoms."}],
-    ["r", "Interdit de parler d'un ex. Chaque mention : {T} {2}.", 2, {"d": 8, "e": "Les ex peuvent revenir dans la conversation."}],
-    ["y", "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous avez déjà parlé de quelqu'un ici dans son dos. {p1} annonce seulement le nombre.", 2],
-    ["y", "Yeux fermés, sauf {p1}. Levez la main si vous avez déjà été jaloux ou jalouse de quelqu'un ici. {p1} annonce le nombre.", 2],
-    ["q", "{p1}, quelle est la rumeur la plus fausse qu'on ait répandue sur toi ?", 1],
-    ["v", "Qui ici a déjà eu une histoire avec quelqu'un d'un autre groupe d'amis, en secret ?", 3]
+ "id": "potins",
+ "name": "Kongossa",
+ "desc": "Rumeurs, jalousies et secrets du quartier",
+ "color": "#D9CFC2",
+ "adult": false,
+ "cards": [
+  [
+   "v",
+   "Qui ici a le plus d'ex dont personne n'a jamais entendu parler ?",
+   2
+  ],
+  [
+   "v",
+   "Qui serait le premier à balancer un secret du groupe au kongossa du quartier ?",
+   1
+  ],
+  [
+   "v",
+   "Qui lit les messages du groupe sans jamais répondre ?",
+   1
+  ],
+  [
+   "v",
+   "Qui ici a la vie amoureuse la plus compliquée ?",
+   2
+  ],
+  [
+   "v",
+   "Qui a le plus de chances d'avoir un deuxième bureau caché ?",
+   3
+  ],
+  [
+   "v",
+   "Qui est le plus mougou du groupe quand il est amoureux ?",
+   2
+  ],
+  [
+   "v",
+   "Qui fait le plus le nyanga sur les réseaux, mais pas en vrai ?",
+   1
+  ],
+  [
+   "v",
+   "Qui connaît toujours les nouvelles du quartier avant tout le monde ?",
+   1
+  ],
+  [
+   "v",
+   "Qui a déjà « emprunté » l'argent de la tontine et galéré pour rembourser ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quel est le kongossa le plus fou que tu aies entendu cette année ? Sans donner de nom.",
+   2
+  ],
+  [
+   "q",
+   "{p1}, qui dans ce groupe te rend le plus jaloux ou jalouse, et pourquoi ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, quel secret de quelqu'un ici as-tu déjà failli révéler ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, quelle rumeur sur toi t'a le plus fait wanda ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quel couple que tu connais ne va pas durer, selon toi ? Sans nom, juste l'histoire.",
+   2
+  ],
+  [
+   "q",
+   "{p1}, as-tu déjà espionné le téléphone de quelqu'un ? Raconte.",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quelle est la pire chose que tu aies dite dans le dos de quelqu'un ici ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, qui ici t'a fait la pire première impression ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, avec qui dans ce groupe tu ne partirais jamais au village ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quel message as-tu déjà envoyé dans le mauvais groupe WhatsApp ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quel est le plus gros ndem que tu aies fait devant ta belle-famille ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, as-tu déjà inventé un deuil pour ne pas aller au bolo ? Raconte.",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quelle est la chose la plus mesquine que tu aies faite à un ex ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, qui ici serait le meilleur feyman, et quelle serait son arnaque ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quelle est l'histoire la plus gênante que tu connais sur {p2} ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, as-tu déjà gardé l'argent qu'on t'avait confié pour une course ? Combien ?",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais raconté un secret qu'on m'avait confié en disant « ne dis à personne hein ».",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais fait de faux compte pour surveiller quelqu'un.",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais lu les messages de mon gars ou de ma go pendant son sommeil.",
+   3
+  ],
+  [
+   "j",
+   "Je n'ai jamais fait le kongossa sur quelqu'un qui est dans cette pièce.",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais mis un statut WhatsApp juste pour qu'une seule personne le voie.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais fait semblant d'être occupé pour éviter un appel de la famille.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais menti sur mon salaire pour qu'on ne me demande pas l'argent.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais dragué l'ex de quelqu'un ici.",
+   3
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : chacun raconte une rumeur inventée sur l'autre. La plus crédible gagne, le perdant {B} {2}.",
+   2
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : qui connaît le plus de détails sur la vie amoureuse de {p3} ? {p3} arbitre. Le perdant {B} {2}.",
+   2
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : qui imite le mieux une tantine qui fait le kongossa au marché ? Le groupe vote, le perdant {B} {2}.",
+   1
+  ],
+  [
+   "r",
+   "Interdit de dire du mal de quelqu'un qui n'est pas là. Chaque kongossa : {T} {2}.",
+   1,
+   {
+    "d": 8,
+    "e": "Le kongossa reprend ses droits. Doucement quand même."
+   }
+  ],
+  [
+   "r",
+   "Chaque fois que quelqu'un dit « hein » ou « dêh », il {B} {1}.",
+   1,
+   {
+    "d": 8,
+    "e": "Vous pouvez de nouveau dire « hein » et « dêh » sans payer."
+   }
+  ],
+  [
+   "y",
+   "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous avez déjà fait le kongossa sur {p2}. {p1} annonce seulement le nombre.",
+   2
+  ],
+  [
+   "y",
+   "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous trouvez quelqu'un ici attirant. {p1} annonce seulement le nombre.",
+   3
   ]
+ ]
 }

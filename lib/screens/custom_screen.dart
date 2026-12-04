@@ -19,11 +19,14 @@ class _CustomScreenState extends State<CustomScreen> {
   final _controller = TextEditingController();
   String _type = CardType.dare;
   CustomCard? _editing;
+  String? _error;
 
   @override
   void initState() {
     super.initState();
-    _controller.addListener(() => setState(() {}));
+    _controller.addListener(() => setState(() {
+          if (_controller.text.trim().length >= 5) _error = null;
+        }));
   }
 
   @override
@@ -45,7 +48,7 @@ class _CustomScreenState extends State<CustomScreen> {
   }
 
   DrawnCard _preview(AppState state) {
-    final names = state.players.length >= 2 ? state.players.take(3).toList() : const ['Léa', 'Karim', 'Inès'];
+    final names = state.players.length >= 2 ? state.players.take(3).toList() : const ['Larissa', 'Boris', 'Christelle'];
     var raw = _controller.text.trim();
     if (raw.isEmpty) raw = '{p1}, imite {p2} au réveil. Refus : {T} {2}.';
     String? footer;
@@ -66,14 +69,17 @@ class _CustomScreenState extends State<CustomScreen> {
   void _save(AppState state) {
     final text = _controller.text.trim();
     if (text.length < 5) {
-      showSnack(context, 'Ta carte est un peu courte.');
+      setState(() => _error = 'Écris au moins quelques mots : ta carte est trop courte.');
       return;
     }
     final old = _editing;
     if (old != null) state.removeCustomCard(old);
     state.addCustomCard(CustomCard(type: _type, text: text));
     _controller.clear();
-    setState(() => _editing = null);
+    setState(() {
+      _editing = null;
+      _error = null;
+    });
     FocusScope.of(context).unfocus();
     showSnack(context, old != null ? 'Carte modifiée.' : 'Carte ajoutée au pack « Mes cartes ».');
   }
@@ -147,6 +153,16 @@ class _CustomScreenState extends State<CustomScreen> {
                   ),
                 ),
               ),
+              if (_error != null) ...[
+                Row(
+                  children: [
+                    const Icon(Icons.error_outline_rounded, size: 18, color: Palette.accent),
+                    const SizedBox(width: 6),
+                    Expanded(child: Text(_error!, style: TextStyles.label.copyWith(color: Palette.accent))),
+                  ],
+                ),
+                const SizedBox(height: 8),
+              ],
               Wrap(
                 spacing: 8,
                 runSpacing: 8,

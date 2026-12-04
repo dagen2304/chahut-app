@@ -36,7 +36,7 @@ class GameMode {
       s.copyWith(intensity: 2, bomb: true, contact: false, twoPlayers: false);
 
   static GameSettings _couple(GameSettings s) =>
-      s.copyWith(intensity: 1, bomb: false, contact: false, twoPlayers: true);
+      s.copyWith(intensity: 2, bomb: false, contact: false, twoPlayers: true);
 
   static GameSettings _naughtyCouple(GameSettings s) =>
       s.copyWith(intensity: 3, bomb: false, contact: true, twoPlayers: true);
@@ -71,7 +71,7 @@ class GameMode {
       id: 'couple',
       name: 'En couple',
       desc: 'Se découvrir, se taquiner, se rapprocher',
-      meta: '2 joueurs · Tranquille',
+      meta: '2 joueurs · Ça chauffe',
       color: 0xFFD9CFC2,
       packs: ['duo', 'dilemmes', 'aveux'],
       apply: _couple,
@@ -80,7 +80,7 @@ class GameMode {
     GameMode(
       id: 'couplecoquin',
       name: 'Couple coquin',
-      desc: 'Bisous, massages et défis à deux',
+      desc: 'Bisous, massages et défis de plus en plus osés',
       meta: '2 joueurs · Sans limite · contact activé',
       color: 0xFF7A1F30,
       packs: ['duocoquin', 'duo'],
@@ -91,7 +91,7 @@ class GameMode {
     GameMode(
       id: 'coquine',
       name: 'Soirée coquine',
-      desc: 'Piment, Brûlant et dilemmes osés',
+      desc: 'Piment, Brûlant, Tribunal et dilemmes osés',
       meta: '3 joueurs et plus · Sans limite',
       color: 0xFF7A1F30,
       packs: ['piment', 'brulant', 'dilemmes', 'tribunal'],

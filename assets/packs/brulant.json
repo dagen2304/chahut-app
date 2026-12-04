@@ -1,49 +1,435 @@
 {
-  "id": "brulant",
-  "name": "Brûlant",
-  "desc": "Cru et explicite, 18+",
-  "color": "#7A1F30",
-  "adult": true,
-  "cards": [
-    ["j", "Je n'ai jamais fait l'amour plus de trois fois dans la même nuit.", 2],
-    ["j", "Je n'ai jamais été attaché ou attachée au lit.", 3],
-    ["j", "Je n'ai jamais filmé mes ébats.", 3],
-    ["j", "Je n'ai jamais fait l'amour sur mon lieu de travail.", 2],
-    ["j", "Je n'ai jamais couché avec deux personnes différentes dans la même semaine.", 2],
-    ["j", "Je n'ai jamais fait de sexting avec quelqu'un présent ce soir.", 3],
-    ["j", "Je n'ai jamais fait l'amour dans un avion, un train ou un bateau.", 2],
-    ["j", "Je n'ai jamais mis les pieds dans un club libertin.", 2],
-    ["j", "Je n'ai jamais fait un plan à trois.", 3],
-    ["j", "Je n'ai jamais couché avec quelqu'un de plus de dix ans mon aîné.", 2],
-    ["v", "Qui ici a le plus gros appétit sexuel ?", 1],
-    ["v", "Qui ici a eu le plus de partenaires ?", 2],
-    ["v", "Qui serait le plus partant pour un plan à trois ?", 2],
-    ["v", "Qui ici a l'historique de navigation le plus honteux ?", 2],
-    ["v", "Qui ici est le plus dominant au lit ? Le plus désigné dit aussi qui est le plus soumis.", 3],
-    ["q", "{p1}, ta pratique préférée, en un mot. Refus : {T} {3}.", 3],
-    ["q", "{p1}, quelle est la chose la plus folle que tu aies faite au lit ? Refus : {T} {4}.", 3],
-    ["q", "{p1}, raconte ton meilleur coup d'un soir, sans prénom.", 2],
-    ["q", "{p1}, quel est ton fantasme le plus inavouable ? Refus : {T} {4}.", 3],
-    ["q", "{p1}, plutôt dominant ou soumis ? Donne un exemple.", 3],
-    ["q", "{p1}, quelle est la zone de ton corps la plus sensible ?", 2],
-    ["q", "{p1}, combien de temps a duré ta plus longue nuit ?", 2],
-    ["q", "{p1}, avec qui ici aimerais-tu réaliser un fantasme ? Refus : {T} {5}.", 3],
-    ["q", "{p1}, quelle tenue te rend irrésistible ? Et laquelle te fait craquer chez les autres ?", 1],
-    ["q", "{p1}, décris ton dernier rapport en trois mots.", 2],
-    ["q", "{p1}, quel mot ou quelle phrase te fait craquer au lit ?", 2],
-    ["q", "{p1}, raconte la fois où tu as failli te faire surprendre.", 2],
-    ["y", "Yeux fermés, sauf {p1}. Levez la main si vous avez déjà fait un plan à trois. {p1} annonce le nombre.", 3],
-    ["y", "Yeux fermés, sauf {p1}. Levez la main si vous avez un sextoy chez vous. {p1} annonce le nombre.", 2],
-    ["y", "Yeux fermés, sauf {p1}. Levez la main si vous avez fait l'amour dans les dernières 24 heures. {p1} annonce le nombre.", 2],
-    ["d", "{p1}, enlève un vêtement de ton choix et garde-le enlevé jusqu'à la fin de la partie. Refus : {T} {3}.", 2],
-    ["d", "{p1}, strip-tease d'une seule pièce de vêtement, en musique et avec conviction. Refus : {T} {3}.", 2],
-    ["d", "{p1}, joue 15 secondes de scène de film érotique avec {p2}, sans vous toucher.", 2],
-    ["d", "{p1}, montre au groupe la dernière vidéo ou photo coquine de ta galerie, ou {T} {5}.", 3],
-    ["d", "{p1}, mime ta position préférée avec {p2}, habillés, pendant 5 secondes.", 3, {"x": 1}],
-    ["d", "{p1}, fais un lap dance de 20 secondes à {p2}.", 3, {"x": 1}],
-    ["d", "{p1} et {p2}, embrassez-vous sur la bouche si vous êtes d'accord tous les deux.", 3, {"x": 1}],
-    ["d", "{p1}, chuchote à l'oreille de {p2} ce que tu lui ferais. {p2} note sur 10 à voix haute.", 3, {"x": 1}],
-    ["d", "{p1}, laisse {p2} t'écrire un mot coquin au stylo, là où {p2} le souhaite, dans les limites que tu fixes.", 2, {"x": 1}],
-    ["r", "Chaque fois que {p1} prend une pénalité, {p2} lui dépose un bisou dans le cou.", 2, {"d": 6, "e": "Fin des bisous dans le cou pour {p1}.", "x": 1}]
+ "id": "brulant",
+ "name": "Brûlant",
+ "desc": "Cru et explicite, 18+",
+ "color": "#7A1F30",
+ "adult": true,
+ "cards": [
+  [
+   "j",
+   "Je n'ai jamais fait l'amour plus de trois fois dans la même nuit.",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais été attaché ou attachée au lit.",
+   3
+  ],
+  [
+   "j",
+   "Je n'ai jamais filmé mes ébats.",
+   3
+  ],
+  [
+   "j",
+   "Je n'ai jamais fait l'amour sur mon lieu de travail.",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais couché avec deux personnes différentes dans la même semaine.",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais fait de sexting avec quelqu'un présent ce soir.",
+   3
+  ],
+  [
+   "j",
+   "Je n'ai jamais fait l'amour à plus de deux.",
+   3
+  ],
+  [
+   "j",
+   "Je n'ai jamais utilisé de jouet coquin.",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais fait l'amour à la plage, à Kribi ou ailleurs.",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais couché avec quelqu'un de beaucoup plus âgé.",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais eu une relation juste pour le sexe.",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais fait l'amour dans un taxi ou une voiture garée.",
+   3
+  ],
+  [
+   "j",
+   "Je n'ai jamais été surpris par un voisin en plein acte.",
+   3
+  ],
+  [
+   "j",
+   "Je n'ai jamais envoyé une vidéo coquine.",
+   3
+  ],
+  [
+   "j",
+   "Je n'ai jamais couché avec le gars ou la go d'un ami.",
+   3
+  ],
+  [
+   "v",
+   "Qui ici a le plus d'expérience au lit ?",
+   2
+  ],
+  [
+   "v",
+   "Qui ici a déjà tout essayé ?",
+   3
+  ],
+  [
+   "v",
+   "Qui fait le plus de bruit au lit, à votre avis ?",
+   3
+  ],
+  [
+   "v",
+   "Qui ici serait partant pour un plan à trois ?",
+   3
+  ],
+  [
+   "v",
+   "Qui ici a le plus gros appétit sexuel ?",
+   3
+  ],
+  [
+   "v",
+   "Qui ici a déjà fait l'amour dans le lieu le plus risqué ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, quelle est ta position préférée ? Mime-la si tu n'arrives pas à l'expliquer.",
+   3
+  ],
+  [
+   "q",
+   "{p1}, quelle est la chose la plus osée que tu aies faite au lit ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, où est l'endroit le plus risqué où tu aies fait l'amour ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, combien de partenaires as-tu eu ? Le groupe doit deviner avant que tu répondes.",
+   3
+  ],
+  [
+   "q",
+   "{p1}, quel fantasme as-tu déjà réalisé ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, quel fantasme n'oseras-tu jamais réaliser ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, qu'est-ce qui te fait perdre tous tes moyens au lit ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, quelle est ta plus longue période sans sexe ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, préfères-tu dominer ou être dominé ? Donne un exemple.",
+   3
+  ],
+  [
+   "q",
+   "{p1}, avec qui ici aurais-tu une nuit, si personne ne le savait jamais ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, quel est le meilleur coup de ta vie, sans donner de nom ? Raconte en trois phrases.",
+   3
+  ],
+  [
+   "q",
+   "{p1}, qu'est-ce que tu n'as jamais osé demander au lit ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, quel est ton record de durée ?",
+   3
+  ],
+  [
+   "q",
+   "{p1}, matin, après-midi ou nuit ? Et pourquoi ?",
+   2
+  ],
+  [
+   "y",
+   "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous avez déjà fait l'amour à plus de deux. {p1} annonce seulement le nombre.",
+   3
+  ],
+  [
+   "y",
+   "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous avez déjà couché avec quelqu'un dans cette pièce. {p1} annonce seulement le nombre.",
+   3
+  ],
+  [
+   "y",
+   "Tout le monde ferme les yeux sauf {p1}. Levez la main si vous êtes excité ou excitée en ce moment. {p1} annonce seulement le nombre.",
+   3
+  ],
+  [
+   "d",
+   "{p1}, mime ta position préférée avec un coussin. Refus : {T} {3}.",
+   2
+  ],
+  [
+   "d",
+   "{p1}, fais un lap dance de trente secondes à {p2}.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, enlève deux vêtements. Refus : {T} {4}.",
+   3
+  ],
+  [
+   "d",
+   "{p1}, embrasse {p2} avec la langue pendant cinq secondes.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, laisse {p2} te bander les yeux et t'embrasser où il ou elle veut, sauf la bouche.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, fais gémir le groupe : imite le bruit que tu fais au lit. Refus : {T} {3}.",
+   3
+  ],
+  [
+   "d",
+   "{p1}, fais un body shot sur {p2} : ton verre dans son nombril, ou du sel sur son cou.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, enlève le haut de {p2} avec les dents.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, passe un glaçon sur le corps de {p2}, du cou jusqu'au ventre.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, raconte en détail ta dernière nuit chaude, sans nom. Pas assez détaillé : {T} {3}.",
+   3
+  ],
+  [
+   "d",
+   "{p1}, montre au groupe ta photo la plus sexy. Refus : {T} {4}.",
+   3
+  ],
+  [
+   "d",
+   "{p1}, mets-toi en sous-vêtements jusqu'à ton prochain tour. Refus : {T} {4}.",
+   3
+  ],
+  [
+   "d",
+   "{p1}, assieds-toi à califourchon sur {p2} pendant que le groupe compte jusqu'à vingt.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, embrasse le ventre de {p2}, juste au-dessus de la ceinture.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, caresse la cuisse de {p2} en remontant lentement, jusqu'à ce que {p2} dise stop.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, laisse {p2} lire à voix haute ta conversation la plus chaude. Refus : {T} {5}.",
+   3
+  ],
+  [
+   "d",
+   "{p1} et {p2}, faites une chorégraphie sensuelle de vingt secondes ensemble.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, fais une démonstration de baiser sur ta main, comme si c'était {p2}. Refus : {T} {2}.",
+   2
+  ],
+  [
+   "d",
+   "{p1}, mordille la lèvre de {p2}.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "d",
+   "{p1}, mets ta main dans la poche arrière de {p2} jusqu'à ton prochain tour.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : qui fait le meilleur strip-tease de vingt secondes ? Le groupe vote, le perdant {B} {3}.",
+   3
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : qui raconte le fantasme le plus chaud ? {p3} arbitre, le perdant enlève un vêtement.",
+   3
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : chacun embrasse le cou de l'autre. Le groupe désigne le plus doué, le perdant {B} {3}.",
+   3,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : celui qui tient le plus longtemps les yeux bandés pendant que l'autre lui souffle dans le cou gagne. Le perdant {B} {2}.",
+   2,
+   {
+    "x": 1
+   }
+  ],
+  [
+   "r",
+   "Tous ceux qui ont encore plus de trois vêtements en enlèvent un à chaque carte.",
+   3,
+   {
+    "d": 5,
+    "e": "Plus personne n'est obligé de se déshabiller. Personne n'est obligé de se rhabiller non plus."
+   }
+  ],
+  [
+   "r",
+   "{p1} est servi ou servie par {p2} : chaque gorgée se boit dans la bouche ou de la main de {p2}.",
+   3,
+   {
+    "d": 6,
+    "e": "{p1} reprend son verre. {p2} est libéré.",
+    "x": 1
+   }
+  ],
+  [
+   "r",
+   "Chaque fois que quelqu'un rougit, il retire un vêtement.",
+   3,
+   {
+    "d": 8,
+    "e": "Vous pouvez rougir tranquillement."
+   }
+  ],
+  [
+   "r",
+   "Interdit de dire le mot « sexe ». Chaque infraction : {T} {2}.",
+   2,
+   {
+    "d": 8,
+    "e": "Le mot « sexe » est de nouveau autorisé."
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   3,
+   {
+    "a": "Faire l'amour devant un miroir",
+    "b": "Faire l'amour dans le noir complet"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   3,
+   {
+    "a": "Un plan à trois",
+    "b": "Une nuit filmée"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   3,
+   {
+    "a": "Que {p1} te déshabille",
+    "b": "Déshabiller {p2}",
+    "x": 1
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   3,
+   {
+    "a": "Dominer toute une nuit",
+    "b": "Être dominé toute une nuit"
+   }
   ]
+ ]
 }

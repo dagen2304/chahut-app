@@ -1,49 +1,369 @@
 {
-  "id": "dilemmes",
-  "name": "Tu préfères",
-  "desc": "Dilemmes impossibles",
-  "color": "#D9CFC2",
-  "adult": false,
-  "cards": [
-    ["p", "Tu préfères…", 1, {"a": "Lire tout haut tes messages de l'an dernier", "b": "Laisser {p1} écrire ta prochaine story"}],
-    ["p", "Tu préfères…", 1, {"a": "Ne plus jamais manger de fromage", "b": "Ne plus jamais manger de chocolat"}],
-    ["p", "Tu préfères…", 1, {"a": "Toujours arriver 30 minutes en avance", "b": "Toujours arriver 15 minutes en retard"}],
-    ["p", "Tu préfères…", 1, {"a": "Connaître la date de ta mort", "b": "Connaître la cause de ta mort"}],
-    ["p", "Tu préfères…", 1, {"a": "Vivre sans musique", "b": "Vivre sans films ni séries"}],
-    ["p", "Tu préfères…", 1, {"a": "Parler toutes les langues du monde", "b": "Parler aux animaux"}],
-    ["p", "Tu préfères…", 1, {"a": "Être riche et inconnu", "b": "Être célèbre et fauché"}],
-    ["p", "Tu préfères…", 1, {"a": "Revivre ta meilleure année en boucle", "b": "Sauter directement dans dix ans"}],
-    ["p", "Tu préfères…", 1, {"a": "Ne plus jamais utiliser de réseaux sociaux", "b": "Ne plus jamais regarder la télé"}],
-    ["p", "Tu préfères…", 1, {"a": "Avoir un rembobinage de 10 secondes", "b": "Avoir une pause de 10 secondes"}],
-    ["p", "Tu préfères…", 2, {"a": "Que tes parents lisent tes messages", "b": "Que ton ex lise ton journal intime"}],
-    ["p", "Tu préfères…", 2, {"a": "Que tout le monde entende tes pensées pendant une heure", "b": "Ne plus pouvoir mentir pendant un mois"}],
-    ["p", "Tu préfères…", 2, {"a": "Sortir avec quelqu'un de très drôle mais pas ton genre", "b": "Avec quelqu'un de très beau mais sans humour"}],
-    ["p", "Tu préfères…", 2, {"a": "Partir en vacances avec {p1}", "b": "Partir en vacances avec {p2}"}],
-    ["p", "Tu préfères…", 2, {"a": "Échanger de téléphone avec {p1} pendant une journée", "b": "Échanger de garde-robe avec {p2} pendant une semaine"}],
-    ["p", "Tu préfères…", 1, {"a": "Ne jamais pouvoir annuler un plan", "b": "Ne jamais pouvoir proposer un plan"}],
-    ["p", "Tu préfères…", 1, {"a": "Avoir toujours trop chaud", "b": "Avoir toujours trop froid"}],
-    ["p", "Tu préfères…", 1, {"a": "Être le plus drôle du groupe", "b": "Être le plus intelligent du groupe"}],
-    ["p", "Tu préfères…", 2, {"a": "Retrouver ton premier amour", "b": "Ne jamais l'avoir rencontré"}],
-    ["p", "Tu préfères…", 2, {"a": "Savoir ce que les autres pensent vraiment de toi", "b": "Ne jamais le savoir"}],
-    ["p", "Tu préfères…", 1, {"a": "Manger épicé à chaque repas", "b": "Manger sans sel à vie"}],
-    ["p", "Tu préfères…", 1, {"a": "Vivre à la mer sans internet", "b": "En ville avec la fibre"}],
-    ["p", "Tu préfères…", 2, {"a": "Faire un karaoké seul sur scène", "b": "Faire un discours improvisé à un mariage"}],
-    ["p", "Tu préfères…", 2, {"a": "Que ton historique de recherche soit public", "b": "Que tes photos privées soient publiques"}],
-    ["p", "Tu préfères…", 3, {"a": "Embrasser {p1}", "b": "Ne plus jamais embrasser personne pendant un an"}],
-    ["p", "Tu préfères…", 3, {"a": "Sortir avec l'ex de ton meilleur ami", "b": "Que ton meilleur ami sorte avec ton ex"}],
-    ["p", "Tu préfères…", 1, {"a": "Avoir un chat qui parle", "b": "Un chien qui fait le ménage"}],
-    ["p", "Tu préfères…", 1, {"a": "Gagner au loto et ne le dire à personne", "b": "Ne pas gagner et que tout le monde le croie"}],
-    ["p", "Tu préfères…", 2, {"a": "Lire à voix haute ta dernière conversation de groupe", "b": "Montrer ta galerie pendant 30 secondes"}],
-    ["p", "Tu préfères…", 1, {"a": "Être coincé dans un ascenseur avec {p1}", "b": "Avec {p2}"}],
-    ["p", "Tu préfères…", 1, {"a": "Ne plus jamais dormir plus de 5 heures", "b": "Dormir 12 heures par nuit, obligatoirement"}],
-    ["p", "Tu préfères…", 1, {"a": "Avoir un tatouage choisi par le groupe", "b": "Une coupe choisie par le groupe pendant un an"}],
-    ["p", "Tu préfères…", 2, {"a": "Dire toujours la vérité", "b": "Mentir toujours, sans jamais être cru"}],
-    ["p", "Tu préfères…", 1, {"a": "Voyager dans le passé", "b": "Voyager dans le futur"}],
-    ["p", "Tu préfères…", 2, {"a": "Que {p1} organise ton mariage", "b": "Que {p2} écrive ton discours de mariage"}],
-    ["p", "Tu préfères…", 1, {"a": "Une soirée qui finit à 22 h, parfaite", "b": "Une soirée qui finit à 6 h, chaotique"}],
-    ["p", "Tu préfères…", 3, {"a": "Que ton crush voie ta pire photo", "b": "Qu'il ou elle lise tes messages à son sujet"}],
-    ["p", "Tu préfères…", 1, {"a": "Perdre ton téléphone", "b": "Perdre ton portefeuille"}],
-    ["p", "Tu préfères…", 2, {"a": "Recevoir un message de ton ex ce soir", "b": "Ne plus jamais en recevoir"}],
-    ["p", "Tu préfères…", 1, {"a": "Chanter tout ce que tu dis pendant une heure", "b": "Danser chaque fois que tu entends un bruit"}]
+ "id": "dilemmes",
+ "name": "Tu préfères",
+ "desc": "Dilemmes impossibles",
+ "color": "#D9CFC2",
+ "adult": false,
+ "cards": [
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Lire tout haut tes messages de l'an dernier",
+    "b": "Laisser {p1} écrire ta prochaine story"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Ne plus jamais manger de ndolé",
+    "b": "Ne plus jamais manger de poulet DG"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Toujours arriver une heure en avance",
+    "b": "Toujours arriver avec « l'heure camerounaise »"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Vivre à Douala sans climatiseur",
+    "b": "Vivre à Yaoundé sans taxi"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Passer tous tes week-ends en deuil au village",
+    "b": "Passer tous tes week-ends au bureau"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Gagner la tontine chaque mois",
+    "b": "Ne plus jamais payer de taxi de ta vie"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Avoir une belle-mère qui débarque sans prévenir",
+    "b": "Avoir un beau-père qui t'appelle chaque matin"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Danser le bikutsi à chaque fois que tu entends de la musique",
+    "b": "Ne plus jamais pouvoir danser"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Faire tout ton trajet en benskin sous la pluie",
+    "b": "Faire tout ton trajet en taxi dans les embouteillages de Ndokoti"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Ne boire que du Top pamplemousse pour toujours",
+    "b": "Ne boire que de l'eau chaude pour toujours"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Que ta mère lise tous tes messages",
+    "b": "Que ton patron voie toutes tes photos"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Être célèbre au pays",
+    "b": "Être riche en mbengue sans que personne ne le sache"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Parler toutes les langues du Cameroun",
+    "b": "Parler toutes les langues d'Europe"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Savoir la vérité sur tous les kongossa du quartier",
+    "b": "Que plus personne ne fasse jamais de kongossa sur toi"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   2,
+   {
+    "a": "Avoir un mougou qui paie tout",
+    "b": "Être le mougou de quelqu'un que tu aimes vraiment"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   2,
+   {
+    "a": "Tomber amoureux de ton meilleur ami",
+    "b": "Que ton meilleur ami tombe amoureux de toi"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   2,
+   {
+    "a": "Revoir ton premier amour",
+    "b": "Ne plus jamais revoir ton dernier ex"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   2,
+   {
+    "a": "Que ton ex soit invité à ton mariage traditionnel",
+    "b": "Que ton ex chante à ton mariage"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   2,
+   {
+    "a": "Payer une dot de dix chèvres",
+    "b": "Payer une dot avec une liste de cinq pages"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Ne plus jamais avoir de réseau",
+    "b": "Ne plus jamais avoir de courant"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Manger du piment à chaque repas",
+    "b": "Ne plus jamais manger de piment"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Un week-end à Kribi au bord de la mer",
+    "b": "Un week-end à Dschang au frais"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Que ton salaire tombe en retard chaque mois",
+    "b": "Que ton loyer double d'un coup"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   2,
+   {
+    "a": "Être coincé une semaine avec ta belle-famille",
+    "b": "Être coincé une semaine avec ton ex"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   2,
+   {
+    "a": "Que tout le monde connaisse ton solde MoMo",
+    "b": "Que tout le monde connaisse ton historique de recherche"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Ne plus pouvoir dire « on dit quoi »",
+    "b": "Ne plus pouvoir dire « c'est comment »"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   2,
+   {
+    "a": "Que ton gars ou ta go soit très jaloux",
+    "b": "Que ton gars ou ta go ne soit jamais jaloux"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   3,
+   {
+    "a": "Embrasser {p1}",
+    "b": "Embrasser {p2}"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   2,
+   {
+    "a": "Que {p1} lise ton journal intime",
+    "b": "Que {p1} voie ta galerie photo entière"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Une soirée makossa",
+    "b": "Une soirée afro dans une boîte d'Akwa"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   2,
+   {
+    "a": "Rester célibataire dix ans",
+    "b": "Te marier demain avec quelqu'un choisi par ta famille"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   2,
+   {
+    "a": "Savoir ce que ton partenaire pense vraiment de toi",
+    "b": "Ne jamais le savoir"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Vivre sans téléphone pendant un mois",
+    "b": "Vivre sans sortir pendant un mois"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   2,
+   {
+    "a": "Que ta mère choisisse ton conjoint",
+    "b": "Que tes amis choisissent ton conjoint"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   3,
+   {
+    "a": "Une nuit d'amour inoubliable sans lendemain",
+    "b": "Un amour tranquille de dix ans"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   2,
+   {
+    "a": "Que ton premier baiser soit filmé et diffusé",
+    "b": "Que ta première déclaration d'amour soit lue à la radio"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Être toujours le mougou qui paie",
+    "b": "Être toujours celui qu'on oublie d'inviter"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Faire la queue une journée à la mairie",
+    "b": "Faire la queue une journée à l'hôpital"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   1,
+   {
+    "a": "Que {p1} soit ton patron",
+    "b": "Que {p1} soit ton colocataire"
+   }
+  ],
+  [
+   "p",
+   "Tu préfères…",
+   3,
+   {
+    "a": "Avouer ton plus gros mensonge à tes parents",
+    "b": "Avouer ton plus gros secret à ton ex"
+   }
   ]
+ ]
 }

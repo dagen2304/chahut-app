@@ -1,49 +1,233 @@
 {
-  "id": "filet",
-  "name": "Sans filet",
-  "desc": "Défis à relever ou à payer",
-  "color": "#D9CFC2",
-  "adult": false,
-  "cards": [
-    ["d", "{p1}, laisse {p2} écrire ton prochain statut. Il reste en ligne une heure. Refus : {T} {4}.", 2],
-    ["d", "{p1}, 15 secondes de danse sans musique. Le groupe note sur 10 ; sous 5, {T} {2}.", 1],
-    ["d", "{p1} et {p2}, échangez une pièce de vêtement jusqu'à la fin de la partie. Refus : chacun {B} {3}.", 2],
-    ["d", "{p1}, appelle quelqu'un et chante-lui joyeux anniversaire. Ce n'est pas son anniversaire. Refus : {T} {4}.", 2],
-    ["d", "{p1}, montre au groupe la dernière photo de ta galerie. Refus : {T} {3}.", 2],
-    ["d", "{p1}, fais une déclaration d'amour dramatique à un objet de la pièce. Pas assez convaincant : {T} {2}.", 1],
-    ["d", "{p1}, lis à voix haute le dernier message que tu as envoyé. Refus : {T} {3}.", 2],
-    ["d", "{p1}, imite pendant 20 secondes un animal choisi par {p2}.", 1],
-    ["d", "{p1}, raconte une anecdote gênante en 30 secondes, sans rire. Si tu ris : {T} {2}.", 1],
-    ["d", "{p1}, fais un compliment sincère à chaque joueur. Plus de 5 secondes d'hésitation : {T} {1} à chaque fois.", 1],
-    ["d", "{p1}, pose ton téléphone écran visible au centre jusqu'à ton prochain tour. Refus : {T} {3}.", 2],
-    ["d", "{p1}, fais deviner un film à {p2} en mimant, en 45 secondes. Échec : vous {BV} {1} chacun.", 1],
-    ["d", "{p1}, envoie « Tu me manques » à la troisième personne de tes conversations récentes. Refus : {T} {4}.", 3],
-    ["d", "{p1}, laisse {p2} te coiffer comme bon lui semble. Ça reste jusqu'à la fin. Refus : {T} {3}.", 2],
-    ["d", "{p1}, parle comme un présentateur de journal télévisé pour annoncer la carte suivante.", 1],
-    ["d", "{p1}, fais un discours de 30 secondes pour défendre l'ananas sur la pizza. Pas convaincant : {T} {2}.", 1],
-    ["d", "{p1}, laisse {p2} choisir ta photo de profil pour les 24 prochaines heures. Refus : {T} {4}.", 3],
-    ["d", "{p1}, chante le refrain de la dernière chanson que tu as écoutée. Refus : {T} {3}.", 2],
-    ["d", "{p1}, fais 10 pompes. Chaque pompe ratée : {T} {1}.", 1],
-    ["d", "{p1}, mime ton dernier rendez-vous raté. Le groupe devine comment ça s'est fini.", 2],
-    ["d", "{p1}, appelle un parent et dis-lui que tu as une grande nouvelle, puis invente-la. Refus : {T} {4}.", 3],
-    ["d", "{p1}, laisse le groupe lire ta dernière recherche internet. Refus : {T} {3}.", 3],
-    ["d", "{p1}, garde un objet en équilibre sur ta tête jusqu'à la prochaine carte. S'il tombe : {T} {2}.", 1],
-    ["d", "{p1}, fais un tutoriel beauté de 20 secondes sur {p2}, sans maquillage, uniquement avec les mains.", 1],
-    ["d", "{p1}, envoie un vocal de 10 secondes où tu chantes à la personne de ton choix. Refus : {T} {3}.", 3],
-    ["d", "{p1}, fais l'éloge funèbre de {p2} (qui va très bien). 20 secondes. Le groupe juge.", 2],
-    ["r", "{p1} parle avec un accent choisi par {p2}. Chaque oubli : {p1} {B} {1}.", 1, {"d": 6, "e": "{p1} peut reprendre sa voix normale."}],
-    ["r", "{p1}, reste debout. Te rasseoir avant la fin : {T} {3}.", 1, {"d": 6, "e": "{p1} peut enfin se rasseoir."}],
-    ["r", "{p1} devient Sa Majesté : il faut l'appeler « Votre Altesse ». Chaque oubli : {T} {1}.", 1, {"d": 8, "e": "{p1} perd sa couronne. Fin du protocole."}],
-    ["r", "{p1} ne peut répondre que par des questions. Chaque réponse normale : {p1} {B} {1}.", 2, {"d": 6, "e": "{p1} peut de nouveau répondre normalement."}],
-    ["r", "{p1} et {p2} sont liés : quand l'un prend une pénalité, l'autre aussi.", 2, {"d": 8, "e": "{p1} et {p2} sont libérés l'un de l'autre."}],
-    ["r", "{p1} est le serveur : il ou elle remplit les verres ou apporte les snacks à la demande. Refus : {p1} {B} {2}.", 1, {"d": 8, "e": "{p1} retire son tablier."}],
-    ["u", "Bras de fer : {p1} contre {p2}. Le perdant {B} {2}, le gagnant distribue {1}.", 1],
-    ["u", "{p1} contre {p2} : le premier qui rit en se regardant dans les yeux à 20 cm {B} {2}.", 1],
-    ["u", "{p1} contre {p2} : chacun fait son meilleur cri de guerre. Le groupe vote. Le perdant {B} {2}.", 1],
-    ["u", "{p1} contre {p2} : qui fait le plus de squats en 20 secondes ? Le perdant {B} {2}.", 1],
-    ["u", "{p1} contre {p2} : imitez la même célébrité, chacun votre tour. Le groupe vote. Le perdant {B} {2}.", 1],
-    ["d", "{p1}, poste une photo de toi sans filtre en story, avec la légende choisie par le groupe. Refus : {T} {4}.", 3],
-    ["d", "{p1}, montre ton historique d'appels du jour. Refus : {T} {3}.", 3],
-    ["d", "{p1}, fais un défilé de mode de la porte au canapé. {p2} commente en direct.", 1]
+ "id": "filet",
+ "name": "Sans filet",
+ "desc": "Défis à relever ou à payer",
+ "color": "#D9CFC2",
+ "adult": false,
+ "cards": [
+  [
+   "d",
+   "{p1}, laisse {p2} écrire ton prochain statut WhatsApp. Il reste en ligne une heure. Refus : {T} {4}.",
+   2
+  ],
+  [
+   "d",
+   "{p1}, 15 secondes de bikutsi sans musique. Le groupe note sur 10 ; sous 5, {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1} et {p2}, échangez une pièce de vêtement jusqu'à la fin de la partie. Refus : chacun {B} {3}.",
+   2
+  ],
+  [
+   "d",
+   "{p1}, appelle un tonton et dis-lui que tu veux te marier cette année. Refus : {T} {4}.",
+   3
+  ],
+  [
+   "d",
+   "{p1}, montre au groupe la dernière photo de ta galerie. Refus : {T} {3}.",
+   2
+  ],
+  [
+   "d",
+   "{p1}, fais une déclaration d'amour dramatique à la bouteille la plus proche, façon série du soir. Pas assez convaincant : {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, envoie « on dit quoi ? » à ton ex. Refus : {T} {4}.",
+   3
+  ],
+  [
+   "d",
+   "{p1}, imite la démarche d'un mbenguiste qui rentre au pays pour les fêtes. Refus : {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, laisse {p2} fouiller ta liste d'appels récents pendant 15 secondes. Refus : {T} {3}.",
+   2
+  ],
+  [
+   "d",
+   "{p1}, fais un discours de remerciements comme à une dot, en citant chaque personne présente. Refus : {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, mets un message vocal dans le groupe de la famille en chantant « joyeux anniversaire » à personne. Refus : {T} {4}.",
+   3
+  ],
+  [
+   "d",
+   "{p1}, mange quelque chose de pimenté sans boire pendant une minute. Refus : {T} {2}.",
+   2
+  ],
+  [
+   "d",
+   "{p1}, parle uniquement en camfranglais jusqu'à ton prochain tour. Chaque phrase en français normal : {T} {1}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, laisse {p2} te coiffer avec ce qu'il y a dans la pièce. Ça reste jusqu'au prochain tour. Refus : {T} {3}.",
+   2
+  ],
+  [
+   "d",
+   "{p1}, imite le chauffeur de taxi qui dit « dépôt ? » à tous ceux qui passent. 20 secondes. Refus : {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, fais le tour de la pièce et complimente chaque personne comme un griot. Refus : {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, publie une photo de toi sans filtre en statut. Elle reste une heure. Refus : {T} {4}.",
+   3
+  ],
+  [
+   "d",
+   "{p1}, appelle quelqu'un au hasard dans tes contacts et demande-lui s'il peut te prêter 50 000 francs. Refus : {T} {4}.",
+   3
+  ],
+  [
+   "d",
+   "{p1}, fais dix pompes en criant « Allez les Lions ! » à chaque fois. Refus : {T} {3}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, montre la dernière conversation que tu as eue avec ta mère. Refus : {T} {3}.",
+   2
+  ],
+  [
+   "d",
+   "{p1}, laisse le groupe choisir ta photo de profil pour 24 heures. Refus : {T} {4}.",
+   3
+  ],
+  [
+   "d",
+   "{p1}, raconte ta dernière honte en public, avec les détails. Pas assez honteux : {T} {2}.",
+   2
+  ],
+  [
+   "d",
+   "{p1}, fais un défilé de mode avec trois vêtements empruntés au groupe. Refus : {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, essaie de vendre ta chaussure à {p2} comme un sauveteur au marché Central. {p2} n'achète pas : {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, imite un pasteur qui prêche contre la boisson, verre à la main. Refus : {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, laisse {p2} lire à voix haute ton dernier message envoyé. Refus : {T} {3}.",
+   2
+  ],
+  [
+   "d",
+   "{p1}, fais le bruit de la moto d'un benskin qui démarre, puis mime toute la course. Refus : {T} {1}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, échange ton téléphone avec {p2} pendant deux tours. Refus : chacun {B} {4}.",
+   3
+  ],
+  [
+   "d",
+   "{p1}, envoie un cœur au dernier contact avec qui tu as parlé. Refus : {T} {3}.",
+   2
+  ],
+  [
+   "r",
+   "{p1} est le policier du carrefour : quand il siffle, le dernier à lever les mains {B} {1}.",
+   1,
+   {
+    "d": 8,
+    "e": "Le policier du carrefour rentre au poste. Plus besoin de lever les mains."
+   }
+  ],
+  [
+   "r",
+   "Interdit d'appeler quelqu'un par son prénom. Il faut dire « mon frère » ou « ma sœur ». Chaque oubli : {T} {1}.",
+   1,
+   {
+    "d": 8,
+    "e": "Vous pouvez de nouveau vous appeler par vos prénoms."
+   }
+  ],
+  [
+   "r",
+   "{p1} doit parler comme un présentateur du journal de 20 h jusqu'à la fin de la règle. Chaque oubli : {T} {1}.",
+   1,
+   {
+    "d": 6,
+    "e": "{p1} quitte le plateau du journal. Retour à la voix normale."
+   }
+  ],
+  [
+   "r",
+   "Interdit de toucher son téléphone. Chaque infraction : {T} {2}.",
+   1,
+   {
+    "d": 8,
+    "e": "Les téléphones sont libérés. Vérifiez vos MoMo."
+   }
+  ],
+  [
+   "r",
+   "Avant de parler, il faut lever la main comme à l'école. Chaque oubli : {T} {1}.",
+   1,
+   {
+    "d": 6,
+    "e": "Fin de la classe. Vous pouvez parler sans lever la main."
+   }
+  ],
+  [
+   "r",
+   "{p1} et {p2} sont mariés à la coutume : ils doivent trinquer ensemble à chaque gorgée. Chaque oubli : chacun {B} {1}.",
+   1,
+   {
+    "d": 10,
+    "e": "Le mariage coutumier est dissous. Chacun boit à son rythme."
+   }
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : bras de fer. Le perdant {B} {3}.",
+   1
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : celui qui rit en premier en se regardant dans les yeux {B} {2}.",
+   1
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : qui imite le mieux un tonton bourré à un mariage ? Le groupe vote, le perdant {B} {2}.",
+   1
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : le premier qui cligne des yeux {B} {2}.",
+   1
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : qui a le plus de messages non lus ? Montrez. Le plus désordonné {B} {2}.",
+   1
   ]
+ ]
 }

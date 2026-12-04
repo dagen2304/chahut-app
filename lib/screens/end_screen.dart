@@ -93,7 +93,7 @@ class EndScreen extends StatelessWidget {
               onPressed: () {
                 final error = state.startGame();
                 if (error != null) {
-                  showSnack(context, error);
+                  showSnack(context, error, error: true);
                   return;
                 }
                 Navigator.of(context).pushReplacement(

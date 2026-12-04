@@ -1,49 +1,389 @@
 {
-  "id": "duo",
-  "name": "Duo",
-  "desc": "À deux, en couple",
-  "color": "#D9CFC2",
-  "adult": false,
-  "cards": [
-    ["q", "{p1}, quel est ton souvenir préféré avec {p2} ?", 1],
-    ["q", "{p1}, qu'est-ce qui t'a fait craquer chez {p2} au tout début ?", 1],
-    ["q", "{p1}, quelle habitude de {p2} te fait secrètement fondre ?", 1],
-    ["q", "{p1}, quelle habitude de {p2} t'agace, en toute honnêteté ?", 2],
-    ["q", "{p1}, où vous imagines-tu, {p2} et toi, dans dix ans ?", 1],
-    ["q", "{p1}, quelle est la chose que {p2} fait mieux que toi ?", 1],
-    ["q", "{p1}, quel moment avec {p2} aimerais-tu revivre ?", 1],
-    ["q", "{p1}, quelle a été ta première impression de {p2} ?", 1],
-    ["q", "{p1}, de quoi as-tu peur dans votre relation ?", 2],
-    ["q", "{p1}, qu'est-ce que tu n'as jamais osé demander à {p2} ?", 2],
-    ["q", "{p1}, quel est le plus beau compliment que {p2} t'ait fait ?", 1],
-    ["q", "{p1}, quelle est la dispute la plus ridicule que vous ayez eue ?", 1],
-    ["q", "{p1}, quel rendez-vous idéal aimerais-tu organiser pour {p2} ?", 1],
-    ["q", "{p1}, qu'est-ce que tu aimerais que {p2} fasse plus souvent ?", 2],
-    ["q", "{p1}, quel est le petit geste de {p2} qui te rassure le plus ?", 1],
-    ["q", "{p1}, à quel moment as-tu su que {p2} comptait vraiment ?", 2],
-    ["q", "{p1}, quel est ton fantasme de voyage à deux ?", 1],
-    ["q", "{p1}, quel secret pourrais-tu enfin avouer à {p2} ce soir ?", 3],
-    ["q", "{p1}, qu'est-ce que {p2} porte et qui te plaît le plus ?", 2],
-    ["q", "{p1}, quelle est la chose la plus folle que tu ferais pour {p2} ?", 1],
-    ["d", "{p1}, imite {p2} quand il ou elle est de mauvaise humeur. {p2} note sur 10.", 1],
-    ["d", "{p1}, fais une déclaration à {p2} comme dans une comédie romantique. 20 secondes.", 1],
-    ["d", "{p1}, décris {p2} en trois mots. {p2} fait de même. Pas de mot en commun : chacun {B} {1}.", 1],
-    ["d", "{p1}, montre la dernière photo de {p2} que tu as prise. Refus : {T} {2}.", 1],
-    ["d", "{p1}, masse les épaules de {p2} pendant 30 secondes.", 2],
-    ["d", "{p1}, chuchote à {p2} ce que tu as prévu pour plus tard. Refus : {T} {2}.", 3],
-    ["d", "{p1}, offre à {p2} un bon pour une faveur de son choix, valable cette semaine.", 2],
-    ["d", "{p1}, envoie un message tendre à {p2}, maintenant, alors que vous êtes côte à côte.", 1],
-    ["u", "Test : {p1} et {p2} écrivent en secret la date de votre premier rendez-vous. Réponses différentes : chacun {B} {2}.", 1],
-    ["u", "Test : {p1} et {p2} disent en même temps le plat préféré de l'autre. Raté : {B} {1} chacun.", 1],
-    ["u", "Test : {p1} et {p2} disent en même temps qui a dit « je t'aime » en premier. Désaccord : chacun {B} {2}.", 1],
-    ["u", "Test : {p1} et {p2} montrent du doigt, en même temps, celui qui ronfle le plus. Désaccord : chacun {B} {1}.", 1],
-    ["u", "Test : {p1} et {p2} disent en même temps qui s'excuse le plus souvent après une dispute.", 1],
-    ["u", "{p1} contre {p2} : concours de regard. Le premier qui rit {B} {2}.", 1],
-    ["j", "Je n'ai jamais fouillé le téléphone de mon ou ma partenaire.", 2],
-    ["j", "Je n'ai jamais fait semblant d'aimer un cadeau de {p1}.", 1],
-    ["j", "Je n'ai jamais été jaloux ou jalouse d'un ami de {p1}.", 2],
-    ["j", "Je n'ai jamais pensé à notre premier baiser cette semaine.", 2],
-    ["r", "{p1} et {p2} doivent se tenir la main jusqu'à nouvel ordre. Lâcher : {T} {1}.", 1, {"d": 5, "e": "{p1} et {p2} peuvent se lâcher la main."}],
-    ["r", "{p1} ne peut appeler {p2} que par un surnom affectueux. Chaque oubli : {p1} {B} {1}.", 1, {"d": 6, "e": "Fin des surnoms obligatoires."}]
+ "id": "duo",
+ "name": "Duo",
+ "desc": "À deux, en couple",
+ "color": "#D9CFC2",
+ "adult": false,
+ "cards": [
+  [
+   "q",
+   "{p1}, quel est ton souvenir préféré avec {p2} ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, qu'est-ce qui t'a fait craquer chez {p2} la toute première fois ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quelle habitude de {p2} te fait secrètement fondre ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quelle habitude de {p2} t'agace, en toute honnêteté ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, où vous imagines-tu, {p2} et toi, dans dix ans : Douala, Yaoundé, le village ou le mbengue ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quelle est la chose que {p2} fait mieux que toi ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quel plat {p2} prépare mieux que ta propre mère ? Attention à ta réponse.",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quel est le moment où tu as su que c'était sérieux avec {p2} ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, comment tu as tchatché {p2} au début ? Raconte ta technique, {p2} corrige.",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quelle est la chose la plus romantique que {p2} ait faite pour toi ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, qu'est-ce que ta famille pense vraiment de {p2} ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quel surnom secret aimerais-tu donner à {p2} ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quelle est la sortie idéale avec {p2} : poisson braisé à Youpwé, cinéma ou week-end à Kribi ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quelle chanson te fait penser à {p2} ? Chante le refrain.",
+   1
+  ],
+  [
+   "q",
+   "{p1}, qu'est-ce que tu n'as jamais osé demander à {p2} ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quelle est ta plus grande peur dans votre couple ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, as-tu déjà été jaloux ou jalouse d'un ami de {p2} ? De qui ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quelle dispute avec {p2} te fait rire aujourd'hui ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, combien d'enfants tu veux avec {p2}, et quels prénoms ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, comment imagines-tu votre mariage traditionnel ? Combien pour la dot ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quelle partie du corps de {p2} préfères-tu ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quel est le plus beau compliment que {p2} t'ait fait ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, qu'est-ce que {p2} devrait faire plus souvent ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, si {p2} partait un an en mbengue, tu tiendrais comment ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quelle est la chose la plus folle que tu ferais pour {p2} ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quelle tenue de {p2} te fait le plus d'effet ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, qu'est-ce que tu as pensé de {p2} la première fois que tu l'as vu ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quel mensonge as-tu déjà raconté à {p2} pour lui faire plaisir ?",
+   2
+  ],
+  [
+   "q",
+   "{p1}, quand est-ce que tu t'es senti le plus aimé par {p2} ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, qu'est-ce qui te manque le plus quand {p2} n'est pas là ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, as-tu déjà fouillé le téléphone de {p2} ? Sois honnête.",
+   3
+  ],
+  [
+   "q",
+   "{p1}, quel ex de {p2} t'inquiète le plus, et pourquoi ?",
+   3
+  ],
+  [
+   "d",
+   "{p1}, déclare ton ndolo à {p2} comme dans une chanson de makossa. Pas assez convaincant : {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, imite {p2} quand il ou elle se réveille le matin. Refus : {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, fais un compliment sincère à {p2} en le regardant dans les yeux, sans rire. Si tu ris : {T} {1}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, imite {p2} au téléphone avec sa mère. Refus : {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, invite {p2} à danser un slow, même sans musique.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, fais un massage des mains à {p2} pendant une minute.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, écris un petit mot d'amour à {p2} et mets-le en fond d'écran jusqu'à demain. Refus : {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, dis à {p2} trois choses que tu aimes chez lui ou chez elle, en dix secondes. Trop lent : {T} {1}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, prends un selfie avec {p2} dans la pose la plus romantique possible et mets-le en statut. Refus : {T} {3}.",
+   2
+  ],
+  [
+   "d",
+   "{p1}, envoie un vocal à {p2}, devant lui ou elle, comme si vous étiez séparés depuis un mois. Refus : {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, nourris {p2} à la cuillère ou à la main, comme au restaurant de luxe.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, fais la demande en mariage à {p2}, à genoux, avec un objet de la pièce en guise de bague. Refus : {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, embrasse {p2} sur le front, puis sur la joue, puis là où {p2} te le demande.",
+   2
+  ],
+  [
+   "d",
+   "{p1}, porte {p2} dans tes bras pendant dix secondes. Échec : {T} {2}.",
+   2
+  ],
+  [
+   "d",
+   "{p1}, coiffe {p2} pendant une minute avec tes doigts.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, fais un câlin de trente secondes à {p2}, sans parler.",
+   1
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : celui qui rit en premier en se regardant dans les yeux {B} {2}.",
+   1
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : qui connaît le mieux l'autre ? Chacun pose une question, une mauvaise réponse et on {BP} {1}.",
+   1
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : qui se souvient de la date de votre première sortie ? Le perdant {B} {2}.",
+   1
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : qui danse le mieux le bikutsi ? Vous vous notez mutuellement, le moins bien noté {B} {2}.",
+   1
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : qui cite le plus de plats préférés de l'autre en 20 secondes ? Le perdant {B} {2}.",
+   1
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : pierre-feuille-ciseaux en trois manches. Le perdant fait un massage d'une minute au gagnant.",
+   1
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : le premier qui détourne le regard {B} {2}. Interdit de se toucher.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais menti sur l'endroit où j'étais pour faire une surprise.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais regardé les anciennes photos de mon ou ma partenaire sur Facebook.",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais pensé à quelqu'un d'autre pendant un câlin.",
+   3
+  ],
+  [
+   "j",
+   "Je n'ai jamais gardé un cadeau que je trouvais moche pour faire plaisir.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais dit « je t'aime » sans le penser.",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais caché un achat à mon ou ma partenaire.",
+   1
+  ],
+  [
+   "r",
+   "{p1} et {p2} doivent se tenir la main jusqu'à la fin de la règle. Chaque lâcher : {T} {1}.",
+   1,
+   {
+    "d": 6,
+    "e": "Vous pouvez vous lâcher la main. Ou pas."
+   }
+  ],
+  [
+   "r",
+   "Interdit de dire le prénom de l'autre : il faut dire « mon bébé » ou « mon cœur ». Chaque oubli : {T} {1}.",
+   1,
+   {
+    "d": 8,
+    "e": "Vous pouvez de nouveau vous appeler par vos prénoms."
+   }
+  ],
+  [
+   "r",
+   "Chaque phrase de {p1} doit commencer par « mon ndolo ». Chaque oubli : {T} {1}.",
+   1,
+   {
+    "d": 6,
+    "e": "{p1} peut de nouveau parler sans dire « mon ndolo »."
+   }
+  ],
+  [
+   "k",
+   "{p1}, cite 6 qualités de {p2} sans hésiter.",
+   1,
+   {
+    "s": 20
+   }
+  ],
+  [
+   "k",
+   "{p1}, cite 5 cadeaux que {p2} aimerait recevoir.",
+   1,
+   {
+    "s": 20
+   }
+  ],
+  [
+   "k",
+   "{p1}, cite 5 endroits où vous êtes sortis ensemble.",
+   1,
+   {
+    "s": 20
+   }
+  ],
+  [
+   "k",
+   "{p1}, cite 5 membres de la famille de {p2}, avec leur lien de parenté.",
+   1,
+   {
+    "s": 25
+   }
+  ],
+  [
+   "k",
+   "{p1}, cite 6 surnoms affectueux en français, en camfranglais ou en langue.",
+   1,
+   {
+    "s": 20
+   }
+  ],
+  [
+   "k",
+   "{p1}, mime à {p2} votre premier rendez-vous. {p2} doit deviner où c'était.",
+   1,
+   {
+    "s": 30
+   }
   ]
+ ]
 }

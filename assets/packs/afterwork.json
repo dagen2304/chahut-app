@@ -1,49 +1,217 @@
 {
-  "id": "afterwork",
-  "name": "Afterwork",
-  "desc": "Entre collègues",
-  "color": "#D9CFC2",
-  "adult": false,
-  "cards": [
-    ["j", "Je n'ai jamais fait semblant d'être en réunion pour éviter quelqu'un.", 1],
-    ["j", "Je n'ai jamais répondu à un mail professionnel depuis mon lit.", 1],
-    ["j", "Je n'ai jamais dit « je regarde ça » sans jamais regarder.", 1],
-    ["j", "Je n'ai jamais coupé ma caméra pour faire autre chose en visio.", 1],
-    ["j", "Je n'ai jamais pris un jour de congé pour une soirée.", 1],
-    ["j", "Je n'ai jamais pleuré aux toilettes du bureau.", 2],
-    ["j", "Je n'ai jamais eu un crush sur un ou une collègue.", 2],
-    ["j", "Je n'ai jamais menti à un entretien d'embauche.", 1],
-    ["j", "Je n'ai jamais envoyé un message sur un collègue… à ce collègue.", 2],
-    ["j", "Je n'ai jamais fait une sieste au travail.", 1],
-    ["v", "Qui deviendra patron ou patronne en premier ?", 1],
-    ["v", "Qui envoie des mails à minuit ?", 1],
-    ["v", "Qui a le bureau le plus en désordre ?", 1],
-    ["v", "Qui survivrait le moins longtemps à une semaine sans café ?", 1],
-    ["v", "Qui serait le meilleur pour annoncer une mauvaise nouvelle à toute l'équipe ?", 1],
-    ["v", "Qui a déjà failli démissionner sur un coup de tête ?", 1],
-    ["v", "Qui est le roi ou la reine des réunions qui auraient pu être un mail ?", 1],
-    ["v", "Qui ici connaît tous les potins de la boîte ?", 1],
-    ["q", "{p1}, quel est le pire mail que tu aies reçu ? Résume-le en une phrase.", 1],
-    ["q", "{p1}, quel métier ferais-tu si le salaire n'existait pas ?", 1],
-    ["q", "{p1}, quelle est l'excuse la plus créative que tu aies donnée pour un retard ?", 1],
-    ["q", "{p1}, qu'est-ce que tu changerais en premier si tu dirigeais l'équipe demain ?", 1],
-    ["q", "{p1}, quelle est ta plus grosse bourde professionnelle ?", 1],
-    ["q", "{p1}, quel collègue imiterais-tu le mieux ? Pas de nom : imite, on devine.", 2],
-    ["q", "{p1}, qu'as-tu mis sur ton CV qui est un peu exagéré ?", 1],
-    ["q", "{p1}, quelle est la réunion la plus inutile à laquelle tu aies assisté ?", 1],
-    ["q", "{p1}, quel est ton rituel du lundi matin ?", 1],
-    ["q", "{p1}, quelle qualité de {p2} t'impressionne au travail ?", 1],
-    ["d", "{p1}, présente {p2} comme si c'était le nouveau directeur général. 20 secondes.", 1],
-    ["d", "{p1}, fais un pitch de 30 secondes pour vendre la bouteille ou le verre devant toi. Pas convaincant : {T} {2}.", 1],
-    ["d", "{p1}, imite ton tout premier patron ou ta première patronne. Le groupe juge.", 1],
-    ["d", "{p1}, écris l'objet de mail le plus passif-agressif possible et lis-le à voix haute.", 1],
-    ["d", "{p1}, fais un discours de départ en retraite pour {p2}. 20 secondes.", 1],
-    ["c", "Catégorie : expressions de réunion. {p1} commence. Le premier qui sèche {B} {2}.", 1],
-    ["c", "Catégorie : logiciels et applis de travail. {p1} commence. Le premier qui sèche {B} {2}.", 1],
-    ["c", "Catégorie : excuses pour quitter le bureau plus tôt. {p1} commence. Le premier qui sèche {B} {2}.", 1],
-    ["r", "Interdit de parler de travail. Chaque mot lié au boulot : {T} {1}.", 1, {"d": 10, "e": "Vous pouvez de nouveau parler boulot, si vraiment vous y tenez."}],
-    ["r", "{p1} est le manager : il faut lui demander la permission avant de parler. Chaque oubli : {T} {1}.", 1, {"d": 6, "e": "{p1} quitte son poste de manager."}],
-    ["u", "{p1} contre {p2} : qui a le plus de mails non lus ? Montrez. Le gagnant distribue {2}.", 1],
-    ["u", "{p1} contre {p2} : chacun présente son poste en 10 secondes, en jargon maximum. Le groupe vote. Le perdant {B} {2}.", 1]
+ "id": "afterwork",
+ "name": "Afterwork",
+ "desc": "Entre collègues",
+ "color": "#D9CFC2",
+ "adult": false,
+ "cards": [
+  [
+   "j",
+   "Je n'ai jamais fait semblant d'être en réunion pour ne pas décrocher.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais dit « le réseau ne passait pas » pour éviter un appel du patron.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais inventé un deuil au village pour prendre un jour de congé.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais mangé le repas d'un collègue dans le frigo du bureau.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais passé une journée de bolo sur WhatsApp.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais pleuré aux toilettes du bureau.",
+   2
+  ],
+  [
+   "j",
+   "Je n'ai jamais envoyé un message sur le patron… au patron lui-même.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais fait la sieste au bureau pendant les heures de travail.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais demandé une avance sur salaire avant le 15 du mois.",
+   1
+  ],
+  [
+   "j",
+   "Je n'ai jamais trouvé un collègue attirant.",
+   2
+  ],
+  [
+   "v",
+   "Qui deviendra patron ou patronne en premier ?",
+   1
+  ],
+  [
+   "v",
+   "Qui a toujours un gombo à côté de son bolo ?",
+   1
+  ],
+  [
+   "v",
+   "Qui arrive au bureau en dernier mais part en premier ?",
+   1
+  ],
+  [
+   "v",
+   "Qui connaît tout le kongossa de l'entreprise ?",
+   1
+  ],
+  [
+   "v",
+   "Qui envoie des mails à 23 h pour montrer qu'il travaille ?",
+   1
+  ],
+  [
+   "v",
+   "Qui est le plus long crayon du groupe ?",
+   1
+  ],
+  [
+   "v",
+   "Qui a le plus de chances de démissionner sur un coup de tête ?",
+   1
+  ],
+  [
+   "v",
+   "Qui s'endort toujours pendant les séminaires ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quel est le pire mail que tu aies reçu ? Résume-le en une phrase.",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quel est ton gombo rêvé, en plus de ton bolo ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quelle est la phrase de ton patron que tu n'oublieras jamais ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, combien de temps tu mets pour aller au bolo un jour d'embouteillage ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quel collègue tu emmènerais en mission à Garoua, et lequel jamais ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quel est le pire séminaire auquel tu aies participé ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quelle est ta technique pour avoir l'air occupé ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, si tu étais DG demain, quelle est la première chose que tu changerais ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, quel métier tu ferais si le salaire n'existait pas ?",
+   1
+  ],
+  [
+   "q",
+   "{p1}, combien de fois as-tu changé de bolo, et pourquoi ?",
+   1
+  ],
+  [
+   "d",
+   "{p1}, présente {p2} comme si c'était le nouveau directeur général qui arrive de Yaoundé. 20 secondes.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, fais le discours d'un chef de service à la fête de fin d'année. 20 secondes. Refus : {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, imite un collègue qui réclame sa prime en réunion. Refus : {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, explique ton travail comme si tu parlais à ta grand-mère au village. Refus : {T} {2}.",
+   1
+  ],
+  [
+   "d",
+   "{p1}, fais un faux appel au patron pour lui dire que tu es bloqué à Ndokoti. Refus : {T} {2}.",
+   1
+  ],
+  [
+   "c",
+   "Catégorie : expressions de réunion. {p1} commence. Le premier qui sèche {B} {2}.",
+   1
+  ],
+  [
+   "c",
+   "Catégorie : excuses pour ne pas venir au bolo. {p1} commence. Le premier qui sèche {B} {2}.",
+   1
+  ],
+  [
+   "c",
+   "Catégorie : grandes entreprises du pays. {p1} commence. Le premier qui sèche {B} {2}.",
+   1
+  ],
+  [
+   "r",
+   "Interdit de parler de travail. Chaque mot lié au bolo : {T} {1}.",
+   1,
+   {
+    "d": 10,
+    "e": "Vous pouvez de nouveau parler bolo, si vraiment vous y tenez."
+   }
+  ],
+  [
+   "r",
+   "Chacun doit vouvoyer tout le monde comme en réunion avec le DG. Chaque tutoiement : {T} {1}.",
+   1,
+   {
+    "d": 8,
+    "e": "Fin de la réunion avec le DG. Le tutoiement revient."
+   }
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : qui a le plus de mails non lus ? Montrez. Le gagnant distribue {2}.",
+   1
+  ],
+  [
+   "u",
+   "{p1} contre {p2} : qui écrit le plus vite « Je vous prie d'agréer, Monsieur le Directeur… » sur son téléphone ? Le perdant {B} {2}.",
+   1
   ]
+ ]
 }

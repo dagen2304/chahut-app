@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -401,16 +402,94 @@ class BottomAction extends StatelessWidget {
   }
 }
 
-void showSnack(BuildContext context, String message) {
-  ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(
-      SnackBar(
-        content: Text(message, style: TextStyles.label.copyWith(color: Palette.ink)),
-        backgroundColor: Palette.paper,
-        behavior: SnackBarBehavior.floating,
+OverlayEntry? _notice;
+Timer? _noticeTimer;
+
+void _hideNotice() {
+  _noticeTimer?.cancel();
+  _noticeTimer = null;
+  final entry = _notice;
+  _notice = null;
+  try {
+    entry?.remove();
+  } catch (_) {
+    // The overlay is already gone.
+  }
+}
+
+/// Short message at the top of the screen, under the status bar, where it
+/// cannot hide a button. [error] shows it with a warning sign.
+void showSnack(BuildContext context, String message, {bool error = false}) {
+  final overlay = Overlay.maybeOf(context, rootOverlay: true);
+  if (overlay == null) return;
+  _hideNotice();
+  final entry = OverlayEntry(
+    builder: (context) => _Notice(message: message, error: error, onClose: _hideNotice),
+  );
+  _notice = entry;
+  overlay.insert(entry);
+  _noticeTimer = Timer(Duration(milliseconds: error ? 4200 : 2800), _hideNotice);
+}
+
+class _Notice extends StatelessWidget {
+  final String message;
+  final bool error;
+  final VoidCallback onClose;
+
+  const _Notice({required this.message, required this.error, required this.onClose});
+
+  @override
+  Widget build(BuildContext context) {
+    final top = MediaQuery.of(context).padding.top;
+    return Positioned(
+      top: top + 8,
+      left: 16,
+      right: 16,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutCubic,
+        builder: (context, t, child) => Opacity(
+          opacity: t,
+          child: Transform.translate(offset: Offset(0, -16 * (1 - t)), child: child),
+        ),
+        child: Semantics(
+          liveRegion: true,
+          child: Material(
+            color: Palette.paper,
+            elevation: 8,
+            shadowColor: const Color(0x99000000),
+            borderRadius: BorderRadius.circular(16),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(16),
+              onTap: onClose,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+                child: Row(
+                  children: [
+                    Icon(
+                      error ? Icons.error_outline_rounded : Icons.check_circle_outline_rounded,
+                      color: error ? Palette.wine : Palette.cardClassic,
+                      size: 22,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        message,
+                        style: TextStyles.label.copyWith(color: Palette.ink, fontSize: 15, height: 1.3),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    const Icon(Icons.close_rounded, size: 18, color: Palette.inkSoft),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
+  }
 }
 
 /// "18+" badge: paper on dark surfaces, so it reads at a glance.
